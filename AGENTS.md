@@ -31,7 +31,9 @@
   Instrument Serif or any other display serif.
 - Backgrounds: every page and every section is white (`--paper`); separate
   sections with spacing and 1px hairlines, not tinted/grey bands. Only the
-  footer is charcoal. Do not add borders/gridlines around the client logo wall.
+  footer is charcoal. Exception: the home hero uses the client-supplied
+  scaffolding + crane illustration (`assets/img/hero-scaffold-crane.webp`) as
+  its background (`.hero__bg`), which carries its own lightly off-white paper. Do not add borders/gridlines around the client logo wall.
   Keep the generous section rhythm (`--section-top` 60–108 px, `--section-bottom`
   76–132 px) so each section reads as its own block, and put no `position: sticky`
   on content sections (the Services tab sidebar `.svc-tabs` is the only sticky element).
@@ -47,11 +49,20 @@
   still animates whenever it is reached).
 - No sticky positioning anywhere: header, sub-nav, services photo panel,
   Why-Proficiency image and legal sidebar all scroll normally. The home hero
-  fills the first viewport (`calc(100svh - header)`) and carries the
-  `.hero__scroll` arrow to `#stats`; the hero title is client-specified:
-  "Professional Metal Scaffolding Sale & Rental and Crane Dealer", with
-  "Metal Scaffolding" and "Crane Dealer" wrapped in `<strong class="xbold">`
-  (weight 800). On the home page, Our Services (`#services-title`, "Our Services")
+  fills the first viewport (`calc(100svh - header)`) over the line illustration
+  `assets/img/hero-scaffold-crane.webp` (1344×756, scaffold left / crane right):
+  `.hero__bg img` is full-bleed `object-fit: cover; object-position: center
+  bottom` on desktop (≥ 981 px) with `.hero__copy` set in the clear corridor at
+  `margin-left: 25.4%; width: min(40.4%, 620px)`, and `object-fit: contain`
+  (bottom-anchored full-width band, `padding-bottom: calc(56.25vw + 28px)`)
+  on ≤ 980 px so every word sits above the illustration. Never let copy or the
+  `.hero__scroll` arrow (bottom gap between scaffold and crane) overlap the
+  artwork's ink — `test_round11.js` verifies copy/arrow rects against measured
+  ink bounds. The hero title is client-specified: "Professional Metal
+  Scaffolding Sale & Rental and Crane Dealer", with "Metal Scaffolding" and
+  "Crane Dealer" in `<strong class="xbold">` (weight 800) and "Sale & Rental"
+  in `.hero__keep` (nowrap) so it wraps as 4 lines on desktop/phones and 2 on
+  tablets. On the home page, Our Services (`#services-title`, "Our Services")
   is the second content section, right after the hero + stats strip.
 - Layout rule: no block should leave an obviously empty right side — three-item
   grids span three columns (`.process-grid--3`), and text inside agency cards,
