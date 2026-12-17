@@ -316,9 +316,9 @@
         e.preventDefault();
         setSpy(i);
         item.el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
-        if (window.history && history.replaceState) {
-          history.replaceState(null, "", "#" + item.id);
-        }
+        try {
+          if (window.history && history.replaceState) history.replaceState(null, "", "#" + item.id);
+        } catch (err) { /* sandboxed previews may block history updates; scrolling still works */ }
       });
     });
     computeSpy();
@@ -606,8 +606,10 @@
         t.tabIndex = on ? 0 : -1;
         if (tabPanels[i]) tabPanels[i].hidden = !on;
       });
-      if (updateHash && window.history && history.replaceState) {
-        history.replaceState(null, "", idx === 0 ? "#cranes" : "#cranes-on-sale");
+      if (updateHash) {
+        try {
+          if (window.history && history.replaceState) history.replaceState(null, "", idx === 0 ? "#cranes" : "#cranes-on-sale");
+        } catch (err) { /* ignore in sandboxed previews */ }
       }
     };
     tabs.forEach(function (t, i) {
