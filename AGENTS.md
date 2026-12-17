@@ -32,7 +32,8 @@
 - Backgrounds: every page and every section is white (`--paper`); separate
   sections with spacing and 1px hairlines, not tinted/grey bands. Only the
   footer is charcoal. Do not add borders/gridlines around the client logo wall.
-  Keep section top padding tight (`--section-top`) and put no `position: sticky`
+  Keep the generous section rhythm (`--section-top` 60–108 px, `--section-bottom`
+  76–132 px) so each section reads as its own block, and put no `position: sticky`
   on content sections (the Services tab sidebar `.svc-tabs` is the only sticky element).
 - Motion: `main.js` adds a 1.2 s scroll-triggered load-in (no delay, no
   stagger) to every `<section>` in `<main>` (except `.hero`) via `[data-anim]`
@@ -43,7 +44,10 @@
   Why-Proficiency image and legal sidebar all scroll normally. The home hero
   fills the first viewport (`calc(100svh - header)`) and carries the
   `.hero__scroll` arrow to `#stats`; the hero title is client-specified:
-  "Professional Metal Scaffolding Sale & Rental and Crane Dealership".
+  "Professional Metal Scaffolding Sale & Rental and Crane Dealer", with
+  "Metal Scaffolding" and "Crane Dealer" wrapped in `<strong class="xbold">`
+  (weight 800). On the home page, Our Services (`#services-title`, "Our Services")
+  is the second content section, right after the hero + stats strip.
 - Layout rule: no block should leave an obviously empty right side — three-item
   grids span three columns (`.process-grid--3`), and text inside agency cards,
   leader rows, FAQ answers and the About team note fills its column (no `ch`

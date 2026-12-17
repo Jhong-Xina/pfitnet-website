@@ -58,8 +58,8 @@
   --gutter: clamp(20px, 5vw, 56px);
   --container: 1320px;
   --header-h: 76px;
-  --section-top: clamp(34px, 4vw, 60px);
-  --section-bottom: clamp(56px, 7vw, 104px);
+  --section-top: clamp(60px, 7vw, 108px);
+  --section-bottom: clamp(76px, 9vw, 132px);
   --ease: cubic-bezier(0.22, 0.68, 0.16, 1);
 }
 
@@ -227,8 +227,8 @@ h3 {
   background: var(--paper);
 }
 .section--tight {
-  padding-top: clamp(22px, 2.8vw, 40px);
-  padding-bottom: clamp(36px, 4.6vw, 68px);
+  padding-top: clamp(36px, 4.4vw, 64px);
+  padding-bottom: clamp(48px, 6vw, 88px);
 }
 .section + .section:not(.cta-band) {
   border-top: 1px solid var(--line);
@@ -262,7 +262,7 @@ h3 {
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--gutter);
   align-items: start;
-  margin-bottom: clamp(26px, 3.2vw, 44px);
+  margin-bottom: clamp(34px, 4.2vw, 60px);
 }
 .section-head__aside {
   grid-column: 1 / 4;
@@ -785,8 +785,17 @@ h3 {
   flex: none;
 }
 .hero h1 {
-  font-size: clamp(2.15rem, 4.15vw, 3.9rem);
+  font-size: clamp(2.15rem, 4.1vw, 3.85rem);
   max-width: 20ch;
+}
+.hero h1 .xbold {
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+@media (min-width: 520px) {
+  .hero h1 .xbold {
+    white-space: nowrap;
+  }
 }
 .hero__lede {
   margin-top: clamp(22px, 2.6vw, 32px);
@@ -856,7 +865,7 @@ h3 {
 /* Stats strip */
 .stats {
   border-bottom: 1px solid var(--line);
-  padding-block: clamp(30px, 3.4vw, 44px);
+  padding-block: clamp(36px, 4.2vw, 56px);
 }
 .stats__grid {
   display: grid;
@@ -894,8 +903,8 @@ h3 {
 
 /* ---------- Clients & agencies ---------- */
 .trust {
-  padding-top: clamp(28px, 3.4vw, 48px);
-  padding-bottom: clamp(36px, 4.4vw, 64px);
+  padding-top: clamp(44px, 5.4vw, 80px);
+  padding-bottom: clamp(56px, 6.6vw, 96px);
 }
 .trust__head {
   display: grid;
@@ -1358,7 +1367,7 @@ h3 {
   font-size: 16.5px;
 }
 .team-photo {
-  margin-top: clamp(32px, 4vw, 52px);
+  margin-top: clamp(40px, 5vw, 72px);
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--gutter);
@@ -1402,8 +1411,8 @@ h3 {
 
 /* ---------- CTA band ---------- */
 .cta-band {
-  padding-top: clamp(40px, 5vw, 72px);
-  padding-bottom: clamp(52px, 6.4vw, 92px);
+  padding-top: clamp(64px, 8vw, 120px);
+  padding-bottom: clamp(72px, 9vw, 132px);
   border-top: 1px solid var(--line);
   background: var(--paper);
 }
@@ -1597,8 +1606,8 @@ h3 {
 
 /* ---------- Sub-page header ---------- */
 .page-head {
-  padding-top: clamp(22px, 2.8vw, 38px);
-  padding-bottom: clamp(20px, 2.6vw, 38px);
+  padding-top: clamp(30px, 3.6vw, 52px);
+  padding-bottom: clamp(26px, 3.2vw, 48px);
 }
 .crumbs {
   display: flex;
@@ -1653,7 +1662,7 @@ h3 {
   grid-template-columns: 208px minmax(0, 1fr);
   column-gap: clamp(24px, 3.4vw, 56px);
   align-items: start;
-  padding-bottom: clamp(36px, 4.6vw, 64px);
+  padding-bottom: clamp(48px, 6vw, 88px);
 }
 .svc-tabs {
   position: sticky;
@@ -1738,8 +1747,8 @@ h3 {
   margin-top: 0;
 }
 .svc-content > .section {
-  padding-top: clamp(28px, 3.4vw, 48px);
-  padding-bottom: clamp(36px, 4.6vw, 64px);
+  padding-top: clamp(44px, 5.6vw, 84px);
+  padding-bottom: clamp(56px, 7vw, 104px);
   border-top: 1px solid var(--line);
 }
 .svc-content > .section > .container {
@@ -1750,8 +1759,8 @@ h3 {
 .service-detail {
   width: min(100% - 2 * var(--gutter), var(--container));
   margin-inline: auto;
-  padding-top: clamp(30px, 3.6vw, 52px);
-  padding-bottom: clamp(40px, 5vw, 76px);
+  padding-top: clamp(48px, 6vw, 88px);
+  padding-bottom: clamp(56px, 7vw, 104px);
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: clamp(24px, 4.5vw, 72px);
@@ -1850,8 +1859,8 @@ h3 {
 .cranes-block {
   width: min(100% - 2 * var(--gutter), var(--container));
   margin-inline: auto;
-  padding-top: clamp(28px, 3.4vw, 48px);
-  padding-bottom: clamp(40px, 5vw, 76px);
+  padding-top: clamp(44px, 5.6vw, 84px);
+  padding-bottom: clamp(56px, 7vw, 104px);
   border-top: 1px solid var(--line);
 }
 .subtabs {
@@ -2044,8 +2053,8 @@ h3 {
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: clamp(24px, 4.5vw, 72px);
   row-gap: 30px;
-  padding-top: clamp(28px, 3.4vw, 48px);
-  padding-bottom: clamp(36px, 4.6vw, 68px);
+  padding-top: clamp(36px, 4.4vw, 64px);
+  padding-bottom: clamp(44px, 5.6vw, 84px);
   border-top: 1px solid var(--line);
   align-items: center;
 }
@@ -3525,13 +3534,12 @@ h3 {
 </div>
 
 <main id="main">
-
   <!-- ============ HERO ============ -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="container hero__grid">
       <div class="hero__copy">
         <p class="hero__meta">Hong Kong · Established 2004</p>
-        <h1 id="hero-title">Professional Metal Scaffolding Sale &amp; Rental and Crane Dealership</h1>
+        <h1 id="hero-title">Professional <strong class="xbold">Metal Scaffolding</strong> Sale &amp; Rental and <strong class="xbold">Crane Dealer</strong></h1>
         <p class="lede hero__lede">Proficiency (HK) Limited designs, supplies and rents metal scaffolding and cranes — with the expertise to use them safely. Quotations and method statements within 24 hours, and work starting as soon as 1 day after confirmation.</p>
         <div class="btn-row">
           <a class="btn btn--primary btn--lg" href="contact.html">Request a quotation
@@ -3572,6 +3580,83 @@ h3 {
       <div class="stat">
         <div class="stat__num" data-count="200" data-unit="t" data-unit-class="unit">200t</div>
         <p class="stat__label">Of scaffolding material supplied for Kai Tak Sports Park alone.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICES INDEX ============ -->
+  <section class="section" aria-labelledby="services-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-head__aside">What we do</p>
+        <div class="section-head__main">
+          <h2 id="services-title">Our Services</h2>
+          <p class="lede">From the first drawing to the final dismantle — scaffolding, cranes, site safety technology and consultancy, supplied and supported by one team.</p>
+        </div>
+      </div>
+      <div class="svc-index">
+        <div class="svc-index__list" data-svc-list>
+          <a class="svc-item is-active" href="services.html#scaffolding" data-caption="Kai Tak Sports Park — custom hanging platform for maintenance under the walkway.">
+            <span class="svc-item__num" aria-hidden="true">01</span>
+            <div>
+              <h3 class="svc-item__title">Metal scaffolding works
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </h3>
+              <p class="svc-item__desc">Sale, rental and design of SCAFOM-RUX metal falsework, formwork, access platforms and noise-barrier scaffolding.</p>
+              <div class="svc-item__thumb"><img src="assets/img/hanging-platform-service.jpg" alt="Custom hanging access platform suspended beneath a walkway" width="768" height="774" loading="lazy"></div>
+            </div>
+          </a>
+          <a class="svc-item" href="services.html#cranes" data-caption="City of Dreams, Macau — Kroll cranes supplied by Proficiency.">
+            <span class="svc-item__num" aria-hidden="true">02</span>
+            <div>
+              <h3 class="svc-item__title">Crane sales &amp; rental
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </h3>
+              <p class="svc-item__desc">Tower, crawler, mobile and gantry cranes from Wolffkran and Liebherr — matched to your site and programme.</p>
+              <div class="svc-item__thumb"><img src="assets/img/city-of-dreams-cranes.jpg" alt="Red Kroll tower cranes at the City of Dreams construction site" width="1280" height="1290" loading="lazy"></div>
+            </div>
+          </a>
+          <a class="svc-item" href="services.html#ai-equipment" data-caption="AI-assisted lifting and 4S-ready site safety equipment, available to buy or rent.">
+            <span class="svc-item__num" aria-hidden="true">03</span>
+            <div>
+              <h3 class="svc-item__title">AI construction equipment
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </h3>
+              <p class="svc-item__desc">4S-ready safety and green-energy equipment for sale or rental, from tower-crane monitors to pedestrian detection.</p>
+              <div class="svc-item__thumb"><img src="assets/img/ai-lifting-hook.jpg" alt="AI crane hook monitoring device with camera detail views" width="873" height="846" loading="lazy"></div>
+            </div>
+          </a>
+          <a class="svc-item" href="services.html#consultations" data-caption="Safety briefings and method statements before work starts on site.">
+            <span class="svc-item__num" aria-hidden="true">04</span>
+            <div>
+              <h3 class="svc-item__title">Site consultations
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </h3>
+              <p class="svc-item__desc">Reports and practical advice on crane and scaffolding planning, erection, dismantling and positioning.</p>
+              <div class="svc-item__thumb"><img src="assets/img/team-safety-briefing.jpg" alt="Site team in orange high-visibility vests and hard hats in a safety briefing" width="512" height="288" loading="lazy"></div>
+            </div>
+          </a>
+          <a class="svc-item" href="services.html#custom-works" data-caption="Truss C access scaffold — Kai Tak Sports Park.">
+            <span class="svc-item__num" aria-hidden="true">05</span>
+            <div>
+              <h3 class="svc-item__title">Custom works
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </h3>
+              <p class="svc-item__desc">Steel structure manufacturing and bespoke construction requests, handled through one direct line to our team.</p>
+              <div class="svc-item__thumb"><img src="assets/img/kai-tak-truss-c-scaffold.jpg" alt="Access scaffolding erected around the white tubular steel trusses at Kai Tak Sports Park" width="950" height="578" loading="lazy"></div>
+            </div>
+          </a>
+        </div>
+        <div class="svc-index__panel" aria-hidden="true">
+          <div class="svc-index__stage">
+            <img class="is-active" data-svc-img src="assets/img/hanging-platform-service.jpg" alt="" width="768" height="774" loading="lazy">
+            <img data-svc-img src="assets/img/city-of-dreams-cranes.jpg" alt="" width="1280" height="1290" loading="lazy">
+            <img data-svc-img src="assets/img/ai-lifting-hook.jpg" alt="" width="873" height="846" loading="lazy">
+            <img data-svc-img src="assets/img/team-safety-briefing.jpg" alt="" width="512" height="288" loading="lazy">
+            <img data-svc-img src="assets/img/kai-tak-truss-c-scaffold.jpg" alt="" width="950" height="578" loading="lazy">
+          </div>
+          <p class="figcaption-rule" data-svc-caption>Kai Tak Sports Park — custom hanging platform for maintenance under the walkway.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -3701,83 +3786,6 @@ h3 {
             </div>
           </li>
         </ol>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ SERVICES INDEX ============ -->
-  <section class="section" aria-labelledby="services-title">
-    <div class="container">
-      <div class="section-head">
-        <p class="section-head__aside">What we do</p>
-        <div class="section-head__main">
-          <h2 id="services-title">Five services, one point of contact.</h2>
-          <p class="lede">From the first drawing to the final dismantle — scaffolding, cranes, site safety technology and consultancy, supplied and supported by one team.</p>
-        </div>
-      </div>
-      <div class="svc-index">
-        <div class="svc-index__list" data-svc-list>
-          <a class="svc-item is-active" href="services.html#scaffolding" data-caption="Kai Tak Sports Park — custom hanging platform for maintenance under the walkway.">
-            <span class="svc-item__num" aria-hidden="true">01</span>
-            <div>
-              <h3 class="svc-item__title">Metal scaffolding works
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </h3>
-              <p class="svc-item__desc">Sale, rental and design of SCAFOM-RUX metal falsework, formwork, access platforms and noise-barrier scaffolding.</p>
-              <div class="svc-item__thumb"><img src="assets/img/hanging-platform-service.jpg" alt="Custom hanging access platform suspended beneath a walkway" width="768" height="774" loading="lazy"></div>
-            </div>
-          </a>
-          <a class="svc-item" href="services.html#cranes" data-caption="City of Dreams, Macau — Kroll cranes supplied by Proficiency.">
-            <span class="svc-item__num" aria-hidden="true">02</span>
-            <div>
-              <h3 class="svc-item__title">Crane sales &amp; rental
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </h3>
-              <p class="svc-item__desc">Tower, crawler, mobile and gantry cranes from Wolffkran and Liebherr — matched to your site and programme.</p>
-              <div class="svc-item__thumb"><img src="assets/img/city-of-dreams-cranes.jpg" alt="Red Kroll tower cranes at the City of Dreams construction site" width="1280" height="1290" loading="lazy"></div>
-            </div>
-          </a>
-          <a class="svc-item" href="services.html#ai-equipment" data-caption="AI-assisted lifting and 4S-ready site safety equipment, available to buy or rent.">
-            <span class="svc-item__num" aria-hidden="true">03</span>
-            <div>
-              <h3 class="svc-item__title">AI construction equipment
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </h3>
-              <p class="svc-item__desc">4S-ready safety and green-energy equipment for sale or rental, from tower-crane monitors to pedestrian detection.</p>
-              <div class="svc-item__thumb"><img src="assets/img/ai-lifting-hook.jpg" alt="AI crane hook monitoring device with camera detail views" width="873" height="846" loading="lazy"></div>
-            </div>
-          </a>
-          <a class="svc-item" href="services.html#consultations" data-caption="Safety briefings and method statements before work starts on site.">
-            <span class="svc-item__num" aria-hidden="true">04</span>
-            <div>
-              <h3 class="svc-item__title">Site consultations
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </h3>
-              <p class="svc-item__desc">Reports and practical advice on crane and scaffolding planning, erection, dismantling and positioning.</p>
-              <div class="svc-item__thumb"><img src="assets/img/team-safety-briefing.jpg" alt="Site team in orange high-visibility vests and hard hats in a safety briefing" width="512" height="288" loading="lazy"></div>
-            </div>
-          </a>
-          <a class="svc-item" href="services.html#custom-works" data-caption="Truss C access scaffold — Kai Tak Sports Park.">
-            <span class="svc-item__num" aria-hidden="true">05</span>
-            <div>
-              <h3 class="svc-item__title">Custom works
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </h3>
-              <p class="svc-item__desc">Steel structure manufacturing and bespoke construction requests, handled through one direct line to our team.</p>
-              <div class="svc-item__thumb"><img src="assets/img/kai-tak-truss-c-scaffold.jpg" alt="Access scaffolding erected around the white tubular steel trusses at Kai Tak Sports Park" width="950" height="578" loading="lazy"></div>
-            </div>
-          </a>
-        </div>
-        <div class="svc-index__panel" aria-hidden="true">
-          <div class="svc-index__stage">
-            <img class="is-active" data-svc-img src="assets/img/hanging-platform-service.jpg" alt="" width="768" height="774" loading="lazy">
-            <img data-svc-img src="assets/img/city-of-dreams-cranes.jpg" alt="" width="1280" height="1290" loading="lazy">
-            <img data-svc-img src="assets/img/ai-lifting-hook.jpg" alt="" width="873" height="846" loading="lazy">
-            <img data-svc-img src="assets/img/team-safety-briefing.jpg" alt="" width="512" height="288" loading="lazy">
-            <img data-svc-img src="assets/img/kai-tak-truss-c-scaffold.jpg" alt="" width="950" height="578" loading="lazy">
-          </div>
-          <p class="figcaption-rule" data-svc-caption>Kai Tak Sports Park — custom hanging platform for maintenance under the walkway.</p>
-        </div>
       </div>
     </div>
   </section>
