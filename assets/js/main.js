@@ -117,6 +117,48 @@
     });
   }
 
+  /* ---------- Sidebar: slides up slowly after 30px of downward scroll ----------
+     - scrolling down by 30px (beyond the first 30px of the page) tucks it away
+     - scrolling back up by 30px, or returning to within 30px of the top, brings it back */
+  var sidebar = $(".sidebar");
+  if (sidebar) {
+    var sbLastY = Math.max(window.scrollY, 0);
+    var sbDown = 0;
+    var sbUp = 0;
+    var sbTicking = false;
+    var sbThreshold = 30;
+    var updateSidebar = function () {
+      var y = Math.max(window.scrollY, 0);
+      var dy = y - sbLastY;
+      if (y <= sbThreshold) {
+        sidebar.classList.remove("is-away");
+        sbDown = 0;
+        sbUp = 0;
+      } else {
+        if (dy > 0) { sbDown += dy; sbUp = 0; }
+        else if (dy < 0) { sbUp += -dy; sbDown = 0; }
+        if (sbDown >= sbThreshold && !sidebar.classList.contains("is-away")) {
+          if (sidebar.contains(document.activeElement)) document.activeElement.blur();
+          if (typeof closeNavMenu === "function") closeNavMenu(false);
+          sidebar.classList.add("is-away");
+          sbDown = 0;
+        } else if (sbUp >= sbThreshold && sidebar.classList.contains("is-away")) {
+          sidebar.classList.remove("is-away");
+          sbUp = 0;
+        }
+      }
+      sbLastY = y;
+      sbTicking = false;
+    };
+    window.addEventListener("scroll", function () {
+      if (!sbTicking) {
+        sbTicking = true;
+        window.requestAnimationFrame(updateSidebar);
+      }
+    }, { passive: true });
+    updateSidebar();
+  }
+
   /* ---------- Footer year ---------- */
   $$("[data-year]").forEach(function (el) { el.textContent = String(new Date().getFullYear()); });
 
@@ -502,6 +544,73 @@
         fallbackToEmail();
       });
     });
+  }
+
+  /* ---------- Cranes sub-tabs (services page) ---------- */
+  var tablist = $('[role="tablist"][aria-label="Cranes"]');
+  if (tablist) {
+    var tabs = $$('[role="tab"]', tablist);
+    var tabPanels = tabs.map(function (t) { return document.getElementById(t.getAttribute("aria-controls")); });
+    var activateTab = function (idx, updateHash) {
+      tabs.forEach(function (t, i) {
+        var on = i === idx;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+        if (tabPanels[i]) tabPanels[i].hidden = !on;
+      });
+      if (updateHash && window.history && history.replaceState) {
+        history.replaceState(null, "", idx === 0 ? "#cranes" : "#" + tabPanels[idx].id);
+      }
+    };
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { activateTab(i, true); });
+      t.addEventListener("keydown", function (e) {
+        var next = null;
+        if (e.key === "ArrowRight") next = (i + 1) % tabs.length;
+        else if (e.key === "ArrowLeft") next = (i - 1 + tabs.length) % tabs.length;
+        else if (e.key === "Home") next = 0;
+        else if (e.key === "End") next = tabs.length - 1;
+        if (next !== null) {
+          e.preventDefault();
+          activateTab(next, true);
+          tabs[next].focus();
+        }
+      });
+    });
+    var openSaleTabFromHash = function () {
+      if (window.location.hash === "#cranes-on-sale") {
+        activateTab(1, false);
+        return true;
+      }
+      return false;
+    };
+    // Scroll to the top of the Cranes block (so the sub-tab bar stays visible).
+    var scrollToCranesBlock = function (smooth) {
+      var block = document.getElementById("cranes");
+      if (block) block.scrollIntoView({ behavior: smooth && !reduceMotion ? "smooth" : "auto", block: "start" });
+    };
+    // In-page links to #cranes-on-sale switch the tab and scroll to the block top.
+    document.addEventListener("click", function (e) {
+      var el = e.target;
+      while (el && el !== document) {
+        if (el.tagName === "A") {
+          var href = el.getAttribute("href") || "";
+          if (href === "#cranes-on-sale") {
+            e.preventDefault();
+            activateTab(1, true);
+            scrollToCranesBlock(true);
+          }
+          break;
+        }
+        el = el.parentNode;
+      }
+    });
+    window.addEventListener("hashchange", function () {
+      if (openSaleTabFromHash()) scrollToCranesBlock(false);
+    });
+    if (openSaleTabFromHash()) {
+      window.requestAnimationFrame(function () { scrollToCranesBlock(false); });
+    }
   }
 
   /* ---------- Section load-in on scroll (progressive enhancement) ----------

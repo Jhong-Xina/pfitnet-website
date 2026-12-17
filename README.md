@@ -2,10 +2,10 @@
 
 A ground-up rebuild of **www.pfitnet.com** for Proficiency (HK) Limited — metal scaffolding, crane sales & rental, AI construction equipment and site consultation services in Hong Kong (established 2004).
 
-- **Design direction:** Swiss-industrial editorial on one consistent white background. Warm-grey ink, safety orange used sparingly, **Archivo only** (single variable grotesque for display, UI and numerals), hairline rules, sharp corners, real project photography shown in frames that match their orientation, and a 1.2 s scroll-triggered load-in (no delay) for every section. No tinted section bands, no display serif, nothing sticky. The home hero fills the first viewport with a scroll-down arrow.
-- **Navigation:** interactive navbar (scrolls with the page, not sticky) — Home, About, **Services** (hover/click/keyboard dropdown with the five services + Cranes on sale), Cranes, Projects, Publications, Contact — plus an accessible mobile menu with large targets and Services sub-links.
+- **Design direction:** Swiss-industrial editorial on one consistent white background. Warm-grey ink, safety orange used sparingly, **Archivo only** (single variable grotesque for display, UI and numerals), hairline rules, sharp corners, real project photography shown in frames that match their orientation, and a 1.2 s scroll-triggered load-in (no delay) for every section. No tinted section bands, no display serif, nothing sticky. The home hero fills the first viewport with a scroll-down arrow. Section top padding is tight; CSS is inlined into every page so the first paint is already styled (no unstyled flash on navigation).
+- **Navigation:** interactive **sidebar rail** (desktop) — Home, About, **Services** (hover/click/keyboard flyout with the five services + Cranes on sale), Projects, Contact, plus a Quote button. Scrolling down 30 px slides the rail up out of view slowly (1 s); it returns when scrolling back up 30 px or within the first 30 px of the page. On mobile (≤ 980 px) the rail is replaced by a top header with a hamburger menu listing Home, About, Services (with sub-links), Projects and Contact. **Cranes live inside Services** as a sub-tab (Crane sales & rental | Cranes on sale) — there is no separate Cranes page; **Publications** has been removed.
 - **Stack:** hand-written static HTML, one CSS file, one vanilla-JS file. No build step, no framework, no external dependencies except lazy Google Maps embeds. Deploys on Netlify (configured via `netlify.toml`), GitHub Pages, Cloudflare Pages or any static host.
-- **Pages:** Home, About, Services, Cranes on Sale, Projects, Publications, Contact, Legal Declaration, Terms & Conditions, 404.
+- **Pages (8):** Home, About, Services (includes the Crane sales & rental / Cranes on sale sub-tabs), Projects, Contact, Legal Declaration, Terms & Conditions (full HTML text + PDF download), 404.
 - **Last pushed preview:** https://jhong-xina.github.io/pfitnet-website/ (reflects the last commit pushed to `main`; local changes since then are not deployed yet).
 
 ---
@@ -14,21 +14,19 @@ A ground-up rebuild of **www.pfitnet.com** for Proficiency (HK) Limited — meta
 
 ```
 .
-├── index.html              Home — hero, stats, client logo wall, agencies, why us, services index, project feature, track record, CTA
-├── about.html              About us — story, commitments, agencies, leadership
-├── services.html           5 services, process, FAQ (in-page sub-nav with scroll-spy)
-├── cranes.html             Liebherr 200 EC-H 10 Litronic listings (2013 + 2012), comparison, catalogue PDF
+├── index.html              Home — full-viewport hero + scroll arrow, stats, client logo wall, agencies, why us, services index, project feature, track record, CTA
+├── about.html              About us — story, 3-column commitments, agencies, leadership + "On site" team block
+├── services.html           5 services (sticky-free sub-nav with scroll-spy); Cranes block has sub-tabs: Crane sales & rental | Cranes on sale (2 Liebherr listings + comparison table); process; FAQ
 ├── projects.html           Filterable 15-photo project gallery with lightbox
-├── publications.html       News & publications ("Comments on the new 4S regulations")
 ├── contact.html            Quotation form (Netlify Forms + fallback), contact channels, office + warehouse maps
 ├── legal.html              Legal declaration
-├── terms.html              Terms & Conditions (TOC + embedded PDF)
+├── terms.html              Terms & Conditions — full HTML text (preamble + 26 sections, 94 clauses) with linked contents and PDF download
 ├── 404.html                Not-found page
-├── netlify.toml            Netlify config: publish dir, legacy 301 redirects, security headers/CSP, asset caching
-├── AGENTS.md               Instructions for AI coding agents (includes: never commit/push unless explicitly told)
+├── netlify.toml            Netlify config: publish dir, legacy 301 redirects, security headers/CSP, asset caching, docs-only build skip
+├── AGENTS.md               Instructions for AI coding agents (never commit/push unless explicitly told)
 ├── assets/
-│   ├── css/main.css        Design system + all styles (white background everywhere, section load-in, navbar dropdown)
-│   ├── js/main.js          Nav dropdown, mobile nav, counters, service switcher, gallery filter + lightbox, FAQ, scroll-spy, form, section load-in
+│   ├── css/main.css        Design system source (inlined into every page by tools/inline_css.py)
+│   ├── js/main.js          Sidebar scroll behaviour, mobile nav, flyout, counters, service switcher, gallery filter + lightbox, crane sub-tabs, FAQ, scroll-spy, form, section load-in
 │   ├── fonts/              Self-hosted Archivo variable font (woff2, 88 KB) — the only typeface
 │   ├── img/                Optimised photographs, logo-mark, favicons, og-image + logos/
 │   └── docs/               Terms & Conditions PDF, Liebherr 200 EC-H catalogue PDF
@@ -37,6 +35,7 @@ A ground-up rebuild of **www.pfitnet.com** for Proficiency (HK) Limited — meta
 │   └── CONTENT-INVENTORY.md  Crawl results, old→new content map, copy-edit log, asset map, items to confirm
 ├── tools/
 │   ├── build_assets.py     Rebuilds optimised photos/favicons/OG card and copies the curated logo set
+│   ├── inline_css.py       Inlines assets/css/main.css into every *.html (run after editing the CSS)
 │   └── logo-sources/       Curated high-quality logo files (official sites, Wikipedia SVG, captured legacy logos)
 ├── robots.txt · sitemap.xml · .nojekyll
 ```
@@ -81,7 +80,7 @@ Go to https://app.netlify.com/drop and drag the whole `pfitnet-website` folder i
 | Feature | Detail |
 |---|---|
 | **Build** | `publish = "."`, no build command. |
-| **Legacy redirects (301)** | Old Google Sites URLs → new pages: `/home` → `/`, `/about-us` → `/about.html`, `/our-services` → `/services.html`, `/our-services/cranes-on-sale` → `/cranes.html`, `/past-projects` → `/projects.html`, `/publications` → `/publications.html`, `/contact-us` → `/contact.html`, `/legal-declaration` → `/legal.html`, `/TC` and `/tc` → `/terms.html`. |
+| **Legacy redirects (301)** | Old Google Sites and retired URLs → new pages: `/home` → `/`, `/about-us` → `/about.html`, `/our-services` → `/services.html`, `/our-services/cranes-on-sale`, `/cranes` and `/cranes.html` → `/services.html#cranes-on-sale`, `/past-projects` → `/projects.html`, `/publications` and `/publications.html` → `/services.html#ai-equipment`, `/contact-us` → `/contact.html`, `/legal-declaration` → `/legal.html`, `/TC` and `/tc` → `/terms.html`. |
 | **Security headers** | `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `Strict-Transport-Security`, and a Content-Security-Policy that allows only self-hosted assets, inline styles/JSON-LD, and Google Maps iframes. |
 | **Caching** | `/assets/*` (fonts, images, CSS, JS, PDFs) cached for 7 days; HTML revalidates. |
 
@@ -129,12 +128,13 @@ The site still works on GitHub Pages unchanged (`netlify.toml` is simply ignored
 
 ## Editing guide
 
-- **Colours, type, spacing** live in the `:root` token block at the top of `assets/css/main.css`. Keep `--paper` white: every page uses one white background; separate sections with spacing and 1px hairlines, not tinted bands.
+- **Colours, type, spacing** live in the `:root` token block at the top of `assets/css/main.css` — the single source of truth. **After editing it, run `python3 tools/inline_css.py`** to refresh the inline `<style data-inline-css>` block in every page (the CSS is inlined so the first paint is always styled — no unstyled flash when navigating, including in raw previews). Keep `--paper` white and section top padding tight (`--section-top`).
 - **Fonts:** Archivo only (`assets/fonts/archivo-normal.woff2`). Do not add another display serif.
-- **Header, mobile menu, footer and CTA band** are repeated in every HTML file (no templating). When adding a page, copy the nav blocks and set `aria-current="page"` on the matching desktop and mobile links.
+- **Sidebar, mobile header, mobile menu, footer and CTA band** are repeated in every HTML file (no templating). Sidebar items: Home, About, Services (flyout), Projects, Contact; set `aria-current="page"` on the matching sidebar and mobile links.
+- **Cranes** are not a separate page: they live in the Services page's `.cranes-block` (`id="cranes"`) as two sub-tabs — `#crane-services` (Crane sales & rental) and `#cranes-on-sale` (Cranes on sale, two Liebherr listings + comparison table). Deep links to `services.html#cranes-on-sale` open the second tab automatically.
 - **Section load-in:** `main.js` tags the content blocks of each `<section>` in `<main>` with `data-anim`; CSS eases them in over **1.2 s with no delay** as soon as they enter the viewport. The hero uses its own CSS animation and is skipped.
 - **No sticky positioning:** the header, services sub-nav, services photo panel, Why-Proficiency image and legal sidebar all scroll normally. The home hero is `min-height: calc(100svh - header)` with a `.hero__scroll` down-arrow link to `#stats`; the stats strip has no top rule so no line sits at the fold. About's three commitments use `.process-grid--3`; the team block pairs the photo with an "On site" note column. Reduced motion, disabled JavaScript and an observer-independent scroll fallback all leave content visible — and sections that have not been scrolled to stay unrevealed no matter how long a visitor waits.
-- **Navbar dropdown:** markup lives in `.nav-item[data-nav-item]` — `.nav-item__toggle` (`aria-expanded`, `aria-controls="services-menu"`) plus `.nav-menu`. Behaviour (hover intent, click, Escape, arrow keys, outside click) is in `main.js`.
+- **Services flyout:** markup lives in `.side-item.nav-item[data-nav-item]` inside `.sidebar` — `.nav-item__toggle` (`aria-expanded`, `aria-controls="services-menu"`) plus `.nav-menu`. Behaviour (hover intent, click, Escape, arrow keys, outside click) and the sidebar hide-on-scroll logic (30 px thresholds, 1 s ease) are in `main.js`.
 - **Images:** add to `assets/img/`, resize photos to ≤ 1600 px wide and include `width`/`height` attributes. `tools/build_assets.py` shows the optimisation pipeline (Pillow; captured originals in `../pfitnet-research/images`).
 - **Logos:** curated files live in `tools/logo-sources/` and are copied to `assets/img/logos/` by `tools/build_assets.py`. Client logos sit in the home `.logo-wall` (`.logo--wide`, `.logo--tall` classes adjust optical size); agency cards use `.agency-grid` + `.agency-card`.
 
@@ -142,7 +142,7 @@ The site still works on GitHub Pages unchanged (`netlify.toml` is simply ignored
 
 ## QA summary (December 2026, tested against a local Netlify simulator)
 
-- **Layout:** no horizontal overflow at 1440 px, 820 px or 390 px across all 10 pages; one `h1` per page; no broken images, CSP violations or console errors.
+- **Layout:** no horizontal overflow at 1440 px, 820 px or 390 px across all 8 pages; one `h1` per page; no broken images, CSP violations or console errors.
 - **Background:** computed background of every `<section>` and content panel on every page is white (transparent over white); only the footer is charcoal.
 - **Fonts:** only Archivo is loaded; the nav dropdown, CTA statement, stat numerals and section numerals all render in Archivo.
 - **Navbar:** Home link present on every page (desktop + mobile); Services dropdown verified for hover open/close, click toggle, outside click, ArrowDown/ArrowUp navigation, Escape with focus return; mobile menu includes Home first and six Services sub-links.
@@ -150,7 +150,9 @@ The site still works on GitHub Pages unchanged (`netlify.toml` is simply ignored
 - **Hero & layout:** hero fills the first viewport at 1440×900, 1280×720 and 1920×1080; no element uses `position: sticky`; hero title reads "Professional Metal Scaffolding Sale & Rental and Crane Dealership"; scroll arrow scrolls to the stats strip; About's 3 commitments span three equal columns, agency/leader text fills its columns, and the team block pairs the photo with a filled note column.
 - **Forms:** Netlify POST path verified (payload includes `form-name=quote`, all fields, honeypot empty; success panel, form reset, WhatsApp link). The mailto fallback still exists for non-Netlify hosts but is intentionally **not** exercised by the test suite.
 - **Other interactions:** mobile menu (focus, Esc, navigate), stat count-up, service hover/focus switcher, gallery filters, lightbox (arrows, buttons, Esc), FAQ accordion, services scroll-spy, footer year.
-- **Test totals (Netlify simulator):** 30/30 layout checks · 30/30 feature tests · 16/16 typography/spacing/hero/animation checks · 20/20 interaction tests.
+- **Test totals (Netlify simulator):** 24/24 layout checks (8 pages × 3 widths) · 28/28 feature tests · 17/17 hero/spacing/animation checks · 17/17 sidebar/cranes-tabs/padding checks · 7/7 inlined-CSS + HTML-terms checks · 20/20 interaction tests.
+- **No FOUC:** every page loads with zero external `.css` requests — the stylesheet is inline, so first paint is styled (verified: all inline style sheets parsed with 300+ rules, no `<link rel="stylesheet">`).
+- **Terms page:** full Terms & Conditions rendered as HTML (preamble + order of precedence + 26 sections, 94 clauses, ~6,400 words, 27 working contents links, PDF remains as download/open link) — no PDF iframe, so no raw-PDF gibberish in previews or on mobile.
 - **Netlify config:** `netlify.toml` parsed successfully; redirects return 301 to the right targets; headers (CSP, security, cache) applied by the simulator.
 
 ---

@@ -32,6 +32,8 @@
 - Backgrounds: every page and every section is white (`--paper`); separate
   sections with spacing and 1px hairlines, not tinted/grey bands. Only the
   footer is charcoal. Do not add borders/gridlines around the client logo wall.
+  Keep section top padding tight (`--section-top`) and put no `position: sticky`
+  on content sections.
 - Motion: `main.js` adds a 1.2 s scroll-triggered load-in (no delay, no
   stagger) to every `<section>` in `<main>` (except `.hero`) via `[data-anim]`
   / `.is-inview`. Keep it progressive: visible without JS, disabled under
@@ -50,9 +52,18 @@
   Kroll Cranes is no longer an agent — do not add Kroll agency claims or its
   logo (historical project captions for the City of Dreams are the only
   remaining mentions).
-- Navigation: Home, About, Services (with dropdown), Cranes, Projects,
-  Publications, Contact — duplicated in every HTML file; keep desktop nav,
-  mobile nav and `aria-current="page"` in sync across all pages.
+- Navigation: desktop **sidebar rail** (`aside.sidebar`) with Home, About,
+  Services (flyout), Projects, Contact + Quote; mobile top header + hamburger
+  menu with Services sub-links. Duplicated in every HTML file; keep sidebar,
+  mobile nav and `aria-current="page"` in sync. Cranes live inside
+  `services.html` as sub-tabs under `#cranes` (`#crane-services` and
+  `#cranes-on-sale`); there is no cranes.html or publications.html page —
+  `netlify.toml` redirects the retired URLs to `services.html` anchors.
+- CSS workflow: `assets/css/main.css` is inlined into every page's `<head>`
+  (`<style data-inline-css="assets/css/main.css">`) to prevent FOUC. After
+  editing main.css always run `python3 tools/inline_css.py`.
+- Terms (`terms.html`) is rendered as full HTML (preamble + 26 sections) with
+  the PDF as a download/open link — never embed the PDF in an iframe.
 - Research and content decisions: `docs/RESEARCH.md`,
   `docs/CONTENT-INVENTORY.md`. Open content questions for the client are in
   `docs/CONTENT-INVENTORY.md` §5.

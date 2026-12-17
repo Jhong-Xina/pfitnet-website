@@ -27,7 +27,17 @@
 
 [[redirects]]
   from = "/our-services/cranes-on-sale"
-  to = "/cranes.html"
+  to = "/services.html#cranes-on-sale"
+  status = 301
+
+[[redirects]]
+  from = "/cranes"
+  to = "/services.html#cranes-on-sale"
+  status = 301
+
+[[redirects]]
+  from = "/cranes.html"
+  to = "/services.html#cranes-on-sale"
   status = 301
 
 [[redirects]]
@@ -37,7 +47,12 @@
 
 [[redirects]]
   from = "/publications"
-  to = "/publications.html"
+  to = "/services.html#ai-equipment"
+  status = 301
+
+[[redirects]]
+  from = "/publications.html"
+  to = "/services.html#ai-equipment"
   status = 301
 
 [[redirects]]
