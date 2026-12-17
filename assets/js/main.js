@@ -255,25 +255,73 @@
     });
   });
 
-  /* ---------- Services sub-nav scroll spy ---------- */
+  /* ---------- Services tab sidebar: scroll-spy + in-page tab scrolling ----------
+     The highlighted tab always follows the section currently under the reading line
+     (35% down the viewport), whether the visitor scrolls manually or clicks a tab.
+     Clicking a tab scrolls in-page via JS (preventDefault) so it also works inside
+     raw-HTML preview wrappers that would otherwise reload the page. */
   var subnav = $("[data-subnav]");
-  if (subnav && "IntersectionObserver" in window) {
-    var spyLinks = $$("a[href^='#']", subnav);
-    var spyMap = {};
-    spyLinks.forEach(function (a) { spyMap[a.getAttribute("href").slice(1)] = a; });
-    var spySections = Object.keys(spyMap).map(function (id) { return document.getElementById(id); }).filter(Boolean);
-    if (spySections.length) {
-      var sObs = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            spyLinks.forEach(function (a) { a.classList.remove("is-active"); });
-            var link = spyMap[entry.target.id];
-            if (link) link.classList.add("is-active");
-          }
-        });
-      }, { rootMargin: "-38% 0px -55% 0px", threshold: 0 });
-      spySections.forEach(function (sec) { sObs.observe(sec); });
-    }
+  if (subnav) {
+    // Match by class and read the fragment after the last "#", so the tabs keep
+    // working even in preview wrappers that rewrite href attributes.
+    var spyLinks = $$("a.svc-tab", subnav);
+    var spyItems = spyLinks.map(function (a) {
+      var href = a.getAttribute("href") || "";
+      var hashIdx = href.lastIndexOf("#");
+      var id = hashIdx >= 0 ? href.slice(hashIdx + 1) : "";
+      return { link: a, id: id, el: document.getElementById(id) };
+    }).filter(function (it) { return it.el; });
+    var spySections = spyItems.map(function (it) { return it.el; });
+    var spyCurrent = -1;
+    var setSpy = function (idx) {
+      if (idx === spyCurrent) return;
+      spyCurrent = idx;
+      spyItems.forEach(function (it, i) {
+        it.link.classList.toggle("is-active", i === idx);
+        if (i === idx) it.link.setAttribute("aria-current", "true");
+        else it.link.removeAttribute("aria-current");
+      });
+    };
+    var computeSpy = function () {
+      if (!spySections.length) return;
+      var ref = Math.max(140, Math.min(window.innerHeight * 0.35, 320));
+      var idx = 0;
+      for (var i = 0; i < spySections.length; i++) {
+        if (spySections[i].getBoundingClientRect().top <= ref) idx = i;
+      }
+      // At the bottom of the page the last section is the one being read.
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+        idx = spySections.length - 1;
+      }
+      setSpy(idx);
+    };
+    var spyTicking = false;
+    var onSpyScroll = function () {
+      if (!spyTicking) {
+        spyTicking = true;
+        window.requestAnimationFrame(function () { spyTicking = false; computeSpy(); });
+      }
+    };
+    window.addEventListener("scroll", onSpyScroll, { passive: true });
+    window.addEventListener("resize", onSpyScroll);
+    window.addEventListener("hashchange", function () { window.setTimeout(computeSpy, 80); });
+    window.addEventListener("load", computeSpy);
+    window.setTimeout(computeSpy, 250);
+    window.setTimeout(computeSpy, 900);
+
+    spyLinks.forEach(function (link, i) {
+      link.addEventListener("click", function (e) {
+        var item = spyItems[i];
+        if (!item) return;
+        e.preventDefault();
+        setSpy(i);
+        item.el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+        if (window.history && history.replaceState) {
+          history.replaceState(null, "", "#" + item.id);
+        }
+      });
+    });
+    computeSpy();
   }
 
   /* ---------- Projects: filter + lightbox ---------- */
@@ -595,7 +643,7 @@
       while (el && el !== document) {
         if (el.tagName === "A") {
           var href = el.getAttribute("href") || "";
-          if (href === "#cranes-on-sale") {
+          if (/#cranes-on-sale$/.test(href)) {
             e.preventDefault();
             activateTab(1, true);
             scrollToCranesBlock(true);
