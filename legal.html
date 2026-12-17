@@ -27,8 +27,23 @@
       </span>
     </a>
     <nav class="site-nav" aria-label="Primary">
+      <a class="site-nav__link" href="index.html" data-nav="home">Home</a>
       <a class="site-nav__link" href="about.html" data-nav="about">About</a>
-      <a class="site-nav__link" href="services.html" data-nav="services">Services</a>
+      <div class="nav-item" data-nav-item>
+        <a class="site-nav__link" href="services.html" data-nav="services">Services</a>
+        <button class="nav-item__toggle" type="button" aria-expanded="false" aria-controls="services-menu" aria-label="Open services menu">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="nav-menu" id="services-menu" aria-label="Services">
+          <p class="nav-menu__label">Services</p>
+          <a href="services.html#scaffolding"><span>Metal scaffolding</span><span class="nav-menu__num">01</span></a>
+          <a href="services.html#cranes"><span>Crane sales &amp; rental</span><span class="nav-menu__num">02</span></a>
+          <a href="services.html#ai-equipment"><span>AI construction equipment</span><span class="nav-menu__num">03</span></a>
+          <a href="services.html#consultations"><span>Site consultations</span><span class="nav-menu__num">04</span></a>
+          <a href="services.html#custom-works"><span>Custom works</span><span class="nav-menu__num">05</span></a>
+          <a class="nav-menu__foot" href="cranes.html"><span>Cranes on sale</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
       <a class="site-nav__link" href="cranes.html" data-nav="cranes">Cranes</a>
       <a class="site-nav__link" href="projects.html" data-nav="projects">Projects</a>
       <a class="site-nav__link" href="publications.html" data-nav="publications">Publications</a>
@@ -45,12 +60,23 @@
 <div class="mobile-nav" id="mobile-nav">
   <nav aria-label="Mobile">
     <ul class="mobile-nav__list">
-      <li><a href="about.html">About <span>01</span></a></li>
-      <li><a href="services.html">Services <span>02</span></a></li>
-      <li><a href="cranes.html">Cranes <span>03</span></a></li>
-      <li><a href="projects.html">Projects <span>04</span></a></li>
-      <li><a href="publications.html">Publications <span>05</span></a></li>
-      <li><a href="contact.html">Contact <span>06</span></a></li>
+      <li><a href="index.html">Home <span>01</span></a></li>
+      <li><a href="about.html">About <span>02</span></a></li>
+      <li class="mobile-nav__group">
+        <a href="services.html">Services <span>03</span></a>
+        <ul class="mobile-nav__sub" aria-label="Services">
+          <li><a href="services.html#scaffolding">Metal scaffolding</a></li>
+          <li><a href="services.html#cranes">Crane sales &amp; rental</a></li>
+          <li><a href="services.html#ai-equipment">AI construction equipment</a></li>
+          <li><a href="services.html#consultations">Site consultations</a></li>
+          <li><a href="services.html#custom-works">Custom works</a></li>
+          <li><a href="cranes.html">Cranes on sale</a></li>
+        </ul>
+      </li>
+      <li><a href="cranes.html">Cranes <span>04</span></a></li>
+      <li><a href="projects.html">Projects <span>05</span></a></li>
+      <li><a href="publications.html">Publications <span>06</span></a></li>
+      <li><a href="contact.html">Contact <span>07</span></a></li>
     </ul>
   </nav>
   <div class="mobile-nav__foot">
@@ -188,7 +214,7 @@
       <div class="footer-bottom__links">
         <a href="legal.html">Legal declaration</a>
         <a href="terms.html">Terms &amp; conditions</a>
-        <span>Sole Hong Kong agent: SCAFOM-RUX · Wolffkran · Kroll</span>
+        <span>Sole Hong Kong agent: SCAFOM-RUX · Wolffkran</span>
       </div>
     </div>
   </div>

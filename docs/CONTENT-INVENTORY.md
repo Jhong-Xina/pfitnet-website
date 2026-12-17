@@ -2,7 +2,24 @@
 
 **Source crawled:** `https://www.pfitnet.com` (Google Sites), 17 December 2026 — Home, About Us, Our Services, Cranes-On-Sale, Past Projects, Publications, Contact Us, Legal Declaration, Terms & Conditions.
 **Method:** raw HTML of every page + headless-browser render (text, DOM order, live layout and screenshots) + original images and embedded Google Drive PDFs downloaded through the browser session.
-**Result:** every piece of usable copy, all 24 photographs used, 11 partner logos, both PDFs, and the office/warehouse map coordinates were carried into the new static site. Typos and broken phrasing were copy-edited; facts were preserved. Anything that needs the client's confirmation is listed in §5.
+**Result:** every piece of usable copy, all 24 photographs used, 8 client logos + 2 manufacturer logos, both PDFs, and the office/warehouse map coordinates were carried into the new static site. Typos and broken phrasing were copy-edited; facts were preserved. Anything that needs the client's confirmation is listed in §5.
+
+---
+
+## 0. Revision log (17 December 2026, client review — not yet pushed)
+
+| Change | Detail |
+|---|---|
+| **Display serif removed** | Instrument Serif deleted from the CSS, HTML and `assets/fonts/`. Every heading, quote, stat and numeral is now **Archivo only**. The charter pull-quote in the CTA band is restyled as an Archivo statement. |
+| **Single white background** | All grey section bands (`.section--surface`), the form panel, pull-note and legal sidebar are now white; panels use 1px hairlines. Only the charcoal footer remains dark. |
+| **Section load-ins** | Every `<section>` in `<main>` (except the hero, which keeps its own entrance) now staggers its content blocks in on scroll via `[data-anim]` / `.is-inview`. Without JS, under `prefers-reduced-motion`, or after a 4 s failsafe, everything is visible. |
+| **Navbar rebuilt** | Added a **Home** link to desktop and mobile nav; **Services** is now an interactive dropdown (hover, click, Enter/Space, Arrow keys, Escape, outside click, focus return) linking the five services + Cranes on sale; the mobile menu lists Services sub-links. Nav numbering became 01 Home … 07 Contact. |
+| **"Trusted by Hong Kong's construction leaders" rebuilt** | Old uneven `.logo-grid` replaced by `.logo-wall`: a uniform 4×2 hairline matrix (2×4 on tablet/mobile) with full-colour, optically balanced logos — no greyscale filter, no empty holes. Heading now uses the standard editorial section layout. |
+| **Agencies rebuilt** | Separate "Our agencies" section (home) and "Our agencies" block (About) as two editorial columns (`.agency-card`): number, role tag, large logo, name + discipline, description, link. |
+| **Kroll Cranes removed as an agency** | Agency claims removed from home stats (3 → 2), "Why Proficiency", services index, services page, FAQ, cranes page, footers, meta descriptions and logos (`kroll.png` deleted). Historical project captions for the City of Dreams still name Kroll cranes as the cranes supplied at the time — see §5 item 12. |
+| **Logos upgraded** | Official website logos sourced for Leighton, Build King, Dragages, Hip Hing, SCAFOM-RUX (recoloured navy for white backgrounds) and Wolffkran; Wikipedia SVG for Sun Hung Kai Properties; legacy captured logos retained for New World Construction, Paul Y. Engineering and Sunley. See §4.2. |
+| **Netlify readiness** | Added `netlify.toml` (publish `.`, 301 redirects from the old Google Sites URLs, security headers + CSP, asset caching); contact form now posts to **Netlify Forms** (form `quote`) with automatic mailto + WhatsApp fallback. See README. |
+| **Repo policy** | `AGENTS.md` (project) and the global OpenCode `AGENTS.md` now forbid committing or pushing unless explicitly instructed, to avoid burning Netlify deploy credits. |
 
 ---
 
@@ -10,8 +27,8 @@
 
 | Old page (Google Sites) | New file | Notes |
 |---|---|---|
-| `/home` | `index.html` | Rebuilt as editorial hero, stats, trust logos, "Why Proficiency" (Experience / Efficiency / Excellence), interactive services index, Kai Tak Sports Park feature, track record list, charter CTA. |
-| `/about-us` | `about.html` | Story, three commitments, partners (SCAFOM-RUX, Wolffkran, Kroll), leadership (Richard Kwan, Harry Kwan, John Ho). |
+| `/home` | `index.html` | Rebuilt as editorial hero, stats, client logo wall ("Trusted by Hong Kong's construction leaders"), agencies section, "Why Proficiency" (Experience / Efficiency / Excellence), interactive services index, Kai Tak Sports Park feature, track record list, charter CTA. |
+| `/about-us` | `about.html` | Story, three commitments, agencies (SCAFOM-RUX, Wolffkran), leadership (Richard Kwan, Harry Kwan, John Ho). |
 | `/our-services` | `services.html` | Five services with anchor sub-nav + scroll-spy, four-step process, six-question FAQ. |
 | `/our-services/cranes-on-sale` | `cranes.html` | Two Liebherr 200 EC-H 10 Litronic listings (2013 and 2012), comparison table, self-hosted catalogue PDF, "more cranes" band. |
 | `/past-projects` | `projects.html` | 15 photographs in a filterable gallery (Scaffolding 10 · Cranes 5 · Overseas 3) with lightbox. |
@@ -32,8 +49,9 @@
 | Hero headline "The scaffolding and cranes behind Hong Kong's biggest builds." | Old hero: "PROFICIENCY (HK) Ltd. / Professional Crane & Scaffolding Solutions / Proudly served for over 30 years" + "Build Hong Kong's Future Together With Us" | Rewritten around the concrete value proposition; "30 years" claim reconciled with 2004 founding (see §5.3). |
 | Hero lede | About + home: "Quotations and detailed scaffolding methods statements can be provided within 24 hours… both small and large scale"; "can initiate services as early as 1 day after order confirmation subject to contract" | Condensed, typos fixed. |
 | Hero caption | Past Projects: "The Construction of the City of Dreams in Macau using cranes (Kroll Cranes) provided by us" | Kept as caption: "City of Dreams, Cotai, Macau — Kroll cranes supplied by Proficiency." |
-| Stats: 20+ yrs · 24h · 3 agencies · 200t | About: "established in 2004 … over 20 years"; Home: "full quotations within 24 hours"; About/Services: SCAFOM-RUX sole agent, Wolffkran + Kroll only agent; Past Projects: "close to 200 tons of scaffolding material" | Digitised, labelled, count-up animation. |
-| Trust logos (8 contractors, 3 manufacturers) | Home "Trusted by Local Construction Leaders" + About "Our Partners" | Real logos kept; grayscale→colour on hover; no marquee. |
+| Stats: 20+ yrs · 24h · 2 agencies · 200t | About: "established in 2004 … over 20 years"; Home: "full quotations within 24 hours"; About/Services: SCAFOM-RUX sole agent, Wolffkran only agent (Kroll removed Dec 2026); Past Projects: "close to 200 tons of scaffolding material" | Digitised, labelled, count-up animation. |
+| Client logo wall (8 contractors) | Home "Trusted by Local Construction Leaders" | Rebuilt as a uniform 4×2 hairline matrix, full colour, optically sized logos upgraded from official sources; hover scale; no marquee. |
+| Agencies section (2 manufacturers) | Home "Our Partners" / About partner logos + Services copy | Rebuilt as two editorial columns (`.agency-card`): SCAFOM-RUX and Wolffkran only; Kroll removed. |
 | Experience / Efficiency / Excellence | Home "Why Choose Us?" copy | Copy-edited (fixed "Efficiencey", "extereme", "comprimising"); now numbered editorial rows with a real photo. |
 | Services index | Home "Our Core Services" (four cards) + Services page (five services) | Unified to five services; hover/focus swaps the photograph. |
 | Kai Tak feature | Past Projects "Kai Tak Sports Park": "close to 200 tons … for the construction and maintainence", four "Our Works include" bullets | Rewritten and the four bullets kept verbatim in meaning. |
@@ -46,7 +64,7 @@
 | Page title "Two decades keeping Hong Kong's sites safe and moving." | About Us opening paragraphs | Rewritten; all facts kept (2004, Hong Kong, 20+ years, AI products, safety consultations, trained team). |
 | Story paragraphs | About Us paragraph 1–3 | Light copy-edit ("comprimising" → "compromising", "methods statements" → "method statements"); meaning unchanged. |
 | Three commitments | About Us + Home: "We believe in quick and safe action"; "affordable … never compromising on quality"; 24-hour quotations | Structured as three numbered commitments. |
-| Partners | About Us partner logos + Services copy (SCAFOM-RUX sole agent; Wolffkran "German-swiss"; Kroll "Denmark") | Logos + 2-sentence descriptions. |
+| Agencies | About Us partner logos + Services copy (SCAFOM-RUX sole agent; Wolffkran "German-swiss") | Two editorial columns; Kroll entry removed. |
 | Leadership | About Us "Meet Our Main Experts" | Names/roles/bios kept; punctuation and grammar fixed ("pursing in the field of architecture" → "trained in architecture"). |
 | Team photograph | Home / About: workers in orange vests | Captioned "Site briefings come first…" (supports the copy; no new factual claims). |
 
@@ -54,7 +72,7 @@
 | # | New section | Source content kept |
 |---|---|---|
 | 01 | Metal scaffolding works | Sole agent SCAFOM-RUX; drawings + quotations ASAP → "within 24 hours"; list: metal falsework and formwork scaffolding; access platforms; noise-barrier / item-propping scaffolding; any other type. |
-| 02 | Tower crane sales & services | Only agent in HK for Wolffkran and Kroll; "best products at the best prices"; flat-top/A-top tower cranes; crawler & mobile; gantry; others on enquiry; "over 30 years of expertise" in cranes retained; **added** "Luffing jib cranes" (see §5.6). |
+| 02 | Tower crane sales & services | Only agent in HK for Wolffkran (Kroll reference removed Dec 2026); "best products at the best prices"; flat-top/A-top tower cranes; crawler & mobile; gantry; others on enquiry; "over 30 years of expertise" in cranes retained; **added** "Luffing jib cranes" (see §5.6). |
 | 03 | AI construction equipment | 4S regulation paragraph; products and brands: AI-Lift Tower Crane 4S Monitor System — Lighthouse Inno-Lab Ltd.; On-vehicle AI Pedestrian Detection System — Blaxtair; Light tower site energy generators — Luxtower; Battery & flywheel systems — Dumarey; others on request; sale and rental. |
 | 04 | Site consultation services | Long-standing company, hundreds of projects; reports on planning/safety; crane erection, dismantling, positioning; advice on crane type; scaffolding erection, dismantling, design, positioning. |
 | 05 | Custom works & enquiries | "customary works including steel structure manufacturing works, or any other custom request in relation to construction". **Added** illustrative bullets (see §5.7). |
@@ -169,9 +187,19 @@ Captions were lightly copy-edited for grammar; one-sentence descriptors were add
 ### 4.2 Logos and brand marks
 | New file | Source | Notes |
 |---|---|---|
-| `logo-mark.png` | Icon cropped from old 180×180 site icon (2105d038b0fb) | Header mark + rebuilt favicons: `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` |
+| `logo-mark.png` (curated logo files also archived in `tools/logo-sources/`) | Icon cropped from old 180×180 site icon (2105d038b0fb) | Header mark + rebuilt favicons: `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` |
 | `og-image.jpg` | Built from `kai-tak-aerial.jpg` | 1200×630 social card |
-| `logos/scafom-rux.png`, `wolffkran.png`, `kroll.png` | About/Home partner logos | Trimmed, white made transparent |
+| `logos/scafom-rux.png` | **Official** scafom-rux.com `logo.svg` (white wordmark recoloured navy `#152A52` for white backgrounds, rasterised) | Sole Hong Kong agent — agencies card (home + About) |
+| `logos/wolffkran.png` | **Official** wolffkran.com `logo.svg` (red box wordmark, rasterised 2×) | Only Hong Kong agent — agencies card (home + About) |
+| `logos/leighton.png` | **Official** leightonasia.com header logo `la-header_2026.png` (replaced the old vertical square logo) | Client logo wall |
+| `logos/build-king.png` | **Official** buildking.hk `logo.png` (307×105) | Client logo wall |
+| `logos/dragages.png` | **Official** dragageshk.com `logo_black.png` (transparent banner, trimmed) | Client logo wall |
+| `logos/hip-hing.png` | **Official** hiphing.com.hk `logo.svg` (rasterised 2×) | Client logo wall |
+| `logos/sun-hung-kai-properties.png` | **Wikipedia** `Sun Hung Kai Properties (logo).svg` (rasterised 2×) | Client logo wall |
+| `logos/new-world-construction.png` | Captured legacy logo (no better source found) | Client logo wall |
+| `logos/paul-y.png` | Captured legacy logo (official site unavailable) | Client logo wall |
+| `logos/sunley.png` | Captured legacy logo (no official site found) | Client logo wall |
+| ~~`logos/kroll.png`~~ | Deleted — Kroll Cranes is no longer an agency | — |
 | `logos/leighton.png`, `build-king.png`, `dragages.png`, `hip-hing.png`, `new-world-construction.png`, `sun-hung-kai-properties.png`, `paul-y.png`, `sunley.png` | Home client logos | Trimmed, white made transparent |
 
 ### 4.3 Documents
@@ -181,8 +209,8 @@ Captions were lightly copy-edited for grammar; one-sentence descriptors were add
 | `assets/docs/Liebherr_200_ECH_10_Litronic_Catalogue.pdf` | Google Drive file `1E1dqSu1l7X7EpiyilTqyWaQ2a_70kjbN` linked as "Download Catalouge" |
 
 ### 4.4 Fonts (self-hosted, Google Fonts, SIL Open Font License)
-- `assets/fonts/archivo-normal.woff2` — Archivo variable (wght 100–900, wdth 62–125).
-- `assets/fonts/instrument-serif-normal.woff2`, `instrument-serif-italic.woff2` — Instrument Serif 400.
+- `assets/fonts/archivo-normal.woff2` — Archivo variable (wght 100–900, wdth 62–125). **The only typeface on the site.**
+- ~~`instrument-serif-normal.woff2`, `instrument-serif-italic.woff2`~~ — removed at client review (17 Dec 2026); all previous serif usages (charter quote, stats, numerals, clause letters, TOC numbers, 404 numeral, mobile-nav numerals) now use Archivo.
 
 ---
 
@@ -200,6 +228,8 @@ Captions were lightly copy-edited for grammar; one-sentence descriptors were add
 10. **Terms & Conditions PDF** lists Company Registration No. `34685931-000-06-26-4` and effective date 18 August 2026 — check these are current before publishing.
 11. **Social links** point to `linkedin.com/company/pfitnet` and `facebook.com/ProficiencyHK` (as on the old site).
 12. **Production domain.** OG tags, JSON-LD, `sitemap.xml` and `robots.txt` assume the site is served at `https://www.pfitnet.com/`. Update them if the first deployment uses a different domain (e.g. the GitHub Pages preview URL).
+13. **Kroll Cranes (removed as agency, 17 Dec 2026).** All agency claims and the Kroll logo were removed per instruction. Historical project captions still read "Kroll cranes supplied by Proficiency" / "using Kroll cranes" for the City of Dreams (home hero, services index caption, services section figure, track record meta, three Projects entries and the related image file name `city-of-dreams-kroll.jpg`). These describe past crane supply, not a current agency — tell us if you want those removed too.
+14. **Logo usage.** Newly sourced official logos (Leighton, Build King, Dragages, Hip Hing, Sun Hung Kai Properties, SCAFOM-RUX, Wolffkran) come from public websites/Wikipedia for identification of clients and agencies; confirm the company is comfortable displaying them and that each relationship is still current. Paul Y. Engineering Group was reported in provisional liquidation (Feb 2025) — confirm whether to keep its logo.
 
 ---
 

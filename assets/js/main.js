@@ -49,6 +49,74 @@
     });
   }
 
+  /* ---------- Services dropdown (interactive navbar) ---------- */
+  var navItem = $("[data-nav-item]");
+  if (navItem) {
+    var navToggleBtn = $(".nav-item__toggle", navItem);
+    var navMenu = $(".nav-menu", navItem);
+    var navCloseTimer = null;
+    var canHover = window.matchMedia("(hover: hover) and (pointer: fine)");
+    var openNavMenu = function () {
+      window.clearTimeout(navCloseTimer);
+      navItem.classList.add("is-open");
+      navToggleBtn.setAttribute("aria-expanded", "true");
+    };
+    var closeNavMenu = function (returnFocus) {
+      window.clearTimeout(navCloseTimer);
+      navItem.classList.remove("is-open");
+      navToggleBtn.setAttribute("aria-expanded", "false");
+      if (returnFocus) navToggleBtn.focus();
+    };
+    navItem.addEventListener("mouseenter", function () {
+      if (canHover.matches) openNavMenu();
+    });
+    navItem.addEventListener("mouseleave", function () {
+      if (canHover.matches) {
+        navCloseTimer = window.setTimeout(function () { closeNavMenu(false); }, 160);
+      }
+    });
+    navToggleBtn.addEventListener("click", function () {
+      if (navItem.classList.contains("is-open")) closeNavMenu(false);
+      else openNavMenu();
+    });
+    $$("a", navMenu).forEach(function (a) {
+      a.addEventListener("click", function () { closeNavMenu(false); });
+    });
+    document.addEventListener("click", function (e) {
+      if (!navItem.contains(e.target)) closeNavMenu(false);
+    });
+    navItem.addEventListener("keydown", function (e) {
+      var links = $$("a", navMenu);
+      var active = document.activeElement;
+      var activeIdx = links.indexOf(active);
+      if (e.key === "Escape") {
+        if (navItem.classList.contains("is-open")) closeNavMenu(true);
+      } else if (e.key === "ArrowDown") {
+        if (active === navToggleBtn) {
+          e.preventDefault();
+          openNavMenu();
+          if (links[0]) links[0].focus();
+        } else if (activeIdx !== -1 && links[activeIdx + 1]) {
+          e.preventDefault();
+          links[activeIdx + 1].focus();
+        }
+      } else if (e.key === "ArrowUp") {
+        if (activeIdx > 0) {
+          e.preventDefault();
+          links[activeIdx - 1].focus();
+        } else if (activeIdx === 0) {
+          e.preventDefault();
+          navToggleBtn.focus();
+        }
+      }
+    });
+    navItem.addEventListener("focusout", function () {
+      window.setTimeout(function () {
+        if (!navItem.contains(document.activeElement)) closeNavMenu(false);
+      }, 0);
+    });
+  }
+
   /* ---------- Footer year ---------- */
   $$("[data-year]").forEach(function (el) { el.textContent = String(new Date().getFullYear()); });
 
@@ -250,6 +318,7 @@
   var form = $("#quote-form");
   if (form) {
     var statusBox = $("#form-status");
+    var statusTitle = $("#form-status-title");
     var statusText = $("#form-status-text");
     var openMail = $("#open-mail-link");
     var waLink = $("#wa-link");
@@ -334,8 +403,33 @@
       return lines.join("\n");
     };
 
+    var sending = false;
+
+    var showStatus = function (title, text, mailHref, waHref, waLabel) {
+      if (statusTitle && title) statusTitle.textContent = title;
+      if (statusText) statusText.textContent = text;
+      if (openMail) {
+        if (mailHref) {
+          openMail.href = mailHref;
+          openMail.hidden = false;
+        } else {
+          openMail.hidden = true;
+        }
+      }
+      if (waLink) {
+        if (waHref) waLink.href = waHref;
+        if (waLabel) waLink.textContent = waLabel;
+      }
+      if (statusBox) {
+        statusBox.hidden = false;
+        statusBox.focus({ preventScroll: true });
+        statusBox.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
+      }
+    };
+
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      if (sending) return;
       var firstInvalid = null;
       Object.keys(fields).forEach(function (key) {
         var ok = validateField(key);
@@ -346,40 +440,110 @@
         return;
       }
       var data = form.elements;
+      var firstName = data.name.value.trim().split(/\s+/)[0];
       var subject = "[Quotation request] " + (data.topic && data.topic.value.trim() ? data.topic.value.trim() : data.service.options[data.service.selectedIndex].text) + " — " + data.name.value.trim();
       var body = buildMessage();
       var mailto = "mailto:" + TO + "?cc=" + encodeURIComponent(CC) + "&subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
       var wa = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("Hello Proficiency (HK) Ltd.,\n\n" + body);
+      var btnHtml = submitBtn ? submitBtn.innerHTML : "";
+      if (statusBox) statusBox.hidden = true;
 
-      if (openMail) openMail.href = mailto;
-      if (waLink) waLink.href = wa;
-      if (statusText) statusText.textContent = "Your email app should now open with your enquiry ready to send to " + TO + " (cc " + CC + "). If nothing opened, use the buttons below.";
-      if (statusBox) {
-        statusBox.hidden = false;
-        statusBox.focus({ preventScroll: true });
-        statusBox.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
+      var setSending = function (on) {
+        sending = on;
+        if (!submitBtn) return;
+        submitBtn.disabled = on;
+        if (on) {
+          submitBtn.textContent = "Sending enquiry…";
+        } else {
+          submitBtn.innerHTML = btnHtml;
+        }
+      };
+
+      /* Fallback: compose a pre-filled email (and WhatsApp option) when the
+         Netlify Forms endpoint is unavailable — local preview, other hosts,
+         or a network failure. */
+      var fallbackToEmail = function () {
+        setSending(false);
+        showStatus(
+          "Your enquiry is ready to send",
+          "Your email app should now open with your enquiry ready to send to " + TO + " (cc " + CC + "). If nothing opened, use the buttons below.",
+          mailto, wa, "Send via WhatsApp"
+        );
+        if (submitBtn) submitBtn.textContent = "Enquiry prepared — send it from your email app";
+        window.location.href = mailto;
+      };
+
+      /* Primary: submit to Netlify Forms via AJAX when running on Netlify.
+         The form carries data-netlify="true" and a hidden form-name field. */
+      var canPost = !!(window.fetch && window.FormData && window.URLSearchParams && /^https?:$/.test(window.location.protocol));
+      if (!canPost) {
+        fallbackToEmail();
+        return;
       }
-      if (submitBtn) submitBtn.textContent = "Enquiry prepared — send it from your email app";
-      window.location.href = mailto;
+      setSending(true);
+      var payload = new URLSearchParams();
+      new FormData(form).forEach(function (value, key) { payload.append(key, value); });
+      if (payload.get("form-name") === null) payload.set("form-name", "quote");
+      fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: payload.toString()
+      }).then(function (res) {
+        if (!res.ok) throw new Error("Form endpoint returned " + res.status);
+        setSending(false);
+        showStatus(
+          "Enquiry sent — thank you" + (firstName ? ", " + firstName : "") + ".",
+          "We have received your enquiry and will respond within 24 hours. For anything urgent, call +852 2660 6547 or message us on WhatsApp.",
+          null, wa, "Chat on WhatsApp"
+        );
+        form.reset();
+        Object.keys(fields).forEach(function (key) { showError(key, false); });
+      }).catch(function () {
+        fallbackToEmail();
+      });
     });
   }
 
-  /* ---------- Reveal-on-scroll for selected media (progressive enhancement) ---------- */
-  var revealEls = $$(".reveal");
-  if (revealEls.length && "IntersectionObserver" in window && !reduceMotion) {
-    document.documentElement.classList.add("js");
-    var rObs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-in");
-          rObs.unobserve(entry.target);
-        }
+  /* ---------- Section load-in on scroll (progressive enhancement) ----------
+     Every <section> in <main> (except the hero, which has its own entrance)
+     has its main content blocks staggered in once, the first time they scroll
+     into view. Without JS, an IntersectionObserver or with reduced motion
+     requested, nothing is hidden and no animation is applied. */
+  var mainSections = $$("main > section");
+  var canAnimateSections = "IntersectionObserver" in window && !reduceMotion;
+  if (mainSections.length && canAnimateSections) {
+    var animItems = [];
+    mainSections.forEach(function (section) {
+      if (section.classList.contains("hero") || section.classList.contains("notfound")) return;
+      var container = null;
+      for (var i = 0; i < section.children.length; i++) {
+        if (section.children[i].classList.contains("container")) { container = section.children[i]; break; }
+      }
+      var host = container || section;
+      var items = Array.prototype.filter.call(host.children, function (el) {
+        return el.nodeType === 1 && el.tagName !== "SCRIPT" && el.tagName !== "STYLE";
       });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
-    revealEls.forEach(function (el) { rObs.observe(el); });
-    // safety net: never leave content hidden
-    window.setTimeout(function () {
-      revealEls.forEach(function (el) { el.classList.add("is-in"); });
-    }, 3000);
+      items.forEach(function (el, idx) {
+        el.setAttribute("data-anim", "");
+        el.style.setProperty("--anim-i", String(Math.min(idx, 5)));
+        animItems.push(el);
+      });
+    });
+    if (animItems.length) {
+      document.documentElement.classList.add("js");
+      var aObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-inview");
+            aObs.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: "0px 0px -6% 0px", threshold: 0.08 });
+      animItems.forEach(function (el) { aObs.observe(el); });
+      // Safety net: never leave content hidden if the observer misbehaves.
+      window.setTimeout(function () {
+        animItems.forEach(function (el) { el.classList.add("is-inview"); });
+      }, 4000);
+    }
   }
 })();

@@ -1,0 +1,58 @@
+# Agent instructions — pfitnet-website
+
+## Do not commit or push to GitHub unless explicitly told
+
+- **Never** run `git commit`, `git push`, `gh pr create`, `gh pr merge`, or any
+  other action that publishes to a remote, unless the user explicitly asks for
+  it in the current conversation. Leave finished work as uncommitted local
+  changes and report what changed.
+- **Why:** GitHub pushes trigger automatic deploys (Netlify builds) and the
+  user wants to conserve limited Netlify deploy credits.
+- **Credit-saving guardrails:** `main` is the Netlify production branch — do
+  not push to it for previews. Put work on a `preview/*` branch (GitHub Pages
+  only serves `main`, and Netlify branch deploys / deploy previews should stay
+  disabled). `netlify.toml` skips builds for docs-only commits via
+  `build.ignore`.
+- Asking to commit is not permission to push, and vice versa. When in doubt,
+  ask first.
+- When permission is given: plain `git`/`gh` only, no `--force`, no `--admin`
+  merges, and never commit secrets or machine-local files.
+
+## Project context
+
+- Static site for Proficiency (HK) Limited: hand-written HTML, one CSS file
+  (`assets/css/main.css`), one vanilla-JS file (`assets/js/main.js`). No build
+  step, no package manager, no framework.
+- Deploy target: Netlify via `netlify.toml` (publish directory `.`, legacy
+  301 redirects, security headers + CSP, asset caching). The contact form uses
+  Netlify Forms (`name="quote"`, `data-netlify="true"`) with an automatic
+  mailto + WhatsApp fallback when the POST to `/` is not handled.
+- Fonts: only **Archivo** (self-hosted variable font). Do not reintroduce
+  Instrument Serif or any other display serif.
+- Backgrounds: every page and every section is white (`--paper`); separate
+  sections with spacing and 1px hairlines, not tinted/grey bands. Only the
+  footer is charcoal.
+- Motion: `main.js` adds a staggered scroll-triggered load-in to every
+  `<section>` in `<main>` (except `.hero`) via `[data-anim]` / `.is-inview`.
+  Keep it progressive: visible without JS, disabled under
+  `prefers-reduced-motion`, and covered by the failsafe timeout.
+- Agencies: Proficiency represents **SCAFOM-RUX** and **Wolffkran** only.
+  Kroll Cranes is no longer an agent — do not add Kroll agency claims or its
+  logo (historical project captions for the City of Dreams are the only
+  remaining mentions).
+- Navigation: Home, About, Services (with dropdown), Cranes, Projects,
+  Publications, Contact — duplicated in every HTML file; keep desktop nav,
+  mobile nav and `aria-current="page"` in sync across all pages.
+- Research and content decisions: `docs/RESEARCH.md`,
+  `docs/CONTENT-INVENTORY.md`. Open content questions for the client are in
+  `docs/CONTENT-INVENTORY.md` §5.
+
+## Local preview and testing
+
+```bash
+python3 -m http.server 8080          # plain static preview
+```
+
+Test harnesses (Playwright + Python header/forms simulator) live outside the
+repo in `../pfitnet-research/` — see `netlify_sim.py`, `qa_site.js`,
+`test_interactions.js`, `test_netlify.js`.

@@ -1,0 +1,84 @@
+# Netlify configuration — Proficiency (HK) Limited website
+# Pure static site: there is no build step; the repository root is published as-is.
+
+[build]
+  publish = "."
+  # Save Netlify build minutes: skip a deploy when only docs/tooling changed.
+  # (Netlify skips the build when this exits 0; any site change exits non-zero.)
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)README.md' ':(exclude)AGENTS.md' ':(exclude)docs' ':(exclude)tools' ':(exclude).gitignore'"
+
+# ---------------------------------------------------------------------------
+# Legacy URLs from the former Google Sites website → new pages (permanent 301)
+# ---------------------------------------------------------------------------
+[[redirects]]
+  from = "/home"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/about-us"
+  to = "/about.html"
+  status = 301
+
+[[redirects]]
+  from = "/our-services"
+  to = "/services.html"
+  status = 301
+
+[[redirects]]
+  from = "/our-services/cranes-on-sale"
+  to = "/cranes.html"
+  status = 301
+
+[[redirects]]
+  from = "/past-projects"
+  to = "/projects.html"
+  status = 301
+
+[[redirects]]
+  from = "/publications"
+  to = "/publications.html"
+  status = 301
+
+[[redirects]]
+  from = "/contact-us"
+  to = "/contact.html"
+  status = 301
+
+[[redirects]]
+  from = "/legal-declaration"
+  to = "/legal.html"
+  status = 301
+
+[[redirects]]
+  from = "/TC"
+  to = "/terms.html"
+  status = 301
+
+[[redirects]]
+  from = "/tc"
+  to = "/terms.html"
+  status = 301
+
+# ---------------------------------------------------------------------------
+# Security headers (all pages)
+# CSP notes: 'unsafe-inline' is required for style attributes and the JSON-LD
+# block on the home page; Google Maps iframes are the only external frames.
+# ---------------------------------------------------------------------------
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
+    Strict-Transport-Security = "max-age=31536000"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; frame-src https://www.google.com https://maps.google.com; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'"
+
+# ---------------------------------------------------------------------------
+# Caching for static assets (fonts, images, CSS, JS, PDFs)
+# ---------------------------------------------------------------------------
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

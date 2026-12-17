@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Proficiency (HK) Limited — Scaffolding &amp; Cranes, Hong Kong</title>
-  <meta name="description" content="Proficiency (HK) Limited supplies, designs and rents metal scaffolding and cranes across Hong Kong. Quotations and method statements within 24 hours. Sole Hong Kong agent for SCAFOM-RUX, Wolffkran and Kroll.">
+  <meta name="description" content="Proficiency (HK) Limited supplies, designs and rents metal scaffolding and cranes across Hong Kong. Quotations and method statements within 24 hours. Sole Hong Kong agent for SCAFOM-RUX and Wolffkran.">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -57,8 +57,23 @@
       </span>
     </a>
     <nav class="site-nav" aria-label="Primary">
+      <a class="site-nav__link" href="index.html" aria-current="page" data-nav="home">Home</a>
       <a class="site-nav__link" href="about.html" data-nav="about">About</a>
-      <a class="site-nav__link" href="services.html" data-nav="services">Services</a>
+      <div class="nav-item" data-nav-item>
+        <a class="site-nav__link" href="services.html" data-nav="services">Services</a>
+        <button class="nav-item__toggle" type="button" aria-expanded="false" aria-controls="services-menu" aria-label="Open services menu">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="nav-menu" id="services-menu" aria-label="Services">
+          <p class="nav-menu__label">Services</p>
+          <a href="services.html#scaffolding"><span>Metal scaffolding</span><span class="nav-menu__num">01</span></a>
+          <a href="services.html#cranes"><span>Crane sales &amp; rental</span><span class="nav-menu__num">02</span></a>
+          <a href="services.html#ai-equipment"><span>AI construction equipment</span><span class="nav-menu__num">03</span></a>
+          <a href="services.html#consultations"><span>Site consultations</span><span class="nav-menu__num">04</span></a>
+          <a href="services.html#custom-works"><span>Custom works</span><span class="nav-menu__num">05</span></a>
+          <a class="nav-menu__foot" href="cranes.html"><span>Cranes on sale</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
       <a class="site-nav__link" href="cranes.html" data-nav="cranes">Cranes</a>
       <a class="site-nav__link" href="projects.html" data-nav="projects">Projects</a>
       <a class="site-nav__link" href="publications.html" data-nav="publications">Publications</a>
@@ -75,12 +90,23 @@
 <div class="mobile-nav" id="mobile-nav">
   <nav aria-label="Mobile">
     <ul class="mobile-nav__list">
-      <li><a href="about.html">About <span>01</span></a></li>
-      <li><a href="services.html">Services <span>02</span></a></li>
-      <li><a href="cranes.html">Cranes <span>03</span></a></li>
-      <li><a href="projects.html">Projects <span>04</span></a></li>
-      <li><a href="publications.html">Publications <span>05</span></a></li>
-      <li><a href="contact.html">Contact <span>06</span></a></li>
+      <li><a href="index.html" aria-current="page">Home <span>01</span></a></li>
+      <li><a href="about.html">About <span>02</span></a></li>
+      <li class="mobile-nav__group">
+        <a href="services.html">Services <span>03</span></a>
+        <ul class="mobile-nav__sub" aria-label="Services">
+          <li><a href="services.html#scaffolding">Metal scaffolding</a></li>
+          <li><a href="services.html#cranes">Crane sales &amp; rental</a></li>
+          <li><a href="services.html#ai-equipment">AI construction equipment</a></li>
+          <li><a href="services.html#consultations">Site consultations</a></li>
+          <li><a href="services.html#custom-works">Custom works</a></li>
+          <li><a href="cranes.html">Cranes on sale</a></li>
+        </ul>
+      </li>
+      <li><a href="cranes.html">Cranes <span>04</span></a></li>
+      <li><a href="projects.html">Projects <span>05</span></a></li>
+      <li><a href="publications.html">Publications <span>06</span></a></li>
+      <li><a href="contact.html">Contact <span>07</span></a></li>
     </ul>
   </nav>
   <div class="mobile-nav__foot">
@@ -131,8 +157,8 @@
         <p class="stat__label">For a full quotation, drawings and method statement after your enquiry.</p>
       </div>
       <div class="stat">
-        <div class="stat__num" data-count="3">3</div>
-        <p class="stat__label">Exclusive agencies in Hong Kong: SCAFOM-RUX, Wolffkran and Kroll.</p>
+        <div class="stat__num" data-count="2">2</div>
+        <p class="stat__label">Exclusive agencies in Hong Kong: SCAFOM-RUX and Wolffkran.</p>
       </div>
       <div class="stat">
         <div class="stat__num" data-count="200" data-unit="t" data-unit-class="unit">200t</div>
@@ -141,37 +167,84 @@
     </div>
   </section>
 
-  <!-- ============ TRUST / LOGOS ============ -->
+  <!-- ============ CLIENTS ============ -->
   <section class="trust" aria-labelledby="trust-title">
     <div class="container">
       <div class="trust__head">
-        <h2 id="trust-title">Trusted by Hong Kong's construction leaders</h2>
-        <p>Main contractors and developers we have worked alongside, and the manufacturers we represent in Hong Kong.</p>
+        <div class="trust__title">
+          <p class="section-head__aside">Clients</p>
+          <h2 id="trust-title">Trusted by Hong Kong's construction leaders</h2>
+        </div>
+        <p class="trust__intro">Main contractors and developers we have worked alongside on some of the city's largest projects.</p>
       </div>
-      <p class="trust__label">Contractors &amp; developers</p>
-      <div class="logo-grid logo-grid--clients">
-        <img class="logo-tall" src="assets/img/logos/leighton.png" alt="Leighton" width="125" height="180" loading="lazy">
-        <img src="assets/img/logos/build-king.png" alt="Build King" width="522" height="180" loading="lazy">
-        <img src="assets/img/logos/dragages.png" alt="Dragages Hong Kong" width="369" height="180" loading="lazy">
-        <img src="assets/img/logos/hip-hing.png" alt="Hip Hing" width="346" height="180" loading="lazy">
-        <img src="assets/img/logos/new-world-construction.png" alt="New World Construction Company Limited" width="985" height="180" loading="lazy">
-        <img src="assets/img/logos/sun-hung-kai-properties.png" alt="Sun Hung Kai Properties" width="762" height="152" loading="lazy">
-        <img src="assets/img/logos/paul-y.png" alt="Paul Y. Engineering" width="370" height="102" loading="lazy">
-        <img src="assets/img/logos/sunley.png" alt="Sunley Engineering &amp; Construction Co., Ltd." width="599" height="70" loading="lazy">
+      <div class="logo-wall">
+        <figure class="logo-wall__cell">
+          <img class="logo--wide" src="assets/img/logos/leighton.png" alt="Leighton" width="1096" height="180" loading="lazy">
+        </figure>
+        <figure class="logo-wall__cell">
+          <img src="assets/img/logos/build-king.png" alt="Build King" width="307" height="105" loading="lazy">
+        </figure>
+        <figure class="logo-wall__cell">
+          <img class="logo--tall" src="assets/img/logos/dragages.png" alt="Dragages Hong Kong" width="356" height="180" loading="lazy">
+        </figure>
+        <figure class="logo-wall__cell">
+          <img src="assets/img/logos/hip-hing.png" alt="Hip Hing" width="525" height="200" loading="lazy">
+        </figure>
+        <figure class="logo-wall__cell">
+          <img src="assets/img/logos/new-world-construction.png" alt="New World Construction Company Limited" width="985" height="180" loading="lazy">
+        </figure>
+        <figure class="logo-wall__cell">
+          <img src="assets/img/logos/sun-hung-kai-properties.png" alt="Sun Hung Kai Properties" width="758" height="150" loading="lazy">
+        </figure>
+        <figure class="logo-wall__cell">
+          <img src="assets/img/logos/paul-y.png" alt="Paul Y. Engineering" width="370" height="102" loading="lazy">
+        </figure>
+        <figure class="logo-wall__cell">
+          <img class="logo--wide" src="assets/img/logos/sunley.png" alt="Sunley Engineering &amp; Construction Co., Ltd." width="599" height="70" loading="lazy">
+        </figure>
       </div>
-      <div class="logo-grid logo-grid--partners">
-        <div class="partner">
-          <img src="assets/img/logos/scafom-rux.png" alt="SCAFOM-RUX" width="1114" height="120" loading="lazy">
-          <span>Sole Hong Kong agent — German metal scaffolding systems</span>
+    </div>
+  </section>
+
+  <!-- ============ AGENCIES ============ -->
+  <section class="section section--tight" id="agencies" aria-labelledby="agencies-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-head__aside">Our agencies</p>
+        <div class="section-head__main">
+          <h2 id="agencies-title">Manufacturers we represent in Hong Kong.</h2>
+          <p class="lede">Exclusive agencies for two manufacturers whose equipment sets the standard in scaffolding and lifting.</p>
         </div>
-        <div class="partner">
-          <img src="assets/img/logos/wolffkran.png" alt="Wolffkran" width="1098" height="126" loading="lazy">
-          <span>Only agent in Hong Kong — German-Swiss tower cranes</span>
-        </div>
-        <div class="partner">
-          <img src="assets/img/logos/kroll.png" alt="Kroll Cranes" width="637" height="167" loading="lazy">
-          <span>Only agent in Hong Kong — Danish tower cranes</span>
-        </div>
+      </div>
+      <div class="agency-grid">
+        <article class="agency-card">
+          <div class="agency-card__head">
+            <span class="agency-card__num" aria-hidden="true">01</span>
+            <span class="agency-card__tag">Sole Hong Kong agent</span>
+          </div>
+          <div class="agency-card__logo agency-card__logo--scafom">
+            <img src="assets/img/logos/scafom-rux.png" alt="SCAFOM-RUX" width="936" height="100" loading="lazy">
+          </div>
+          <h3>SCAFOM-RUX <span>Metal scaffolding systems</span></h3>
+          <p>German manufacturer of modular metal scaffolding. As sole Hong Kong agent we supply, rent and design with the full SCAFOM-RUX range — from falsework and formwork to access platforms, noise barriers and propping.</p>
+          <a class="link-arrow" href="services.html#scaffolding">Explore metal scaffolding
+            <svg class="icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </article>
+        <article class="agency-card">
+          <div class="agency-card__head">
+            <span class="agency-card__num" aria-hidden="true">02</span>
+            <span class="agency-card__tag">Only Hong Kong agent</span>
+          </div>
+          <div class="agency-card__logo">
+            <img src="assets/img/logos/wolffkran.png" alt="Wolffkran" width="956" height="126" loading="lazy">
+          </div>
+          <h3>Wolffkran <span>Tower cranes</span></h3>
+          <p>German-Swiss tower crane manufacturer. As the only agent in Hong Kong for Wolffkran, we sell and rent flat-top, A-top and luffing jib cranes — matched to your site, loads and programme.</p>
+          <a class="link-arrow" href="services.html#cranes">Explore crane sales &amp; rental
+            <svg class="icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </article>
       </div>
     </div>
   </section>
@@ -214,8 +287,8 @@
             <span class="principle__num" aria-hidden="true">03</span>
             <div>
               <h3>Excellence</h3>
-              <p>As sole Hong Kong agent for German scaffolding provider SCAFOM-RUX, and exclusive agent for Wolffkran and Kroll cranes, we specify proven systems — and deliver them to the standard they were designed for.</p>
-              <span class="principle__fact">SCAFOM-RUX · Wolffkran · Kroll</span>
+              <p>As sole Hong Kong agent for German scaffolding provider SCAFOM-RUX and the only agent in Hong Kong for crane manufacturer Wolffkran, we specify proven systems — and deliver them to the standard they were designed for.</p>
+              <span class="principle__fact">SCAFOM-RUX · Wolffkran</span>
             </div>
           </li>
         </ol>
@@ -251,7 +324,7 @@
               <h3 class="svc-item__title">Crane sales &amp; rental
                 <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
               </h3>
-              <p class="svc-item__desc">Tower, crawler, mobile and gantry cranes from Wolffkran, Kroll and Liebherr — matched to your site and programme.</p>
+              <p class="svc-item__desc">Tower, crawler, mobile and gantry cranes from Wolffkran and Liebherr — matched to your site and programme.</p>
               <div class="svc-item__thumb"><img src="assets/img/city-of-dreams-cranes.jpg" alt="Red Kroll tower cranes at the City of Dreams construction site" width="1280" height="1290" loading="lazy"></div>
             </div>
           </a>
@@ -468,7 +541,7 @@
       <div class="footer-bottom__links">
         <a href="legal.html">Legal declaration</a>
         <a href="terms.html">Terms &amp; conditions</a>
-        <span>Sole Hong Kong agent: SCAFOM-RUX · Wolffkran · Kroll</span>
+        <span>Sole Hong Kong agent: SCAFOM-RUX · Wolffkran</span>
       </div>
     </div>
   </div>

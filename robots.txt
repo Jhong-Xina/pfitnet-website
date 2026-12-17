@@ -1,6 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /legal.html
-Disallow: /terms.html
 
 Sitemap: https://www.pfitnet.com/sitemap.xml

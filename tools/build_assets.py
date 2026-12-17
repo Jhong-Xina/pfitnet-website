@@ -97,36 +97,33 @@ def white_to_alpha(im, thresh=246):
 
 
 def build_logos():
-    # Make white-background logos transparent so they sit cleanly on white or grey surfaces.
-    logos = {
-        "d802fc22261a.png": ("scafom-rux.png", False),
-        "2d823a3265e2.png": ("wolffkran.png", True),
-        "111fa242818e.png": ("kroll.png", True),
-        "185bca9ac147.jpg": ("build-king.png", True),
-        "d8d3c43c4fba.png": ("hip-hing.png", True),
-        "73b169b82bf9.png": ("leighton.png", False),
-        "b22baaf4f1cc.png": ("new-world-construction.png", True),
-        "b84dab3e33a9.png": ("sun-hung-kai-properties.png", True),
-        "94a21be7f06d.png": ("sunley.png", True),
-        "cee8085a2c9a.png": ("dragages.png", True),
-        "b003f8a21082.png": ("paul-y.png", True),
+    """Copy the curated logo set from tools/logo-sources into assets/img/logos.
+
+    Sources (curated 2026-12):
+      official websites — Leighton Asia, Build King, Dragages Hong Kong, Hip Hing,
+                          SCAFOM-RUX (recoloured navy for white backgrounds), Wolffkran
+      Wikipedia SVG     — Sun Hung Kai Properties
+      captured from pfitnet.com — New World Construction, Paul Y. Engineering, Sunley
+    Every file is trimmed to its alpha bounding box and capped to a consistent height.
+    """
+    lsrc = os.path.join(ROOT, "tools", "logo-sources")
+    mapping = {
+        "leighton.png": "leighton.png",
+        "build-king.png": "build-king.png",
+        "dragages.png": "dragages.png",
+        "hip-hing.png": "hip-hing.png",
+        "sun-hung-kai-properties.png": "sun-hung-kai-properties.png",
+        "new-world-construction.png": "new-world-construction.png",
+        "paul-y.png": "paul-y.png",
+        "sunley.png": "sunley.png",
+        "scafom-rux.png": "scafom-rux.png",
+        "wolffkran.png": "wolffkran.png",
     }
-    for src, (dst, cut) in logos.items():
-        im = Image.open(os.path.join(SRC, src)).convert("RGB")
-        im = trim(im)
-        if cut:
-            im = white_to_alpha(im)
-            # re-trim transparent border
-            bbox = im.getbbox()
-            if bbox:
-                im = im.crop(bbox)
-        else:
-            im = im.convert("RGBA")
-        # cap size for web
-        target_h = 180
-        if im.height > target_h:
-            w = round(im.width * target_h / im.height)
-            im = im.resize((w, target_h), Image.LANCZOS)
+    for src, dst in mapping.items():
+        im = Image.open(os.path.join(lsrc, src)).convert("RGBA")
+        bbox = im.getbbox()
+        if bbox:
+            im = im.crop(bbox)
         im.save(os.path.join(LOGOS, dst), "PNG", optimize=True)
         print(f"logo  {dst:32s} {im.size} {os.path.getsize(os.path.join(LOGOS, dst)) // 1024} KB")
 

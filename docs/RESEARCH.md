@@ -1,6 +1,6 @@
 # Website Design Research — Proficiency (HK) Limited rebuild
 
-**Prepared:** December 2026
+**Prepared:** December 2026 · **Revised:** 17 December 2026 after client design review (display serif removed — Archivo only; single white background on every page; scroll-triggered section load-ins; navbar rebuilt with a Home link and an interactive Services dropdown; client and agency sections rebuilt; Kroll Cranes removed as an agency).
 **Scope:** (1) what makes a website feel premium, (2) design patterns that make a site read as "AI-generated" and should be avoided, (3) what a good business website should always include — and how each finding was applied to the new pfitnet.com build.
 
 ---
@@ -12,15 +12,15 @@ Premium is not a visual style; it is the visible result of discipline and restra
 | # | Principle | What the research says | How this site applies it |
 |---|-----------|------------------------|--------------------------|
 | 1 | **Generous whitespace** | Empty space is the fastest signal of confidence and perceived value. Premium brands leave 40–60% of a layout empty; crowded pages instantly read as cheap (ogblocks; webwavers; Kaeon). | Fluid section spacing of 68–132 px, 12-column grid with wide gutters, one idea per section, no sidebar clutter. |
-| 2 | **Typography does the heavy lifting** | Typeface choice, size ratios (1.25–1.5 scale), line-height and letter-spacing drive perceived quality more than decoration (ogblocks; webwavers). | Two families only: **Archivo** (variable grotesque, 100–900 weight, 62–125% width) for UI and display, **Instrument Serif** reserved for pull-quotes and large numerals. Tight display tracking (−0.03 em), balanced line breaks (`text-wrap: balance`). Self-hosted `.woff2` (120 KB total). |
-| 3 | **Restrained palette** | Top-tier sites use 2–3 core colours; vibrancy comes from contrast, not quantity (ogblocks). Colour schemes shape perceived value and brand positioning (NN/g). | White paper `#FFFFFF`, warm grey surface `#F5F4F1`, near-black ink `#131518`, and one safety orange `#E4501A` (buttons/links use the darker `#CC430E` / `#C2410C` so text passes WCAG AA). Orange appears only on CTAs, markers, active states and small accents. |
+| 2 | **Typography does the heavy lifting** | Typeface choice, size ratios (1.25–1.5 scale), line-height and letter-spacing drive perceived quality more than decoration (ogblocks; webwavers). | **One family: Archivo** (variable grotesque, 100–900 weight, 62–125% width) for display, UI and numerals — a second display serif was tried and removed at client review. Contrast comes from scale, weight, width and tracking (display tracking −0.03 to −0.045 em), balanced line breaks (`text-wrap: balance`). Self-hosted `.woff2` (88 KB). |
+| 3 | **Restrained palette** | Top-tier sites use 2–3 core colours; vibrancy comes from contrast, not quantity (ogblocks). Colour schemes shape perceived value and brand positioning (NN/g). | One white paper background `#FFFFFF` on every page and section (no tinted bands), warm grey ink, near-black `#131518`, and one safety orange `#E4501A` (buttons/links use the darker `#CC430E` / `#C2410C` so text passes WCAG AA). Orange appears only on CTAs, markers, active states and small accents. |
 | 4 | **Strong visual hierarchy** | Clear hierarchy tells the eye what to read first, second, third; poor hierarchy feels cluttered (NN/g visual hierarchy). | Every page: one `h1` → `h2` → `h3`, an editorial "margin note" beside section headings, large numbers for proof points, one primary CTA per screen. |
 | 5 | **Grid & alignment discipline** | Consistent grids, spacing and alignment create rhythm; even small misalignments lower perceived quality (webwavers). | Single 12-column grid (max 1320 px), spacing tokens via `clamp()`, hairline rules (`#E4E2DC`) instead of boxes and shadows. |
-| 6 | **Real imagery with intent** | Blurry stock photos and pixelated logos destroy a premium layout; real photos of the actual work and people build trust (ogblocks; Studio Mesa). | 30 real photographs and 11 partner logos recovered from the current pfitnet.com, re-compressed and captioned like an architectural monograph. No stock photography, no illustrations. |
-| 7 | **Purposeful micro-interactions** | Subtle hover states, staggered reveals and smooth transitions separate polished sites from static ones — *but* over-animation is worse than none (ogblocks; Paralect). | Underline slides on nav, arrow nudges on buttons, 1.03× image zoom on hover, hover-to-switch service imagery, count-up statistics, lightbox transitions. All ≤ 650 ms, transform/opacity only. |
+| 6 | **Real imagery with intent** | Blurry stock photos and pixelated logos destroy a premium layout; real photos of the actual work and people build trust (ogblocks; Studio Mesa). | 24 real photographs and 10 logos (8 contractors/developers + 2 manufacturers) — captured from pfitnet.com and upgraded from official websites / vector sources where available, captioned like an architectural monograph. No stock photography, no illustrations. |
+| 7 | **Purposeful micro-interactions** | Subtle hover states, staggered reveals and smooth transitions separate polished sites from static ones — *but* over-animation is worse than none (ogblocks; Paralect). | Underline slides and an interactive Services dropdown in the navbar, arrow nudges on buttons, image zoom on hover, hover-to-switch service imagery, count-up statistics, lightbox transitions, and a staggered load-in for each section as it scrolls into view. All ≤ 700 ms, transform/opacity only. |
 | 8 | **Consistency** | Reusing uniform buttons, cards, nav and spacing builds subconscious trust (ogblocks). | Shared stylesheet, same header/footer/CTA band on every page, two button shapes, one set of inline SVG icons. |
-| 9 | **Editorial art direction** | Premium sites feel authored: captions with rules, numerals, asymmetry, a point of view. | Left-aligned editorial hero (not a centred template), captioned figures with orange rules, serif pull-quote for the company's own charter, numbered sections. |
-| 10 | **Performance is part of the look** | Slow pages feel broken regardless of styling (Studio Mesa: aim <3 s load; compress images). | No framework, no external requests except Google Maps (lazy iframes). One 12 KB JS file, one CSS file, self-hosted fonts, JPEGs 22–380 KB with `loading="lazy"` and explicit dimensions (no layout shift). |
+| 9 | **Editorial art direction** | Premium sites feel authored: captions with rules, numerals, asymmetry, a point of view. | Left-aligned editorial hero (not a centred template), captioned figures with orange rules, an Archivo statement of the company's own charter, numbered sections, a hairline matrix for client logos and editorial two-column agency cards. |
+| 10 | **Performance is part of the look** | Slow pages feel broken regardless of styling (Studio Mesa: aim <3 s load; compress images). | No framework, no external requests except Google Maps (lazy iframes). One small JS file (22 KB uncompressed), one CSS file, one self-hosted font, JPEGs 22–380 KB with `loading="lazy"` and explicit dimensions (no layout shift). |
 
 ---
 
@@ -32,7 +32,7 @@ Primary reference: Paralect, *Signs of AI slop in design* (21 patterns), cross-c
 |---|---------|--------------------|-------------------|
 | 1 | Coloured stripe on rounded cards | Models add side stripes to make plain boxes "designed"; readers learn to ignore them. | No card stripes. One orange left rule is used on a genuine callout (publications note) and as a caption marker. |
 | 2 | Borders around every block | Boxes inside boxes turn a page into a grid of lines. | Grouping by whitespace and hairlines; no bordered cards at all. |
-| 3 | Coloured italic serif word inside a bold sans headline | The current "premium shortcut"; adds a second font and colour for no reason. | Serif is used only for whole blocks (the charter pull-quote, stats, section numerals) — never as a coloured italic accent word inside a sans headline. |
+| 3 | Coloured italic serif word inside a bold sans headline | The current "premium shortcut"; adds a second font and colour for no reason. | No second typeface at all. One family (Archivo) throughout; emphasis comes from size, weight and spacing. |
 | 4 | All-caps "eyebrow" above every heading | Adds a line to read that names what the reader can already see. | No eyebrow labels above headings. Section headings use a plain-language margin note in a side column (editorial, not decorative); uppercase only on footer column headings. |
 | 5 | Meaningless badges, pills and dots | "NEW / BETA / LIVE" chips everywhere. | Badges exist only where functional: gallery filter buttons with counts, category tags that explain what a project is. |
 | 6 | Monospace labels and inputs | Monospace is borrowed from dev tools and now flags a template. | No monospace. Tabular numerals on specs and stats only. |
@@ -47,7 +47,7 @@ Primary reference: Paralect, *Signs of AI slop in design* (21 patterns), cross-c
 | 15 | Same radius and shadow on everything | When button, card and input look alike, affordances collapse. | 2 px radius on buttons/inputs only; photos and sections are square; no drop shadows anywhere. |
 | 16 | Light grey text on white | Looks calm in screenshots, fails outdoors and fails WCAG. | Body/muted text is `#3C4148` / `#565C64` (10.3:1 and 6.75:1 on white). Only placeholders are lighter. |
 | 17 | Motion with nothing to say | Pulsing dots, looping marquees, bouncing buttons. | No looping animation, no logo marquee. Motion happens only in response to the user or once on entry. |
-| 18 | Heavy scroll-reveal on every block | Fast scrollers see blank space; if JS fails, content never appears. | Text is never hidden. Only three photographs use a short fade-rise, with a 3-second failsafe and `prefers-reduced-motion` bypass. |
+| 18 | Heavy scroll-reveal on every block | Fast scrollers see blank space; if JS fails, content never appears. | **Client-requested exception, done defensively:** each section's content blocks rise in once when scrolled to (0.7 s, 28 px, stagger ≤ 85 ms). Content is real DOM from the start, fully visible without JS, under `prefers-reduced-motion`, and after a 4-second failsafe; the hero plays its own entrance immediately. |
 | 19 | Unverifiable proof | Round numbers, anonymous testimonials. | Real client logos (Leighton, Build King, Dragages, Hip Hing, New World, SHK Properties, Paul Y, Sunley), real named leadership, verifiable project captions and manufacturer agencies. |
 | 20 | Purple/blue gradients | Default "AI startup" look. | Brand-faithful white / grey / orange only. |
 | 21 | Glow, neon and grid lines on dark | Template sci-fi styling. | None. The only dark surface is the charcoal footer. |
@@ -70,8 +70,8 @@ Synthesised from Studio Mesa's small-business checklist, NN/g credibility resear
 - [x] **404 page** with routes back to safety.
 
 ### 3.2 Navigation
-- [x] 5–7 top-level items (About, Services, Cranes, Projects, Publications, Contact).
-- [x] Sticky header with current-page indicator; thumb-friendly mobile menu with large targets and Esc/focus handling.
+- [x] 7 top-level items (Home, About, Services, Cranes, Projects, Publications, Contact), with **Services** opening an interactive dropdown (5 services + Cranes on sale) on hover, click and keyboard (Enter / Arrow keys / Escape).
+- [x] Sticky header with current-page indicator, Home link and scroll state; thumb-friendly mobile menu with large targets, Services sub-links, Esc/focus handling and body scroll lock.
 - [x] Breadcrumbs on sub-pages; sticky in-page sub-nav on Services with scroll-spy; footer sitemap.
 - [x] Phone and email as `tel:` / `mailto:` links; WhatsApp click-to-chat.
 
@@ -91,19 +91,19 @@ Synthesised from Studio Mesa's small-business checklist, NN/g credibility resear
 - [x] No backend required: submitting composes a pre-filled email to rk123@pfitnet.com (cc harry@pfitnet.com) and offers a WhatsApp version. See README for swapping in Formspree/Netlify Forms.
 
 ### 3.5 Motion
-- [x] Motion only for feedback and hierarchy; short durations (≤ 650 ms), compositor-friendly properties (`transform`, `opacity`).
-- [x] `prefers-reduced-motion` honoured in both CSS and JS (counters jump to final values, reveals disabled, smooth scroll off).
+- [x] Motion for feedback, hierarchy and section transitions: navbar dropdown, hover states, hero entrance, and one staggered fade-rise per section on scroll (0.7 s, `transform` + `opacity` only).
+- [x] `prefers-reduced-motion` honoured in both CSS and JS (no section load-in attributes are added, counters jump to final values, smooth scroll off); a 4-second failsafe reveals everything if the observer never fires.
 - [x] No auto-playing carousels or continuous motion — nothing needs a pause control.
 
 ### 3.6 Accessibility (WCAG 2.2 AA targets)
-- [x] Skip link, semantic landmarks (`header`, `nav`, `main`, `footer`, `figure/figcaption`), one `h1` per page, logical heading order.
+- [x] Skip link, semantic landmarks (`header`, `nav`, `main`, `footer`, `figure/figcaption`), one `h1` per page, logical heading order, dropdown toggle with `aria-expanded` / `aria-controls`.
 - [x] Text contrast ≥ 4.5:1 (computed: ink 18.3:1, body 10.3:1, muted 6.75:1, accent text 5.2:1, white-on-orange button 4.8:1).
 - [x] Keyboard-operable menus, accordion, filters, lightbox (`<dialog>` with Esc, arrow keys, focus return).
 - [x] Visible focus rings (`:focus-visible`), descriptive link text, descriptive `alt` text on every image, labels on every input, `aria-expanded` / `aria-controls` on disclosures, live regions for gallery status and form status.
 - [x] Responsive down to 320 px; no horizontal overflow at 1440 / 820 / 390 px (tested).
 
 ### 3.7 Performance, SEO & technical
-- [x] Self-hosted fonts with preload; no render-blocking third-party requests; lazy-loaded images and iframes; explicit width/height attributes.
+- [x] One self-hosted font with preload (88 KB); no render-blocking third-party requests; lazy-loaded images and iframes; explicit width/height attributes.
 - [x] Unique `<title>`, meta description and Open Graph tags per page; JSON-LD `LocalBusiness` on the home page; `robots.txt`, `sitemap.xml`, favicon and apple-touch-icon, web manifest-ready icons, `.nojekyll`.
 - [x] Canonical production URLs point to `https://www.pfitnet.com/...` — update if the first deployment lives elsewhere (see README).
 - [x] Static hosting friendly (GitHub Pages, Cloudflare Pages, Netlify, S3); no build step.
@@ -113,7 +113,7 @@ Synthesised from Studio Mesa's small-business checklist, NN/g credibility resear
 ## 4. Design direction for Proficiency (HK) Limited
 
 ### 4.1 Concept — "Swiss industrial editorial"
-A working construction specialist with 20+ years behind landmark projects deserves the confidence of an architecture monograph rather than a brochure template: white paper, strong grotesque headlines, hairline rules, numbered lists, captioned documentary photographs, and safety orange used the way it is used on site — sparingly and with meaning.
+A working construction specialist with 20+ years behind landmark projects deserves the confidence of an architecture monograph rather than a brochure template: one continuous white page, strong Archivo headlines, hairline rules, numbered lists, captioned documentary photographs, and safety orange used the way it is used on site — sparingly and with meaning.
 
 ### 4.2 Design tokens
 
@@ -131,16 +131,18 @@ A working construction specialist with 20+ years behind landmark projects deserv
 | `--accent-on-dark` | `#FF7A45` | Orange text on charcoal footer | > 5 : 1 |
 | `--charcoal` | `#16181B` | Footer only | white 17.8 : 1 |
 
-**Type scale:** display `clamp(2.7rem, 5.9vw, 5.35rem)` / h2 `clamp(1.95rem, 3.9vw, 3.3rem)` / h3 `clamp(1.25rem, 1.95vw, 1.65rem)` / lede `clamp(1.08rem, 1.45vw, 1.3rem)` / body 16.5 px / caption 13 px.
+**Type scale (one family):** display `clamp(2.7rem, 5.9vw, 5.35rem)` weight 600, width 106% / h2 `clamp(1.95rem, 3.9vw, 3.3rem)` weight 600 / h3 `clamp(1.25rem, 1.95vw, 1.65rem)` weight 600 / lede `clamp(1.08rem, 1.45vw, 1.3rem)` / body 16.5 px / caption 13 px. Stats use weight 500, width 104%, tracking −0.045 em; numerals are tabular. The charter statement in the CTA band is weight 500 at `clamp(1.55rem, 2.9vw, 2.55rem)`, tracking −0.03 em. No second typeface.
 
 **Shape language:** square corners on imagery and sections; 2 px radius on buttons and inputs only; zero drop shadows; 1 px rules; 2–3 px orange bars as section markers.
 
 ### 4.3 Signature elements
 1. Editorial split hero with a captioned documentary photograph and a four-stat proof strip counted up on first view.
-2. Hover/focus-driven **services index** (editorial list on the left, sticky photograph on the right; on mobile each row carries its own thumbnail).
-3. Filterable **project gallery** in a three-column masonry with a native `<dialog>` lightbox.
-4. **Instrument Serif charter pull-quote** in the CTA band on every page — the company's own words, not a stock testimonial.
-5. Charcoal footer with full contact details and legal links.
+2. **Interactive navbar** — Home, About, Services (dropdown), Cranes, Projects, Publications, Contact — with animated underline, scroll state and a full-screen mobile menu carrying Services sub-links.
+3. **Client logo wall** — eight contractor/developer logos in a uniform 4×2 hairline matrix, full colour and optically balanced, replacing the sparse uneven grid; followed by a dedicated **agencies** band with two editorial columns for SCAFOM-RUX and Wolffkran.
+4. Hover/focus-driven **services index** (editorial list on the left, sticky photograph on the right; on mobile each row carries its own thumbnail).
+5. Filterable **project gallery** in a masonry with a native `<dialog>` lightbox, and the **charter statement** set in Archivo in the CTA band on every page.
+6. **Section load-in**: every section's content blocks rise and fade in once when scrolled to, staggered by 85 ms.
+7. Charcoal footer with full contact details and legal links.
 
 ---
 
@@ -151,6 +153,7 @@ A working construction specialist with 20+ years behind landmark projects deserv
 - Newsletter sign-up — the business runs on direct enquiries; an empty signup would add clutter without value.
 - Chat widgets, cookie banners (no tracking cookies are set), and third-party trackers.
 - Stock imagery, emoji, icon libraries, and decorative animation.
+- Tinted/grey section bands and a second display serif — both tried in the first build and removed after client review in favour of a single white background and the single Archivo family.
 
 ---
 
