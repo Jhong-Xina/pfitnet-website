@@ -506,9 +506,9 @@
 
   /* ---------- Section load-in on scroll (progressive enhancement) ----------
      Every <section> in <main> (except the hero, which has its own entrance)
-     has its main content blocks staggered in once, the first time they scroll
-     into view. Without JS, an IntersectionObserver or with reduced motion
-     requested, nothing is hidden and no animation is applied. */
+     eases its main content blocks in once, the first time they scroll into
+     view — 1.2 s, no delay. Without JS, an IntersectionObserver or with
+     reduced motion requested, nothing is hidden and no animation is applied. */
   var mainSections = $$("main > section");
   var canAnimateSections = "IntersectionObserver" in window && !reduceMotion;
   if (mainSections.length && canAnimateSections) {
@@ -523,9 +523,8 @@
       var items = Array.prototype.filter.call(host.children, function (el) {
         return el.nodeType === 1 && el.tagName !== "SCRIPT" && el.tagName !== "STYLE";
       });
-      items.forEach(function (el, idx) {
+      items.forEach(function (el) {
         el.setAttribute("data-anim", "");
-        el.style.setProperty("--anim-i", String(Math.min(idx, 5)));
         animItems.push(el);
       });
     });
@@ -539,7 +538,7 @@
               aObs.unobserve(entry.target);
             }
           });
-        }, { rootMargin: "0px 0px -9% 0px", threshold: 0.12 });
+        }, { rootMargin: "0px 0px -5% 0px", threshold: 0.05 });
         animItems.forEach(function (el) { aObs.observe(el); });
       } catch (err) {
         // If observation cannot start, show everything immediately.
@@ -554,7 +553,7 @@
         animItems.forEach(function (el) {
           if (el.classList.contains("is-inview")) return;
           var r = el.getBoundingClientRect();
-          if (r.top < window.innerHeight * 0.91 && r.bottom > 0) el.classList.add("is-inview");
+          if (r.top < window.innerHeight * 0.95 && r.bottom > 0) el.classList.add("is-inview");
         });
       };
       var fbTimer = null;

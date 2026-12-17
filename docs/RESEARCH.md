@@ -1,6 +1,6 @@
 # Website Design Research — Proficiency (HK) Limited rebuild
 
-**Prepared:** December 2026 · **Revised:** 17 December 2026 after client design review (display serif removed — Archivo only; single white background on every page; scroll-triggered section load-ins; navbar rebuilt with a Home link and an interactive Services dropdown; client and agency sections rebuilt; Kroll Cranes removed as an agency).
+**Prepared:** December 2026 · **Revised:** 17 December 2026 after client design review (display serif removed — Archivo only; single white background on every page; scroll-triggered section load-ins; navbar rebuilt with a Home link and an interactive Services dropdown; client and agency sections rebuilt; Kroll Cranes removed as an agency; round 3: full-viewport hero with scroll-down arrow and client-specified headline, no sticky elements, load-in delay removed, 3-column commitments and filled right-hand columns).
 **Scope:** (1) what makes a website feel premium, (2) design patterns that make a site read as "AI-generated" and should be avoided, (3) what a good business website should always include — and how each finding was applied to the new pfitnet.com build.
 
 ---
@@ -17,9 +17,9 @@ Premium is not a visual style; it is the visible result of discipline and restra
 | 4 | **Strong visual hierarchy** | Clear hierarchy tells the eye what to read first, second, third; poor hierarchy feels cluttered (NN/g visual hierarchy). | Every page: one `h1` → `h2` → `h3`, an editorial "margin note" beside section headings, large numbers for proof points, one primary CTA per screen. |
 | 5 | **Grid & alignment discipline** | Consistent grids, spacing and alignment create rhythm; even small misalignments lower perceived quality (webwavers). | Single 12-column grid (max 1320 px), spacing tokens via `clamp()`, hairline rules (`#E4E2DC`) instead of boxes and shadows. |
 | 6 | **Real imagery with intent** | Blurry stock photos and pixelated logos destroy a premium layout; real photos of the actual work and people build trust (ogblocks; Studio Mesa). | 24 real photographs and 10 logos (8 contractors/developers + 2 manufacturers) — captured from pfitnet.com and upgraded from official websites / vector sources where available, captioned like an architectural monograph. No stock photography, no illustrations. |
-| 7 | **Purposeful micro-interactions** | Subtle hover states, staggered reveals and smooth transitions separate polished sites from static ones — *but* over-animation is worse than none (ogblocks; Paralect). | Underline slides and an interactive Services dropdown in the navbar, arrow nudges on buttons, image zoom on hover, hover-to-switch service imagery, count-up statistics, lightbox transitions, and a staggered load-in for each section as it scrolls into view (1.2 s, 160 ms base delay + 110 ms stagger; hover feedback ≤ 650 ms), transform/opacity only. |
+| 7 | **Purposeful micro-interactions** | Subtle hover states, staggered reveals and smooth transitions separate polished sites from static ones — *but* over-animation is worse than none (ogblocks; Paralect). | Underline slides and an interactive Services dropdown in the navbar, arrow nudges on buttons, image zoom on hover, hover-to-switch service imagery, count-up statistics, lightbox transitions, and a staggered load-in for each section as it scrolls into view (1.2 s, no delay; hover feedback ≤ 650 ms), transform/opacity only. |
 | 8 | **Consistency** | Reusing uniform buttons, cards, nav and spacing builds subconscious trust (ogblocks). | Shared stylesheet, same header/footer/CTA band on every page, two button shapes, one set of inline SVG icons. |
-| 9 | **Editorial art direction** | Premium sites feel authored: captions with rules, numerals, asymmetry, a point of view. | Left-aligned editorial hero (not a centred template), captioned figures with orange rules, an Archivo statement of the company's own charter, numbered sections, a hairline matrix for client logos and editorial two-column agency cards. |
+| 9 | **Editorial art direction** | Premium sites feel authored: captions with rules, numerals, asymmetry, a point of view. | Left-aligned, full-viewport editorial hero (not a centred template) with a scroll-down prompt, captioned figures with orange rules, an Archivo statement of the company's own charter, numbered sections, a hairline matrix for client logos and editorial two-column agency cards. |
 | 10 | **Performance is part of the look** | Slow pages feel broken regardless of styling (Studio Mesa: aim <3 s load; compress images). | No framework, no external requests except Google Maps (lazy iframes). One small JS file (22 KB uncompressed), one CSS file, one self-hosted font, JPEGs 22–380 KB with `loading="lazy"` and explicit dimensions (no layout shift). |
 
 ---
@@ -37,17 +37,17 @@ Primary reference: Paralect, *Signs of AI slop in design* (21 patterns), cross-c
 | 5 | Meaningless badges, pills and dots | "NEW / BETA / LIVE" chips everywhere. | Badges exist only where functional: gallery filter buttons with counts, category tags that explain what a project is. |
 | 6 | Monospace labels and inputs | Monospace is borrowed from dev tools and now flags a template. | No monospace. Tabular numerals on specs and stats only. |
 | 7 | Numbers written as words | People scan for digits. | "24 hours", "1 day", "200 tonnes", "60 m", "2650 kg", "Est. 2004". |
-| 8 | Long noun-stack titles | Reads like a product category, not a promise. | Headlines are short and concrete: "The scaffolding and cranes behind Hong Kong's biggest builds." |
+| 8 | Long noun-stack titles | Reads like a product category, not a promise. | Headlines are short and concrete. The home hero uses the client-specified positioning line, "Professional Metal Scaffolding Sale & Rental and Crane Dealership", set as a tight four-line Archivo block. |
 | 9 | Emoji as icons | Inconsistent across devices, chat-like tone. | Zero emoji (the old site used ☎ ✉). One hand-drawn inline SVG icon set, 1.6 px stroke. |
 | 10 | Placeholder avatars / grey logo boxes | Initials in circles and empty frames look unfinished. | Real logos, real photos, typographic name plates for leadership (no fake avatars). |
 | 11 | Overstuffed screens | Every element costs the model nothing, so it adds more. | One goal per section; removed carousels, repeated taglines and duplicate buttons from the old site. |
 | 12 | Labelled visual metaphors | Abstract diagrams that need labels to make sense. | No abstract diagrams; show real photography and real specs. |
 | 13 | Text-only "demos" | Describing instead of showing. | Services show actual project photos; cranes show spec tables and the real catalogue PDF. |
-| 14 | Glassmorphism cards | Blur lowers contrast and slows pages; only valid for overlays. | Solid white sticky header; no frosted cards. |
+| 14 | Glassmorphism cards | Blur lowers contrast and slows pages; only valid for overlays. | Solid white header; no frosted cards. |
 | 15 | Same radius and shadow on everything | When button, card and input look alike, affordances collapse. | 2 px radius on buttons/inputs only; photos and sections are square; no drop shadows anywhere. |
 | 16 | Light grey text on white | Looks calm in screenshots, fails outdoors and fails WCAG. | Body/muted text is `#3C4148` / `#565C64` (10.3:1 and 6.75:1 on white). Only placeholders are lighter. |
 | 17 | Motion with nothing to say | Pulsing dots, looping marquees, bouncing buttons. | No looping animation, no logo marquee. Motion happens only in response to the user or once on entry. |
-| 18 | Heavy scroll-reveal on every block | Fast scrollers see blank space; if JS fails, content never appears. | **Client-requested exception, done defensively:** each section's content blocks rise in once when scrolled to (1.2 s, 34 px, 160 ms base delay + 110 ms stagger). Content is real DOM from the start, fully visible without JS and under `prefers-reduced-motion`; an observer-independent scroll fallback covers any missed item, and no global timer fires, so every section still animates whenever it is reached. The hero plays its own entrance immediately. |
+| 18 | Heavy scroll-reveal on every block | Fast scrollers see blank space; if JS fails, content never appears. | **Client-requested exception, done defensively:** each section's content blocks rise in once when scrolled to (1.2 s, 34 px, no delay). Content is real DOM from the start, fully visible without JS and under `prefers-reduced-motion`; an observer-independent scroll fallback covers any missed item, and no global timer fires, so every section still animates whenever it is reached. The hero plays its own entrance immediately. |
 | 19 | Unverifiable proof | Round numbers, anonymous testimonials. | Real client logos (Leighton, Build King, Dragages, Hip Hing, New World, SHK Properties, Paul Y, Sunley), real named leadership, verifiable project captions and manufacturer agencies. |
 | 20 | Purple/blue gradients | Default "AI startup" look. | Brand-faithful white / grey / orange only. |
 | 21 | Glow, neon and grid lines on dark | Template sci-fi styling. | None. The only dark surface is the charcoal footer. |
@@ -71,8 +71,9 @@ Synthesised from Studio Mesa's small-business checklist, NN/g credibility resear
 
 ### 3.2 Navigation
 - [x] 7 top-level items (Home, About, Services, Cranes, Projects, Publications, Contact), with **Services** opening an interactive dropdown (5 services + Cranes on sale) on hover, click and keyboard (Enter / Arrow keys / Escape).
-- [x] Sticky header with current-page indicator, Home link and scroll state; thumb-friendly mobile menu with large targets, Services sub-links, Esc/focus handling and body scroll lock.
-- [x] Breadcrumbs on sub-pages; sticky in-page sub-nav on Services with scroll-spy; footer sitemap.
+- [x] Header (scrolls with the page — not sticky) with current-page indicator, Home link and scroll state; thumb-friendly mobile menu with large targets, Services sub-links, Esc/focus handling and body scroll lock.
+- [x] Full-viewport home hero (`min-height: calc(100svh − header)`) with a circular scroll-down arrow linking to the stats strip; no border/line at the fold.
+- [x] Breadcrumbs on sub-pages; in-page sub-nav on Services with scroll-spy; footer sitemap. Nothing on the site uses `position: sticky`.
 - [x] Phone and email as `tel:` / `mailto:` links; WhatsApp click-to-chat.
 
 ### 3.3 Trust & credibility (NN/g)
@@ -91,7 +92,7 @@ Synthesised from Studio Mesa's small-business checklist, NN/g credibility resear
 - [x] No backend required: submitting composes a pre-filled email to rk123@pfitnet.com (cc harry@pfitnet.com) and offers a WhatsApp version. See README for swapping in Formspree/Netlify Forms.
 
 ### 3.5 Motion
-- [x] Motion for feedback, hierarchy and section transitions: navbar dropdown, hover states, hero entrance, and one staggered fade-rise per section on scroll (1.2 s duration, 160 ms base delay + 110 ms stagger, `transform` + `opacity` only).
+- [x] Motion for feedback, hierarchy and section transitions: navbar dropdown, hover states, hero entrance, and one fade-rise per section on scroll (1.2 s duration, no delay, `transform` + `opacity` only).
 - [x] `prefers-reduced-motion` honoured in both CSS and JS (no section load-in attributes are added, counters jump to final values, smooth scroll off); a debounced scroll fallback reveals any on-screen item the observer misses, without a global timer that would spoil later sections.
 - [x] No auto-playing carousels or continuous motion — nothing needs a pause control.
 
@@ -136,12 +137,12 @@ A working construction specialist with 20+ years behind landmark projects deserv
 **Shape language:** square corners on imagery and sections; 2 px radius on buttons and inputs only; zero drop shadows; 1 px rules; 2–3 px orange bars as section markers.
 
 ### 4.3 Signature elements
-1. Editorial split hero with a captioned documentary photograph and a four-stat proof strip counted up on first view.
+1. Full-viewport editorial split hero — client-specified Archivo headline, landscape 4:3 captioned photograph, generous button spacing and a circular scroll-down arrow — followed by a four-stat proof strip counted up on first view.
 2. **Interactive navbar** — Home, About, Services (dropdown), Cranes, Projects, Publications, Contact — with animated underline, scroll state and a full-screen mobile menu carrying Services sub-links.
 3. **Client logo wall** — eight contractor/developer logos in a uniform 4×2 grid with **no cell borders**, full colour and optically balanced, replacing the sparse uneven grid; followed by a dedicated **agencies** band with two editorial columns for SCAFOM-RUX and Wolffkran.
-4. Hover/focus-driven **services index** (editorial list on the left, sticky photograph on the right; on mobile each row carries its own thumbnail).
+4. Hover/focus-driven **services index** (editorial list on the left, photograph on the right; on mobile each row carries its own thumbnail).
 5. Filterable **project gallery** in a masonry with a native `<dialog>` lightbox, and the **charter statement** set in Archivo in the CTA band on every page.
-6. **Section load-in**: every section's content blocks rise and fade in once when scrolled to — 1.2 s ease, 160 ms base delay, 110 ms per-block stagger.
+6. **Section load-in**: every section's content blocks rise and fade in once when scrolled to — 1.2 s ease, no delay.
 7. Charcoal footer with full contact details and legal links.
 
 ---
@@ -154,6 +155,7 @@ A working construction specialist with 20+ years behind landmark projects deserv
 - Chat widgets, cookie banners (no tracking cookies are set), and third-party trackers.
 - Stock imagery, emoji, icon libraries, and decorative animation.
 - Tinted/grey section bands and a second display serif — both tried in the first build and removed after client review in favour of a single white background and the single Archivo family.
+- Sticky headers or sticky section panels — removed at client review; nothing on the site uses `position: sticky` now.
 
 ---
 

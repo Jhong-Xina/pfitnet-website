@@ -32,10 +32,20 @@
 - Backgrounds: every page and every section is white (`--paper`); separate
   sections with spacing and 1px hairlines, not tinted/grey bands. Only the
   footer is charcoal. Do not add borders/gridlines around the client logo wall.
-- Motion: `main.js` adds a staggered scroll-triggered load-in to every
-  `<section>` in `<main>` (except `.hero`) via `[data-anim]` / `.is-inview`.
-  Keep it progressive: visible without JS, disabled under
-  `prefers-reduced-motion`, and covered by a debounced scroll fallback (no global timer, so every section still animates when scrolled to, however late).
+- Motion: `main.js` adds a 1.2 s scroll-triggered load-in (no delay, no
+  stagger) to every `<section>` in `<main>` (except `.hero`) via `[data-anim]`
+  / `.is-inview`. Keep it progressive: visible without JS, disabled under
+  `prefers-reduced-motion`, and covered by a debounced scroll fallback (no
+  global timer, so every section still animates whenever it is reached).
+- No sticky positioning anywhere: header, sub-nav, services photo panel,
+  Why-Proficiency image and legal sidebar all scroll normally. The home hero
+  fills the first viewport (`calc(100svh - header)`) and carries the
+  `.hero__scroll` arrow to `#stats`; the hero title is client-specified:
+  "Professional Metal Scaffolding Sale & Rental and Crane Dealership".
+- Layout rule: no block should leave an obviously empty right side — three-item
+  grids span three columns (`.process-grid--3`), and text inside agency cards,
+  leader rows, FAQ answers and the About team note fills its column (no `ch`
+  max-widths there).
 - Agencies: Proficiency represents **SCAFOM-RUX** and **Wolffkran** only.
   Kroll Cranes is no longer an agent — do not add Kroll agency claims or its
   logo (historical project captions for the City of Dreams are the only

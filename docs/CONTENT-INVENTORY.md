@@ -22,6 +22,7 @@
 | **Repo policy** | `AGENTS.md` (project) and the global OpenCode `AGENTS.md` now forbid committing or pushing unless explicitly instructed, to avoid burning Netlify deploy credits. |
 | **Preview round 2 tweaks** | Wider gap between adjacent hero buttons/links (`.btn-row` 28–34 px); hero photo frame changed to landscape 4:3 (matches the 2000×1500 source) in a 6/6 hero split, and the Why-Proficiency frame to 3:2 (matches its 955×628 photo) so landscape photos are no longer cropped into portrait frames; logo wall cell borders removed (borderless 4×2 grid); scroll load-in slowed to 1.2 s with a 160 ms base delay + 110 ms stagger; the global reveal timer was replaced by a debounced scroll fallback so every section still animates whenever it is reached. Services section left unchanged. |
 | **Preview branch** | All of the above lives on branch `preview/rebuild-v2` (PR #1) with `main` untouched; preview via GitHub raw (htmlpreview) or locally — no Netlify deploy consumed. |
+| **Preview round 3 tweaks** | Hero H1 is now **"Professional Metal Scaffolding Sale & Rental and Crane Dealership"**; hero fills the first viewport (`min-height: calc(100svh − header)`) with a scroll-down arrow linking to `#stats`, the stats strip lost its top rule (no line at the fold) and gets a compact-height variant for ≤ 800 px-tall desktop viewports. **All `position: sticky` removed** (header, services sub-nav, services photo panel, Why-Proficiency image, legal sidebar); mobile close button becomes fixed while the menu is open. **Load-in delay removed** (1.2 s ease starts immediately on entering view, no stagger; debounced scroll fallback retained). Right-side emptiness fixed: About's three commitments now use a 3-column `.process-grid--3` (no empty 4th column); agency-card, leader, FAQ, media-contact and team-note text fill their columns; the About team block is redesigned as photo + "On site / Briefed before every lift." note column with three facts. Mailto fallback is no longer exercised by tests (Netlify Forms POST path is the tested flow). |
 
 ---
 
@@ -39,7 +40,7 @@
 | `/legal-declaration` | `legal.html` | Clauses A–G, copy-edited, last-updated date retained. |
 | `/TC` (Google Drive PDF) | `terms.html` | TOC (26 sections) + embedded PDF + download; PDF also saved at `assets/docs/Proficiency_HK_Terms_and_Conditions.pdf`. |
 | — | `404.html` | New "page not found" page. |
-| Google Sites header/footer | Shared markup in every page | Recreated as sticky header, mobile menu, charcoal footer. |
+| Google Sites header/footer | Shared markup in every page | Recreated as an interactive header (not sticky), mobile menu with Services sub-links, charcoal footer. |
 
 ---
 
@@ -48,7 +49,7 @@
 ### 2.1 Home (`index.html`)
 | New slot | Source on old site | Treatment |
 |---|---|---|
-| Hero headline "The scaffolding and cranes behind Hong Kong's biggest builds." | Old hero: "PROFICIENCY (HK) Ltd. / Professional Crane & Scaffolding Solutions / Proudly served for over 30 years" + "Build Hong Kong's Future Together With Us" | Rewritten around the concrete value proposition; "30 years" claim reconciled with 2004 founding (see §5.3). |
+| Hero headline "Professional Metal Scaffolding Sale & Rental and Crane Dealership" (client-specified wording, round 3; earlier draft: "The scaffolding and cranes behind Hong Kong's biggest builds.") | Old hero: "PROFICIENCY (HK) Ltd. / Professional Crane & Scaffolding Solutions / Proudly served for over 30 years" + "Build Hong Kong's Future Together With Us" | Rewritten around the concrete value proposition; "30 years" claim reconciled with 2004 founding (see §5.3). |
 | Hero lede | About + home: "Quotations and detailed scaffolding methods statements can be provided within 24 hours… both small and large scale"; "can initiate services as early as 1 day after order confirmation subject to contract" | Condensed, typos fixed. |
 | Hero caption | Past Projects: "The Construction of the City of Dreams in Macau using cranes (Kroll Cranes) provided by us" | Kept as caption: "City of Dreams, Cotai, Macau — Kroll cranes supplied by Proficiency." |
 | Stats: 20+ yrs · 24h · 2 agencies · 200t | About: "established in 2004 … over 20 years"; Home: "full quotations within 24 hours"; About/Services: SCAFOM-RUX sole agent, Wolffkran only agent (Kroll removed Dec 2026); Past Projects: "close to 200 tons of scaffolding material" | Digitised, labelled, count-up animation. |

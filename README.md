@@ -2,8 +2,8 @@
 
 A ground-up rebuild of **www.pfitnet.com** for Proficiency (HK) Limited — metal scaffolding, crane sales & rental, AI construction equipment and site consultation services in Hong Kong (established 2004).
 
-- **Design direction:** Swiss-industrial editorial on one consistent white background. Warm-grey ink, safety orange used sparingly, **Archivo only** (single variable grotesque for display, UI and numerals), hairline rules, sharp corners, real project photography, and a scroll-triggered load-in for every section. No tinted section bands, no display serif.
-- **Navigation:** interactive sticky navbar — Home, About, **Services** (hover/click/keyboard dropdown with the five services + Cranes on sale), Cranes, Projects, Publications, Contact — plus an accessible mobile menu with large targets and Services sub-links.
+- **Design direction:** Swiss-industrial editorial on one consistent white background. Warm-grey ink, safety orange used sparingly, **Archivo only** (single variable grotesque for display, UI and numerals), hairline rules, sharp corners, real project photography shown in frames that match their orientation, and a 1.2 s scroll-triggered load-in (no delay) for every section. No tinted section bands, no display serif, nothing sticky. The home hero fills the first viewport with a scroll-down arrow.
+- **Navigation:** interactive navbar (scrolls with the page, not sticky) — Home, About, **Services** (hover/click/keyboard dropdown with the five services + Cranes on sale), Cranes, Projects, Publications, Contact — plus an accessible mobile menu with large targets and Services sub-links.
 - **Stack:** hand-written static HTML, one CSS file, one vanilla-JS file. No build step, no framework, no external dependencies except lazy Google Maps embeds. Deploys on Netlify (configured via `netlify.toml`), GitHub Pages, Cloudflare Pages or any static host.
 - **Pages:** Home, About, Services, Cranes on Sale, Projects, Publications, Contact, Legal Declaration, Terms & Conditions, 404.
 - **Last pushed preview:** https://jhong-xina.github.io/pfitnet-website/ (reflects the last commit pushed to `main`; local changes since then are not deployed yet).
@@ -16,7 +16,7 @@ A ground-up rebuild of **www.pfitnet.com** for Proficiency (HK) Limited — meta
 .
 ├── index.html              Home — hero, stats, client logo wall, agencies, why us, services index, project feature, track record, CTA
 ├── about.html              About us — story, commitments, agencies, leadership
-├── services.html           5 services, process, FAQ (sticky sub-nav with scroll-spy)
+├── services.html           5 services, process, FAQ (in-page sub-nav with scroll-spy)
 ├── cranes.html             Liebherr 200 EC-H 10 Litronic listings (2013 + 2012), comparison, catalogue PDF
 ├── projects.html           Filterable 15-photo project gallery with lightbox
 ├── publications.html       News & publications ("Comments on the new 4S regulations")
@@ -132,7 +132,8 @@ The site still works on GitHub Pages unchanged (`netlify.toml` is simply ignored
 - **Colours, type, spacing** live in the `:root` token block at the top of `assets/css/main.css`. Keep `--paper` white: every page uses one white background; separate sections with spacing and 1px hairlines, not tinted bands.
 - **Fonts:** Archivo only (`assets/fonts/archivo-normal.woff2`). Do not add another display serif.
 - **Header, mobile menu, footer and CTA band** are repeated in every HTML file (no templating). When adding a page, copy the nav blocks and set `aria-current="page"` on the matching desktop and mobile links.
-- **Section load-in:** `main.js` automatically tags the content blocks of each `<section>` in `<main>` with `data-anim` and staggers them with `--anim-i`; CSS eases them in over 1.2 s after a 160 ms base delay (+110 ms per block). The hero uses its own CSS animation and is skipped. Reduced motion, disabled JavaScript and an observer-independent scroll fallback all leave content visible — and sections that have not been scrolled to stay unrevealed no matter how long a visitor waits.
+- **Section load-in:** `main.js` tags the content blocks of each `<section>` in `<main>` with `data-anim`; CSS eases them in over **1.2 s with no delay** as soon as they enter the viewport. The hero uses its own CSS animation and is skipped.
+- **No sticky positioning:** the header, services sub-nav, services photo panel, Why-Proficiency image and legal sidebar all scroll normally. The home hero is `min-height: calc(100svh - header)` with a `.hero__scroll` down-arrow link to `#stats`; the stats strip has no top rule so no line sits at the fold. About's three commitments use `.process-grid--3`; the team block pairs the photo with an "On site" note column. Reduced motion, disabled JavaScript and an observer-independent scroll fallback all leave content visible — and sections that have not been scrolled to stay unrevealed no matter how long a visitor waits.
 - **Navbar dropdown:** markup lives in `.nav-item[data-nav-item]` — `.nav-item__toggle` (`aria-expanded`, `aria-controls="services-menu"`) plus `.nav-menu`. Behaviour (hover intent, click, Escape, arrow keys, outside click) is in `main.js`.
 - **Images:** add to `assets/img/`, resize photos to ≤ 1600 px wide and include `width`/`height` attributes. `tools/build_assets.py` shows the optimisation pipeline (Pillow; captured originals in `../pfitnet-research/images`).
 - **Logos:** curated files live in `tools/logo-sources/` and are copied to `assets/img/logos/` by `tools/build_assets.py`. Client logos sit in the home `.logo-wall` (`.logo--wide`, `.logo--tall` classes adjust optical size); agency cards use `.agency-grid` + `.agency-card`.
@@ -145,9 +146,11 @@ The site still works on GitHub Pages unchanged (`netlify.toml` is simply ignored
 - **Background:** computed background of every `<section>` and content panel on every page is white (transparent over white); only the footer is charcoal.
 - **Fonts:** only Archivo is loaded; the nav dropdown, CTA statement, stat numerals and section numerals all render in Archivo.
 - **Navbar:** Home link present on every page (desktop + mobile); Services dropdown verified for hover open/close, click toggle, outside click, ArrowDown/ArrowUp navigation, Escape with focus return; mobile menu includes Home first and six Services sub-links.
-- **Section load-in:** below-the-fold sections stay hidden until scrolled into view, then fade/rise in; verified on stats, clients wall, agencies and CTA; disabled under `prefers-reduced-motion`; visible with JavaScript disabled.
-- **Forms:** Netlify POST path verified (payload includes `form-name=quote`, all fields, honeypot empty; success panel, form reset, WhatsApp link); mailto + WhatsApp fallback verified on a plain static server.
+- **Section load-in:** below-the-fold sections stay hidden until scrolled into view, then fade/rise in over 1.2 s with zero delay (starts immediately); verified on stats, clients wall, agencies and CTA; disabled under `prefers-reduced-motion`; visible with JavaScript disabled; no global timer, so late scrollers still get the effect.
+- **Hero & layout:** hero fills the first viewport at 1440×900, 1280×720 and 1920×1080; no element uses `position: sticky`; hero title reads "Professional Metal Scaffolding Sale & Rental and Crane Dealership"; scroll arrow scrolls to the stats strip; About's 3 commitments span three equal columns, agency/leader text fills its columns, and the team block pairs the photo with a filled note column.
+- **Forms:** Netlify POST path verified (payload includes `form-name=quote`, all fields, honeypot empty; success panel, form reset, WhatsApp link). The mailto fallback still exists for non-Netlify hosts but is intentionally **not** exercised by the test suite.
 - **Other interactions:** mobile menu (focus, Esc, navigate), stat count-up, service hover/focus switcher, gallery filters, lightbox (arrows, buttons, Esc), FAQ accordion, services scroll-spy, footer year.
+- **Test totals (Netlify simulator):** 30/30 layout checks · 30/30 feature tests · 16/16 typography/spacing/hero/animation checks · 20/20 interaction tests.
 - **Netlify config:** `netlify.toml` parsed successfully; redirects return 301 to the right targets; headers (CSP, security, cache) applied by the simulator.
 
 ---
