@@ -37,9 +37,14 @@
   on content sections (the Services tab sidebar `.svc-tabs` is the only sticky element).
 - Motion: `main.js` adds a 1.2 s scroll-triggered load-in (no delay, no
   stagger) to every `<section>` in `<main>` (except `.hero`) via `[data-anim]`
-  / `.is-inview`. Keep it progressive: visible without JS, disabled under
-  `prefers-reduced-motion`, and covered by a debounced scroll fallback (no
-  global timer, so every section still animates whenever it is reached).
+  / `.is-inview`. The trigger line is **3/4 of the way down the viewport**
+  (`rootMargin: "0px 0px -25% 0px"`, threshold 0; the scroll fallback checks
+  `r.top < innerHeight * 0.75`) — the stat counters use the same line. Blocks
+  taller than two viewports get `data-anim="fade"` (opacity only, no rise) so
+  in-page anchors inside them (e.g. Terms TOC) land accurately. Keep it
+  progressive: visible without JS, disabled under `prefers-reduced-motion`, and
+  covered by a debounced scroll fallback (no global timer, so every section
+  still animates whenever it is reached).
 - No sticky positioning anywhere: header, sub-nav, services photo panel,
   Why-Proficiency image and legal sidebar all scroll normally. The home hero
   fills the first viewport (`calc(100svh - header)`) and carries the
@@ -61,10 +66,16 @@
 - Palette: brighter orange theme — `--accent #ff7e29`, `--accent-soft #ff9a55`,
   `--accent-ink #c8470a`, `--accent-btn #ff8a3d` with dark `--on-accent`
   text on primary buttons (never white text on bright orange).
-- Home Featured Projects (`.proj--left` / `.proj--right`): orange photo boxes
-  with layered slab + shadows, two projects (Kai Tak Sports Park, City of
-  Dreams); keep the negative pop-out margin ≤ 42 px + 10 px slab so the page
-  never overflows horizontally.
+- Home Featured Projects (`.proj--left` / `.proj--right`): two orange photo
+  boxes (Kai Tak Sports Park, City of Dreams) with a **single plain
+  `box-shadow`** — no `::before` slab or manual shadow shape. On desktop
+  (≥ 981 px) the left box has no frame on its left side and bleeds flush to the
+  left viewport edge (photo edge-to-edge); the bottom box mirrors it on the
+  right (caption right-aligned). Mobile/tablet keeps the framed card inside
+  the container. Each box slides in from its own side on reveal (`.js
+  .proj__box`, `--proj-slide`) driven by `.proj.is-inview`; `.projects-feature`
+  and `body` use `overflow-x: clip` so the slide and bleed never cause
+  horizontal scrolling.
 - Navigation: fixed **top navigation bar** (`header.site-header`) with Home,
   About, Services (dropdown), Projects, Contact + "Request a quote"; scroll down
   30 px tucks it up slowly (0.8 s, `.is-away`), scroll up 30 px or near the top

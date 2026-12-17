@@ -202,7 +202,7 @@
             cObs.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.5 });
+      }, { rootMargin: "0px 0px -25% 0px", threshold: 0 });
       counters.forEach(function (el) { cObs.observe(el); });
     } else {
       counters.forEach(runCounter);
@@ -673,8 +673,11 @@
   /* ---------- Section load-in on scroll (progressive enhancement) ----------
      Every <section> in <main> (except the hero, which has its own entrance)
      eases its main content blocks in once, the first time they scroll into
-     view — 1.2 s, no delay. Without JS, an IntersectionObserver or with
-     reduced motion requested, nothing is hidden and no animation is applied. */
+     view — 1.2 s, no delay. The trigger line is 3/4 of the way down the
+     viewport (rootMargin bottom -25%), so the load-in plays in view rather
+     than only once the block has reached the bottom edge. Without JS, an
+     IntersectionObserver or with reduced motion requested, nothing is
+     hidden and no animation is applied. */
   var mainSections = $$("main section");
   var canAnimateSections = "IntersectionObserver" in window && !reduceMotion;
   if (mainSections.length && canAnimateSections) {
@@ -690,7 +693,11 @@
         return el.nodeType === 1 && el.tagName !== "SCRIPT" && el.tagName !== "STYLE";
       });
       items.forEach(function (el) {
-        el.setAttribute("data-anim", "");
+        // Blocks taller than two viewports (the legal document, the services
+        // layout) fade in without the 34px rise: a translate on a very tall
+        // block would offset in-page anchor jumps into it.
+        var tall = el.getBoundingClientRect().height > window.innerHeight * 2;
+        el.setAttribute("data-anim", tall ? "fade" : "");
         animItems.push(el);
       });
     });
@@ -704,7 +711,7 @@
               aObs.unobserve(entry.target);
             }
           });
-        }, { rootMargin: "0px 0px -5% 0px", threshold: 0.05 });
+        }, { rootMargin: "0px 0px -25% 0px", threshold: 0 });
         animItems.forEach(function (el) { aObs.observe(el); });
       } catch (err) {
         // If observation cannot start, show everything immediately.
@@ -719,7 +726,7 @@
         animItems.forEach(function (el) {
           if (el.classList.contains("is-inview")) return;
           var r = el.getBoundingClientRect();
-          if (r.top < window.innerHeight * 0.95 && r.bottom > 0) el.classList.add("is-inview");
+          if (r.top < window.innerHeight * 0.75 && r.bottom > 0) el.classList.add("is-inview");
         });
       };
       var fbTimer = null;

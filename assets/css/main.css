@@ -66,6 +66,7 @@ html {
 body {
   margin: 0;
   padding-top: var(--header-h);
+  overflow-x: clip;
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-sans);
@@ -1424,6 +1425,8 @@ h3 {
 
 /* ---------- Featured projects (home) ---------- */
 .proj {
+  --proj-bleed: max(var(--gutter), (100vw - var(--container)) / 2);
+  --proj-slide: clamp(80px, 20vw, 300px);
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--gutter);
@@ -1435,41 +1438,18 @@ h3 {
 }
 .proj__box {
   position: relative;
-  z-index: 0;
   margin: 0;
   padding: clamp(14px, 1.5vw, 22px) clamp(14px, 1.5vw, 22px) clamp(12px, 1.3vw, 18px);
   background: var(--accent);
   border-radius: 6px;
-  box-shadow: 0 30px 56px -22px rgba(255, 126, 41, 0.65), 0 16px 30px -18px rgba(19, 21, 24, 0.4);
-}
-.proj__box::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  border-radius: 8px;
-  background: var(--accent-soft);
-  opacity: 0.6;
+  box-shadow: 0 24px 50px -14px rgba(19, 21, 24, 0.4);
 }
 .proj--left .proj__box {
   grid-column: 1 / 8;
-  margin-left: calc(-1 * clamp(12px, 3.3vw, 42px));
-}
-.proj--left .proj__box::before {
-  top: 18px;
-  bottom: -16px;
-  left: -10px;
-  right: 20px;
 }
 .proj--right .proj__box {
   grid-column: 6 / 13;
   grid-row: 1;
-  margin-right: calc(-1 * clamp(12px, 3.3vw, 42px));
-}
-.proj--right .proj__box::before {
-  top: 18px;
-  bottom: -16px;
-  right: -10px;
-  left: 20px;
 }
 .proj__frame {
   overflow: hidden;
@@ -1526,6 +1506,47 @@ h3 {
 }
 .proj__content .link-arrow {
   margin-top: 24px;
+}
+
+/* Desktop: the left box has no frame on its left side — the photo runs flush
+   to the viewport edge — and the right box mirrors it on the right. */
+@media (min-width: 981px) {
+  .proj--left .proj__box {
+    margin-left: calc(-1 * var(--proj-bleed));
+    padding-left: 0;
+    border-radius: 0 6px 6px 0;
+  }
+  .proj--right .proj__box {
+    margin-right: calc(-1 * var(--proj-bleed));
+    padding-right: 0;
+    border-radius: 6px 0 0 6px;
+  }
+  .proj--left .proj__cap {
+    padding-left: clamp(14px, 1.5vw, 22px);
+  }
+  .proj--right .proj__cap {
+    padding-right: clamp(14px, 1.5vw, 22px);
+    text-align: right;
+  }
+}
+/* The orange box slides in from its own side as the project scrolls into view
+   (same trigger as the section load-in, 3/4 down the viewport). */
+.projects-feature {
+  overflow-x: clip;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .proj__box {
+    opacity: 0;
+    transform: translateX(calc(-1 * var(--proj-slide)));
+    transition: transform 1.2s var(--ease), opacity 0.8s var(--ease);
+  }
+  .js .proj--right .proj__box {
+    transform: translateX(var(--proj-slide));
+  }
+  .js .proj.is-inview .proj__box {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* ---------- CTA band ---------- */
@@ -3141,6 +3162,9 @@ h3 {
   opacity: 0;
   transform: translateY(34px);
   transition: opacity 1.2s var(--ease), transform 1.2s var(--ease);
+}
+.js [data-anim="fade"] {
+  transform: none;
 }
 .js [data-anim].is-inview {
   opacity: 1;
