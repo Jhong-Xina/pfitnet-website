@@ -531,19 +531,40 @@
     });
     if (animItems.length) {
       document.documentElement.classList.add("js");
-      var aObs = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-inview");
-            aObs.unobserve(entry.target);
-          }
+      try {
+        var aObs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-inview");
+              aObs.unobserve(entry.target);
+            }
+          });
+        }, { rootMargin: "0px 0px -9% 0px", threshold: 0.12 });
+        animItems.forEach(function (el) { aObs.observe(el); });
+      } catch (err) {
+        // If observation cannot start, show everything immediately.
+        document.documentElement.classList.remove("js");
+        return;
+      }
+      /* Fallback: if the observer ever misses an item that is on screen, a
+         debounced scroll/resize check reveals it. Unlike a global timer this
+         never reveals sections that have not been scrolled to, so every section
+         still plays its load-in however long a visitor stays on the page. */
+      var revealInView = function () {
+        animItems.forEach(function (el) {
+          if (el.classList.contains("is-inview")) return;
+          var r = el.getBoundingClientRect();
+          if (r.top < window.innerHeight * 0.91 && r.bottom > 0) el.classList.add("is-inview");
         });
-      }, { rootMargin: "0px 0px -6% 0px", threshold: 0.08 });
-      animItems.forEach(function (el) { aObs.observe(el); });
-      // Safety net: never leave content hidden if the observer misbehaves.
-      window.setTimeout(function () {
-        animItems.forEach(function (el) { el.classList.add("is-inview"); });
-      }, 4000);
+      };
+      var fbTimer = null;
+      var onScrollFallback = function () {
+        window.clearTimeout(fbTimer);
+        fbTimer = window.setTimeout(revealInView, 300);
+      };
+      window.addEventListener("scroll", onScrollFallback, { passive: true });
+      window.addEventListener("resize", onScrollFallback);
+      window.setTimeout(revealInView, 500);
     }
   }
 })();

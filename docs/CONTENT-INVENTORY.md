@@ -20,6 +20,8 @@
 | **Logos upgraded** | Official website logos sourced for Leighton, Build King, Dragages, Hip Hing, SCAFOM-RUX (recoloured navy for white backgrounds) and Wolffkran; Wikipedia SVG for Sun Hung Kai Properties; legacy captured logos retained for New World Construction, Paul Y. Engineering and Sunley. See §4.2. |
 | **Netlify readiness** | Added `netlify.toml` (publish `.`, 301 redirects from the old Google Sites URLs, security headers + CSP, asset caching); contact form now posts to **Netlify Forms** (form `quote`) with automatic mailto + WhatsApp fallback. See README. |
 | **Repo policy** | `AGENTS.md` (project) and the global OpenCode `AGENTS.md` now forbid committing or pushing unless explicitly instructed, to avoid burning Netlify deploy credits. |
+| **Preview round 2 tweaks** | Wider gap between adjacent hero buttons/links (`.btn-row` 28–34 px); hero photo frame changed to landscape 4:3 (matches the 2000×1500 source) in a 6/6 hero split, and the Why-Proficiency frame to 3:2 (matches its 955×628 photo) so landscape photos are no longer cropped into portrait frames; logo wall cell borders removed (borderless 4×2 grid); scroll load-in slowed to 1.2 s with a 160 ms base delay + 110 ms stagger; the global reveal timer was replaced by a debounced scroll fallback so every section still animates whenever it is reached. Services section left unchanged. |
+| **Preview branch** | All of the above lives on branch `preview/rebuild-v2` (PR #1) with `main` untouched; preview via GitHub raw (htmlpreview) or locally — no Netlify deploy consumed. |
 
 ---
 

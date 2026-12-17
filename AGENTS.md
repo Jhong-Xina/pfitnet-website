@@ -31,11 +31,11 @@
   Instrument Serif or any other display serif.
 - Backgrounds: every page and every section is white (`--paper`); separate
   sections with spacing and 1px hairlines, not tinted/grey bands. Only the
-  footer is charcoal.
+  footer is charcoal. Do not add borders/gridlines around the client logo wall.
 - Motion: `main.js` adds a staggered scroll-triggered load-in to every
   `<section>` in `<main>` (except `.hero`) via `[data-anim]` / `.is-inview`.
   Keep it progressive: visible without JS, disabled under
-  `prefers-reduced-motion`, and covered by the failsafe timeout.
+  `prefers-reduced-motion`, and covered by a debounced scroll fallback (no global timer, so every section still animates when scrolled to, however late).
 - Agencies: Proficiency represents **SCAFOM-RUX** and **Wolffkran** only.
   Kroll Cranes is no longer an agent — do not add Kroll agency claims or its
   logo (historical project captions for the City of Dreams are the only
