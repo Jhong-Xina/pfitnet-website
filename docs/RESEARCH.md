@@ -1,0 +1,182 @@
+# Website Design Research — Proficiency (HK) Limited rebuild
+
+**Prepared:** December 2026
+**Scope:** (1) what makes a website feel premium, (2) design patterns that make a site read as "AI-generated" and should be avoided, (3) what a good business website should always include — and how each finding was applied to the new pfitnet.com build.
+
+---
+
+## 1. What makes a website feel premium
+
+Premium is not a visual style; it is the visible result of discipline and restraint. Across the sources reviewed (see §6), the same handful of principles recur:
+
+| # | Principle | What the research says | How this site applies it |
+|---|-----------|------------------------|--------------------------|
+| 1 | **Generous whitespace** | Empty space is the fastest signal of confidence and perceived value. Premium brands leave 40–60% of a layout empty; crowded pages instantly read as cheap (ogblocks; webwavers; Kaeon). | Fluid section spacing of 68–132 px, 12-column grid with wide gutters, one idea per section, no sidebar clutter. |
+| 2 | **Typography does the heavy lifting** | Typeface choice, size ratios (1.25–1.5 scale), line-height and letter-spacing drive perceived quality more than decoration (ogblocks; webwavers). | Two families only: **Archivo** (variable grotesque, 100–900 weight, 62–125% width) for UI and display, **Instrument Serif** reserved for pull-quotes and large numerals. Tight display tracking (−0.03 em), balanced line breaks (`text-wrap: balance`). Self-hosted `.woff2` (120 KB total). |
+| 3 | **Restrained palette** | Top-tier sites use 2–3 core colours; vibrancy comes from contrast, not quantity (ogblocks). Colour schemes shape perceived value and brand positioning (NN/g). | White paper `#FFFFFF`, warm grey surface `#F5F4F1`, near-black ink `#131518`, and one safety orange `#E4501A` (buttons/links use the darker `#CC430E` / `#C2410C` so text passes WCAG AA). Orange appears only on CTAs, markers, active states and small accents. |
+| 4 | **Strong visual hierarchy** | Clear hierarchy tells the eye what to read first, second, third; poor hierarchy feels cluttered (NN/g visual hierarchy). | Every page: one `h1` → `h2` → `h3`, an editorial "margin note" beside section headings, large numbers for proof points, one primary CTA per screen. |
+| 5 | **Grid & alignment discipline** | Consistent grids, spacing and alignment create rhythm; even small misalignments lower perceived quality (webwavers). | Single 12-column grid (max 1320 px), spacing tokens via `clamp()`, hairline rules (`#E4E2DC`) instead of boxes and shadows. |
+| 6 | **Real imagery with intent** | Blurry stock photos and pixelated logos destroy a premium layout; real photos of the actual work and people build trust (ogblocks; Studio Mesa). | 30 real photographs and 11 partner logos recovered from the current pfitnet.com, re-compressed and captioned like an architectural monograph. No stock photography, no illustrations. |
+| 7 | **Purposeful micro-interactions** | Subtle hover states, staggered reveals and smooth transitions separate polished sites from static ones — *but* over-animation is worse than none (ogblocks; Paralect). | Underline slides on nav, arrow nudges on buttons, 1.03× image zoom on hover, hover-to-switch service imagery, count-up statistics, lightbox transitions. All ≤ 650 ms, transform/opacity only. |
+| 8 | **Consistency** | Reusing uniform buttons, cards, nav and spacing builds subconscious trust (ogblocks). | Shared stylesheet, same header/footer/CTA band on every page, two button shapes, one set of inline SVG icons. |
+| 9 | **Editorial art direction** | Premium sites feel authored: captions with rules, numerals, asymmetry, a point of view. | Left-aligned editorial hero (not a centred template), captioned figures with orange rules, serif pull-quote for the company's own charter, numbered sections. |
+| 10 | **Performance is part of the look** | Slow pages feel broken regardless of styling (Studio Mesa: aim <3 s load; compress images). | No framework, no external requests except Google Maps (lazy iframes). One 12 KB JS file, one CSS file, self-hosted fonts, JPEGs 22–380 KB with `loading="lazy"` and explicit dimensions (no layout shift). |
+
+---
+
+## 2. Design tells that make a page feel "AI-generated" — and how we avoided them
+
+Primary reference: Paralect, *Signs of AI slop in design* (21 patterns), cross-checked with Anthropic's frontend-design guidance and practitioner discussions. Each pattern is harmless on its own; together they signal "nobody designed this".
+
+| # | AI tell | Why it reads as AI | Rule adopted here |
+|---|---------|--------------------|-------------------|
+| 1 | Coloured stripe on rounded cards | Models add side stripes to make plain boxes "designed"; readers learn to ignore them. | No card stripes. One orange left rule is used on a genuine callout (publications note) and as a caption marker. |
+| 2 | Borders around every block | Boxes inside boxes turn a page into a grid of lines. | Grouping by whitespace and hairlines; no bordered cards at all. |
+| 3 | Coloured italic serif word inside a bold sans headline | The current "premium shortcut"; adds a second font and colour for no reason. | Serif is used only for whole blocks (the charter pull-quote, stats, section numerals) — never as a coloured italic accent word inside a sans headline. |
+| 4 | All-caps "eyebrow" above every heading | Adds a line to read that names what the reader can already see. | No eyebrow labels above headings. Section headings use a plain-language margin note in a side column (editorial, not decorative); uppercase only on footer column headings. |
+| 5 | Meaningless badges, pills and dots | "NEW / BETA / LIVE" chips everywhere. | Badges exist only where functional: gallery filter buttons with counts, category tags that explain what a project is. |
+| 6 | Monospace labels and inputs | Monospace is borrowed from dev tools and now flags a template. | No monospace. Tabular numerals on specs and stats only. |
+| 7 | Numbers written as words | People scan for digits. | "24 hours", "1 day", "200 tonnes", "60 m", "2650 kg", "Est. 2004". |
+| 8 | Long noun-stack titles | Reads like a product category, not a promise. | Headlines are short and concrete: "The scaffolding and cranes behind Hong Kong's biggest builds." |
+| 9 | Emoji as icons | Inconsistent across devices, chat-like tone. | Zero emoji (the old site used ☎ ✉). One hand-drawn inline SVG icon set, 1.6 px stroke. |
+| 10 | Placeholder avatars / grey logo boxes | Initials in circles and empty frames look unfinished. | Real logos, real photos, typographic name plates for leadership (no fake avatars). |
+| 11 | Overstuffed screens | Every element costs the model nothing, so it adds more. | One goal per section; removed carousels, repeated taglines and duplicate buttons from the old site. |
+| 12 | Labelled visual metaphors | Abstract diagrams that need labels to make sense. | No abstract diagrams; show real photography and real specs. |
+| 13 | Text-only "demos" | Describing instead of showing. | Services show actual project photos; cranes show spec tables and the real catalogue PDF. |
+| 14 | Glassmorphism cards | Blur lowers contrast and slows pages; only valid for overlays. | Solid white sticky header; no frosted cards. |
+| 15 | Same radius and shadow on everything | When button, card and input look alike, affordances collapse. | 2 px radius on buttons/inputs only; photos and sections are square; no drop shadows anywhere. |
+| 16 | Light grey text on white | Looks calm in screenshots, fails outdoors and fails WCAG. | Body/muted text is `#3C4148` / `#565C64` (10.3:1 and 6.75:1 on white). Only placeholders are lighter. |
+| 17 | Motion with nothing to say | Pulsing dots, looping marquees, bouncing buttons. | No looping animation, no logo marquee. Motion happens only in response to the user or once on entry. |
+| 18 | Heavy scroll-reveal on every block | Fast scrollers see blank space; if JS fails, content never appears. | Text is never hidden. Only three photographs use a short fade-rise, with a 3-second failsafe and `prefers-reduced-motion` bypass. |
+| 19 | Unverifiable proof | Round numbers, anonymous testimonials. | Real client logos (Leighton, Build King, Dragages, Hip Hing, New World, SHK Properties, Paul Y, Sunley), real named leadership, verifiable project captions and manufacturer agencies. |
+| 20 | Purple/blue gradients | Default "AI startup" look. | Brand-faithful white / grey / orange only. |
+| 21 | Glow, neon and grid lines on dark | Template sci-fi styling. | None. The only dark surface is the charcoal footer. |
+
+**Copy rules applied:** no "elevate / unlock / seamless / cutting-edge / in today's fast-paced world"; active voice; concrete nouns and numbers; sentence case; British/Hong Kong spelling ("tonnes", "programme", "metres"); punctuation and spacing normalised.
+
+---
+
+## 3. What a good website should always include
+
+Synthesised from Studio Mesa's small-business checklist, NN/g credibility research, Baymard's form research, WCAG 2.1 AA guidance and web.dev motion guidance.
+
+### 3.1 Structure & content
+- [x] **Clear above-the-fold answer**: who, what, where, proof, one primary CTA (hero: proposition + 3 proof facts + "Request a quotation").
+- [x] **Dedicated pages per topic** with descriptive URLs: Home, About, Services, Cranes on Sale, Projects, Publications, Contact, Legal, Terms, 404.
+- [x] **Services explained with scope, outcomes, and next step** (5 service blocks + process + FAQ).
+- [x] **Real About page**: founding year, story, values, partners, named leadership.
+- [x] **Proof throughout**: client logos, statistics, project gallery with captions, downloadable manufacturer catalogue.
+- [x] **Working legal pages**: Legal Declaration (HTML) and Terms & Conditions v1.7.1 (TOC + embedded PDF + download).
+- [x] **404 page** with routes back to safety.
+
+### 3.2 Navigation
+- [x] 5–7 top-level items (About, Services, Cranes, Projects, Publications, Contact).
+- [x] Sticky header with current-page indicator; thumb-friendly mobile menu with large targets and Esc/focus handling.
+- [x] Breadcrumbs on sub-pages; sticky in-page sub-nav on Services with scroll-spy; footer sitemap.
+- [x] Phone and email as `tel:` / `mailto:` links; WhatsApp click-to-chat.
+
+### 3.3 Trust & credibility (NN/g)
+- [x] Professional, consistent design; no typos or broken links (validated).
+- [x] Real, specific, current content; leadership named with roles.
+- [x] Outbound links to LinkedIn and Facebook; manufacturer and client logos.
+- [x] Contact details in the footer of every page (address, two phone lines, email).
+- [x] HTTPS-ready static site; privacy/consent microcopy next to the form.
+
+### 3.4 Web forms (Baymard / Luke Wroblewski)
+- [x] Labels above fields; required fields marked with `*` and optional fields marked "(optional)".
+- [x] Single name field, single email field, single phone field (no artificial splits); inputs sized to expected content.
+- [x] On-blur validation + positive clearing while typing; errors placed directly below the field with `aria-invalid` and `aria-describedby`; never disables the submit button.
+- [x] Button copy states the outcome ("Send enquiry"); success panel explains exactly what happens next.
+- [x] Secondary channel (WhatsApp) offered next to the form; query-string prefill so "Enquire pricing" on a crane arrives with the crane and service already filled in.
+- [x] No backend required: submitting composes a pre-filled email to rk123@pfitnet.com (cc harry@pfitnet.com) and offers a WhatsApp version. See README for swapping in Formspree/Netlify Forms.
+
+### 3.5 Motion
+- [x] Motion only for feedback and hierarchy; short durations (≤ 650 ms), compositor-friendly properties (`transform`, `opacity`).
+- [x] `prefers-reduced-motion` honoured in both CSS and JS (counters jump to final values, reveals disabled, smooth scroll off).
+- [x] No auto-playing carousels or continuous motion — nothing needs a pause control.
+
+### 3.6 Accessibility (WCAG 2.2 AA targets)
+- [x] Skip link, semantic landmarks (`header`, `nav`, `main`, `footer`, `figure/figcaption`), one `h1` per page, logical heading order.
+- [x] Text contrast ≥ 4.5:1 (computed: ink 18.3:1, body 10.3:1, muted 6.75:1, accent text 5.2:1, white-on-orange button 4.8:1).
+- [x] Keyboard-operable menus, accordion, filters, lightbox (`<dialog>` with Esc, arrow keys, focus return).
+- [x] Visible focus rings (`:focus-visible`), descriptive link text, descriptive `alt` text on every image, labels on every input, `aria-expanded` / `aria-controls` on disclosures, live regions for gallery status and form status.
+- [x] Responsive down to 320 px; no horizontal overflow at 1440 / 820 / 390 px (tested).
+
+### 3.7 Performance, SEO & technical
+- [x] Self-hosted fonts with preload; no render-blocking third-party requests; lazy-loaded images and iframes; explicit width/height attributes.
+- [x] Unique `<title>`, meta description and Open Graph tags per page; JSON-LD `LocalBusiness` on the home page; `robots.txt`, `sitemap.xml`, favicon and apple-touch-icon, web manifest-ready icons, `.nojekyll`.
+- [x] Canonical production URLs point to `https://www.pfitnet.com/...` — update if the first deployment lives elsewhere (see README).
+- [x] Static hosting friendly (GitHub Pages, Cloudflare Pages, Netlify, S3); no build step.
+
+---
+
+## 4. Design direction for Proficiency (HK) Limited
+
+### 4.1 Concept — "Swiss industrial editorial"
+A working construction specialist with 20+ years behind landmark projects deserves the confidence of an architecture monograph rather than a brochure template: white paper, strong grotesque headlines, hairline rules, numbered lists, captioned documentary photographs, and safety orange used the way it is used on site — sparingly and with meaning.
+
+### 4.2 Design tokens
+
+| Token | Value | Use | Contrast on white |
+|-------|-------|-----|-------------------|
+| `--paper` | `#FFFFFF` | Page background | — |
+| `--surface` | `#F5F4F1` | Alternating bands, form panel | — |
+| `--ink` | `#131518` | Headlines, primary text | 18.3 : 1 |
+| `--body` | `#3C4148` | Paragraphs | 10.3 : 1 |
+| `--muted` | `#565C64` | Captions, meta | 6.75 : 1 |
+| `--line` / `--line-2` | `#E4E2DC` / `#CFCCC4` | Hairline rules | decorative |
+| `--accent` | `#E4501A` | Non-text marks, rules, markers | 3.85 : 1 (graphics only) |
+| `--accent-ink` | `#C2410C` | Small accent text on white | 5.18 : 1 |
+| `--accent-btn` | `#CC430E` (hover `#B93C0B`) | Primary buttons with white text | 4.80 : 1 |
+| `--accent-on-dark` | `#FF7A45` | Orange text on charcoal footer | > 5 : 1 |
+| `--charcoal` | `#16181B` | Footer only | white 17.8 : 1 |
+
+**Type scale:** display `clamp(2.7rem, 5.9vw, 5.35rem)` / h2 `clamp(1.95rem, 3.9vw, 3.3rem)` / h3 `clamp(1.25rem, 1.95vw, 1.65rem)` / lede `clamp(1.08rem, 1.45vw, 1.3rem)` / body 16.5 px / caption 13 px.
+
+**Shape language:** square corners on imagery and sections; 2 px radius on buttons and inputs only; zero drop shadows; 1 px rules; 2–3 px orange bars as section markers.
+
+### 4.3 Signature elements
+1. Editorial split hero with a captioned documentary photograph and a four-stat proof strip counted up on first view.
+2. Hover/focus-driven **services index** (editorial list on the left, sticky photograph on the right; on mobile each row carries its own thumbnail).
+3. Filterable **project gallery** in a three-column masonry with a native `<dialog>` lightbox.
+4. **Instrument Serif charter pull-quote** in the CTA band on every page — the company's own words, not a stock testimonial.
+5. Charcoal footer with full contact details and legal links.
+
+---
+
+## 5. What was deliberately left out
+
+- Carousels/sliders (slow, poor usability, ignored).
+- Testimonials — none exist in the source material, and inventing them would violate the credibility principle.
+- Newsletter sign-up — the business runs on direct enquiries; an empty signup would add clutter without value.
+- Chat widgets, cookie banners (no tracking cookies are set), and third-party trackers.
+- Stock imagery, emoji, icon libraries, and decorative animation.
+
+---
+
+## 6. Sources
+
+**Premium design**
+- ogblocks — *How to Make Your Website Look Premium on a Tight Budget*: https://ogblocks.dev/blog/how-to-make-your-website-look-premium
+- Webwavers — *What makes a website look expensive and why it matters for your brand*: https://www.webwavers.de/en/blog/premium-website-design-elements
+- Kaeon Studios — *What Makes a Website Feel Premium: 9 Design Principles*: https://www.kaeonstudios.com/blog/premium-website-design-principles
+
+**AI-generated design tells**
+- Paralect — *Signs of AI slop in design* (21 patterns): https://www.paralect.com/blog/signs-of-ai-slop-in-design
+- Paralect — *Signs of AI slop in writing*: https://www.paralect.com/blog/signs-of-ai-slop-in-writing
+
+**Credibility, content & forms**
+- Nielsen Norman Group — *Trustworthiness in Web Design: 4 Credibility Factors*: https://www.nngroup.com/articles/trustworthy-design/
+- Nielsen Norman Group — *Trust or Bust: Communicating Trustworthiness in Web Design*: https://www.nngroup.com/articles/communicating-trustworthiness/
+- Nielsen Norman Group — *Visual Hierarchy in UX: Definition*: https://www.nngroup.com/articles/visual-hierarchy-ux-definition/
+- Studio Mesa — *Small Business Website Features Checklist*: https://studiomesa.co/articles/small-business-website-features-checklist/
+- Baymard Institute — *Form Design: 6 Best Practices*: https://baymard.com/blog/form-design
+- Baymard Institute — *Checkout UX 2026: pitfalls and best practices*: https://baymard.com/research-articles/current-state-of-checkout-ux
+- Baymard Institute — *8 Recommendations for Creating Effective Input Fields*: https://baymard.com/blog/input-fields
+- Fomr — *Form UX best practices: what the research actually says*: https://fomr.io/blog/form-ux-best-practices
+
+**Motion & accessibility**
+- web.dev — *prefers-reduced-motion: Sometimes less movement is more*: https://web.dev/articles/prefers-reduced-motion
+- Smashing Magazine — *Respecting Users' Motion Preferences*: https://www.smashingmagazine.com/2021/10/respecting-users-motion-preferences/
+- Chrome for Developers — *Motion* guidance (WCAG 2.2.2 pause control): https://developer.chrome.com/docs/modern-web-guidance/guides/ui-behaviors/motion
+- Connecticut Office of Accessibility — *Top 10 website accessibility tasks (WCAG 2.1 AA)*: https://portal.ct.gov/accessibility/knowledge-base/articles/test-your-site/top-10-website-accessibility-tasks

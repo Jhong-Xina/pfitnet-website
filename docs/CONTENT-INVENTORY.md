@@ -1,0 +1,210 @@
+# Content Inventory & Migration Map
+
+**Source crawled:** `https://www.pfitnet.com` (Google Sites), 17 December 2026 — Home, About Us, Our Services, Cranes-On-Sale, Past Projects, Publications, Contact Us, Legal Declaration, Terms & Conditions.
+**Method:** raw HTML of every page + headless-browser render (text, DOM order, live layout and screenshots) + original images and embedded Google Drive PDFs downloaded through the browser session.
+**Result:** every piece of usable copy, all 24 photographs used, 11 partner logos, both PDFs, and the office/warehouse map coordinates were carried into the new static site. Typos and broken phrasing were copy-edited; facts were preserved. Anything that needs the client's confirmation is listed in §5.
+
+---
+
+## 1. Old site → new site map
+
+| Old page (Google Sites) | New file | Notes |
+|---|---|---|
+| `/home` | `index.html` | Rebuilt as editorial hero, stats, trust logos, "Why Proficiency" (Experience / Efficiency / Excellence), interactive services index, Kai Tak Sports Park feature, track record list, charter CTA. |
+| `/about-us` | `about.html` | Story, three commitments, partners (SCAFOM-RUX, Wolffkran, Kroll), leadership (Richard Kwan, Harry Kwan, John Ho). |
+| `/our-services` | `services.html` | Five services with anchor sub-nav + scroll-spy, four-step process, six-question FAQ. |
+| `/our-services/cranes-on-sale` | `cranes.html` | Two Liebherr 200 EC-H 10 Litronic listings (2013 and 2012), comparison table, self-hosted catalogue PDF, "more cranes" band. |
+| `/past-projects` | `projects.html` | 15 photographs in a filterable gallery (Scaffolding 10 · Cranes 5 · Overseas 3) with lightbox. |
+| `/publications` | `publications.html` | "Comments on the new 4S regulations" — see §5 item 1. |
+| `/contact-us` | `contact.html` | Quotation request form with validation, direct contact channels, office + warehouse details, two embedded maps. |
+| `/legal-declaration` | `legal.html` | Clauses A–G, copy-edited, last-updated date retained. |
+| `/TC` (Google Drive PDF) | `terms.html` | TOC (26 sections) + embedded PDF + download; PDF also saved at `assets/docs/Proficiency_HK_Terms_and_Conditions.pdf`. |
+| — | `404.html` | New "page not found" page. |
+| Google Sites header/footer | Shared markup in every page | Recreated as sticky header, mobile menu, charcoal footer. |
+
+---
+
+## 2. Copy carried over and where it lives
+
+### 2.1 Home (`index.html`)
+| New slot | Source on old site | Treatment |
+|---|---|---|
+| Hero headline "The scaffolding and cranes behind Hong Kong's biggest builds." | Old hero: "PROFICIENCY (HK) Ltd. / Professional Crane & Scaffolding Solutions / Proudly served for over 30 years" + "Build Hong Kong's Future Together With Us" | Rewritten around the concrete value proposition; "30 years" claim reconciled with 2004 founding (see §5.3). |
+| Hero lede | About + home: "Quotations and detailed scaffolding methods statements can be provided within 24 hours… both small and large scale"; "can initiate services as early as 1 day after order confirmation subject to contract" | Condensed, typos fixed. |
+| Hero caption | Past Projects: "The Construction of the City of Dreams in Macau using cranes (Kroll Cranes) provided by us" | Kept as caption: "City of Dreams, Cotai, Macau — Kroll cranes supplied by Proficiency." |
+| Stats: 20+ yrs · 24h · 3 agencies · 200t | About: "established in 2004 … over 20 years"; Home: "full quotations within 24 hours"; About/Services: SCAFOM-RUX sole agent, Wolffkran + Kroll only agent; Past Projects: "close to 200 tons of scaffolding material" | Digitised, labelled, count-up animation. |
+| Trust logos (8 contractors, 3 manufacturers) | Home "Trusted by Local Construction Leaders" + About "Our Partners" | Real logos kept; grayscale→colour on hover; no marquee. |
+| Experience / Efficiency / Excellence | Home "Why Choose Us?" copy | Copy-edited (fixed "Efficiencey", "extereme", "comprimising"); now numbered editorial rows with a real photo. |
+| Services index | Home "Our Core Services" (four cards) + Services page (five services) | Unified to five services; hover/focus swaps the photograph. |
+| Kai Tak feature | Past Projects "Kai Tak Sports Park": "close to 200 tons … for the construction and maintainence", four "Our Works include" bullets | Rewritten and the four bullets kept verbatim in meaning. |
+| Track record list | Projects + Home mentions (HK–Zhuhai–Macao Bridge, Central Kowloon Bypass, City of Dreams, The Parisian Macao, MTR Tung Chung East…) | Condensed index with sector descriptors. |
+| Charter quote | Footer tagline: "We aim to provide the best construction support tailor fitted to your enquiries whilst also keeping costs in control." | Promoted to the serif pull-quote in the CTA band on every page ("tailor-fitted" hyphenated). |
+
+### 2.2 About (`about.html`)
+| New slot | Source | Treatment |
+|---|---|---|
+| Page title "Two decades keeping Hong Kong's sites safe and moving." | About Us opening paragraphs | Rewritten; all facts kept (2004, Hong Kong, 20+ years, AI products, safety consultations, trained team). |
+| Story paragraphs | About Us paragraph 1–3 | Light copy-edit ("comprimising" → "compromising", "methods statements" → "method statements"); meaning unchanged. |
+| Three commitments | About Us + Home: "We believe in quick and safe action"; "affordable … never compromising on quality"; 24-hour quotations | Structured as three numbered commitments. |
+| Partners | About Us partner logos + Services copy (SCAFOM-RUX sole agent; Wolffkran "German-swiss"; Kroll "Denmark") | Logos + 2-sentence descriptions. |
+| Leadership | About Us "Meet Our Main Experts" | Names/roles/bios kept; punctuation and grammar fixed ("pursing in the field of architecture" → "trained in architecture"). |
+| Team photograph | Home / About: workers in orange vests | Captioned "Site briefings come first…" (supports the copy; no new factual claims). |
+
+### 2.3 Services (`services.html`)
+| # | New section | Source content kept |
+|---|---|---|
+| 01 | Metal scaffolding works | Sole agent SCAFOM-RUX; drawings + quotations ASAP → "within 24 hours"; list: metal falsework and formwork scaffolding; access platforms; noise-barrier / item-propping scaffolding; any other type. |
+| 02 | Tower crane sales & services | Only agent in HK for Wolffkran and Kroll; "best products at the best prices"; flat-top/A-top tower cranes; crawler & mobile; gantry; others on enquiry; "over 30 years of expertise" in cranes retained; **added** "Luffing jib cranes" (see §5.6). |
+| 03 | AI construction equipment | 4S regulation paragraph; products and brands: AI-Lift Tower Crane 4S Monitor System — Lighthouse Inno-Lab Ltd.; On-vehicle AI Pedestrian Detection System — Blaxtair; Light tower site energy generators — Luxtower; Battery & flywheel systems — Dumarey; others on request; sale and rental. |
+| 04 | Site consultation services | Long-standing company, hundreds of projects; reports on planning/safety; crane erection, dismantling, positioning; advice on crane type; scaffolding erection, dismantling, design, positioning. |
+| 05 | Custom works & enquiries | "customary works including steel structure manufacturing works, or any other custom request in relation to construction". **Added** illustrative bullets (see §5.7). |
+| — | Process (new) | Built only from stated facts: enquiry → 24-hour quotation/method statement → order confirmation → mobilisation from 1 day after confirmation, subject to contract. |
+| — | FAQ (new) | Six answers assembled from existing facts (24h quote; 1-day mobilisation; agencies; crane types + in-stock Liebherr units; 4S equipment; Hong Kong + Macau/Europe work). |
+
+### 2.4 Cranes (`cranes.html`)
+- Intro: "The following list are the cranes for which we have in stock at our yard. We would be able to sell such cranes to you immediately upon enquiry."
+- Listing 1: **Liebherr 200 EC-H 10 Litronic®** — Manufacturer Liebherr; Year 2013; Max height 60 m; Max boom 60 m; Max load (@60 m) 2650 kg.
+- Listing 2: identical except **Year 2012**.
+- Original "↓Download Catalouge" (Google Drive) → local `assets/docs/Liebherr_200_ECH_10_Litronic_Catalogue.pdf` ("Download catalogue (PDF, 1.1 MB)").
+- Original "Enquire Pricing" → `contact.html?service=crane-sales&crane=…` (pre-fills the form).
+- Comparison table and "more cranes" band derived from the Services crane copy + T&C definitions.
+
+### 2.5 Projects (`projects.html`)
+| # | Title | Caption (from old site) | New asset | Tags |
+|---|---|---|---|---|
+| 1 | Truss Jacking Tower access scaffold | "Provision of our Scaffolding for the Truss Jacking Tower" | `kai-tak-truss-jacking-tower.jpg` | scaffolding |
+| 2 | The Parisian Macao | "The Construction of the Parisian Macau using cranes (Wolffkran) provided by us" | `parisian-macau-wolffkran.jpg` | cranes, overseas |
+| 3 | Hanging platform under the walkway | "Hanging Platform for maintainence under walkway" | `kai-tak-hanging-platform.jpg` | scaffolding |
+| 4 | City of Dreams, Macau | "The Construction of the City of Dreams in Macau using cranes (Kroll Cranes) provided by us" | `city-of-dreams-kroll.jpg` | cranes, overseas |
+| 5 | Kai Tak Sports Park under construction | Kai Tak paragraph ("close to 200 tons…") | `kai-tak-aerial.jpg` | scaffolding |
+| 6 | City of Dreams — tower cranes | Same project, second photograph | `city-of-dreams-tall.jpg` | cranes, overseas |
+| 7 | Gantry crane for a sub-contractor | "Provision of a Gantry Crane to a sub-contractor" | `gantry-subcontractor.jpg` | cranes |
+| 8 | Tsing Yi Data Centre wall maintenance | "Tsing Yi Data Centre Wall Maintenance" | `tsing-yi-data-centre.jpg` | scaffolding |
+| 9 | Portal Gantry access platform | "Provision of our scaffolding for the Portal Gantry" | `kai-tak-portal-gantry.jpg` | scaffolding |
+| 10 | Reproping | "Reproping" | `reproping.jpg` | scaffolding |
+| 11 | Central Kowloon Bypass | "Gantry Crane used in construction of the Central Kowloon Bypass" | `central-kowloon-bypass-gantry.jpg` | cranes |
+| 12 | Access scaffold for Truss C assembly | "On the right is a photo of the access scaffolding we provided for the assembly of truss C." | `kai-tak-truss-c-scaffold.jpg` | scaffolding |
+| 13 | MTR Tung Chung East noise barriers | "MTR Tung Chung East Noise Barriers" | `mtr-tung-chung-noise-barrier.jpg` | scaffolding |
+| 14 | Suspended staircase | "Suspended Staircase" | `suspended-staircase.jpg` | scaffolding |
+| 15 | TMCLK — North Venture Shaft | "TMCLK - North Venture Shaft - Walkway Access Scaffold" | `tmclk-north-venture-shaft.jpg` | scaffolding |
+
+Captions were lightly copy-edited for grammar; one-sentence descriptors were added where the old caption was only a label (items 8, 10, 13, 14, 15). The photo-to-caption pairing for the old "Other Projects" block was verified against the live page layout.
+
+### 2.6 Publications (`publications.html`)
+- Old page contains only: "News & Publications" → "Comments on the new 4S regulations" → "The Hong Kong" (the body is truncated on the live site — see §5.1).
+- New page: one featured publication card with title, a summary built strictly from the Services AI-equipment copy, a clearly labelled note that the full commentary is available on request, and a media-contact strip (Richard Kwan, CEO).
+
+### 2.7 Contact (`contact.html`)
+| Detail | Old source | New location |
+|---|---|---|
+| Office phone +852 2660 6547 | Contact page "Our Office" | Primary office number (tel link) |
+| +852 2690 0133 | Footer of every old page | Listed as "General enquiries" + footer (see §5.2) |
+| Email rk123@pfitnet.com (Richard Kwan) | Contact page + footer | Contact page + footer + form recipient |
+| CC harry@pfitnet.com (Harry Kwan) | Contact page | Contact page + form CC |
+| WhatsApp +852 6336 6287 (Harry Kwan) | Contact page | Contact block, CTA bands, form alternative |
+| Office address | Footer + contact | Contact, footer, JSON-LD, map |
+| Office hours (Mon–Fri 10:00–18:00, lunch 13:00–14:00; Sat 10:00–13:00) | Contact page | Contact + map card + JSON-LD |
+| Warehouse address: No. 3 Kam Tin Road, Shek Kong, New Territories | Contact page | Contact + map card |
+| Warehouse hours: "Irregular" | Contact page | "Working hours: irregular — please call ahead before visiting." |
+| Map coordinates | Old contact page embeds (`22.286735,114.192099` office; `22.436748,114.096559` warehouse) | Two lazy Google Maps iframes, grayscale until hover |
+| LinkedIn / Facebook | Old footer | Footer icons + contact block |
+
+### 2.8 Legal (`legal.html`) & Terms (`terms.html`)
+- Legal Declaration clauses A–G carried over with spelling/grammar corrections only (e.g. "prohibitted" → "prohibited", "consents to be bound under" → "agrees to be bound by"). Date kept: 5 May 2026.
+- Terms & Conditions: old `/TC` page embedded Google Drive file `1sg9dbCv9zAQ2_GLMKe-7aniI1fN5CKir`; downloaded as `assets/docs/Proficiency_HK_Terms_and_Conditions.pdf` (15 pages, v1.7.1, effective 18 August 2026; supersedes the former pfitnet.com/TC terms). New page lists the 26 section titles and embeds the PDF with download/open fallbacks.
+
+---
+
+## 3. Copy-editing log (old → new)
+
+| Old text | New text |
+|---|---|
+| "Efficiencey" | "Efficiency" |
+| "extereme efficiency" | (dropped; "fast turnaround") |
+| "comprimising on the quality" | "compromising on the quality" |
+| "verify the site planning … subject to your request" | "reports on whether your site planning or safety is up to standard" |
+| "dismanttle" | "dismantling" |
+| "equipement" | "equipment" |
+| "maintainence" / "maintence" | "maintenance" |
+| "pursing in the field of architecture" | "trained in architecture" |
+| "Catalouge" | "Catalogue" |
+| "Contact Metion : Whatsapp Message" | "WhatsApp us — Harry Kwan, Head Draftsman" |
+| "30 years of experience … Efficiencey" mixed claims | See §5.3 |
+| "+852 2690 0133" vs "+852 2660 6547" | See §5.2 |
+| "SCAFOM-RUX ," spacing, "German-swiss", "Wolffkran and Denmark Crane Manufacturer Kroll" | "German manufacturer SCAFOM-RUX", "German-Swiss crane manufacturer Wolffkran and Danish crane manufacturer Kroll" |
+| "Customary Works" (nav/footer) | "Custom works" (page title), original term kept in body copy |
+
+---
+
+## 4. Asset map
+
+### 4.1 Photographs (originals captured from pfitnet.com → optimised files in `assets/img/`)
+| New file | Source file | Dimensions | Used on |
+|---|---|---|---|
+| `hero-city-of-dreams.jpg` | 706ecc66d2c2 | 2000×1500 | Home hero |
+| `kai-tak-aerial.jpg` | a2d2f3241c31 | 2000×1333 | Home featured project, Projects, OG card |
+| `scaffolders-sky.jpg` | 0ab2771ae3e6 | 955×628 | Home "Why Proficiency" |
+| `central-kowloon-bypass-gantry.jpg` | 0ab9464285d8 | 1280×1078 | About story, Projects |
+| `hanging-platform-service.jpg` | 0d6b58647ea4 | 768×774 | Home services 01, Services 01 |
+| `city-of-dreams-cranes.jpg` | 686dcd43e5b9 | 1280×1290 | Home services 02, Services 02 |
+| `ai-lifting-hook.jpg` | 5c30ee896f38 | 873×846 | Home services 03, Services 03 |
+| `team-safety-briefing.jpg` | fe8b1175fab7 | 512×288 | Home services 04, Services 04, About |
+| `kai-tak-truss-c-scaffold.jpg` | 499aba2b80e2 | 950×578 | Home services 05, Services 05, Projects |
+| `liebherr-200ech-2013.jpg` | 5d5f63f51a8d | 640×438 | Cranes listing 1 |
+| `liebherr-200ech-2012.jpg` | 094edad90111 | 1280×964 | Cranes listing 2 |
+| `crane-hook-sunset.jpg` | 0fba9447dd26 | 1100×1209 | Publications |
+| `kai-tak-truss-jacking-tower.jpg` | 0250dd8a3305 | 768×450 | Projects |
+| `kai-tak-portal-gantry.jpg` | 8152379ebd40 | 1218×702 | Projects |
+| `kai-tak-hanging-platform.jpg` | 3c13a25ae251 | 864×690 | Projects |
+| `city-of-dreams-kroll.jpg` | e540a4bfe7cd | 1280×707 | Projects |
+| `city-of-dreams-tall.jpg` | e3b4ea3737dc | 1200×1330 | Projects |
+| `gantry-subcontractor.jpg` | d09e20092796 | 1280×707 | Projects |
+| `parisian-macau-wolffkran.jpg` | 5a17dd4ff5aa | 718×924 | Projects |
+| `tmclk-north-venture-shaft.jpg` | 2a6b771b610c | 1280×885 | Projects |
+| `suspended-staircase.jpg` | 8e8d5de447a6 | 872×827 | Projects |
+| `reproping.jpg` | 284dc6be5806 | 791×750 | Projects |
+| `tsing-yi-data-centre.jpg` | e18a4301b94c | 1265×1200 | Projects |
+| `mtr-tung-chung-noise-barrier.jpg` | 788d0114ad07 | 826×784 | Projects |
+
+### 4.2 Logos and brand marks
+| New file | Source | Notes |
+|---|---|---|
+| `logo-mark.png` | Icon cropped from old 180×180 site icon (2105d038b0fb) | Header mark + rebuilt favicons: `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` |
+| `og-image.jpg` | Built from `kai-tak-aerial.jpg` | 1200×630 social card |
+| `logos/scafom-rux.png`, `wolffkran.png`, `kroll.png` | About/Home partner logos | Trimmed, white made transparent |
+| `logos/leighton.png`, `build-king.png`, `dragages.png`, `hip-hing.png`, `new-world-construction.png`, `sun-hung-kai-properties.png`, `paul-y.png`, `sunley.png` | Home client logos | Trimmed, white made transparent |
+
+### 4.3 Documents
+| New file | Source |
+|---|---|
+| `assets/docs/Proficiency_HK_Terms_and_Conditions.pdf` | Google Drive file `1sg9dbCv9zAQ2_GLMKe-7aniI1fN5CKir` embedded on `/TC` |
+| `assets/docs/Liebherr_200_ECH_10_Litronic_Catalogue.pdf` | Google Drive file `1E1dqSu1l7X7EpiyilTqyWaQ2a_70kjbN` linked as "Download Catalouge" |
+
+### 4.4 Fonts (self-hosted, Google Fonts, SIL Open Font License)
+- `assets/fonts/archivo-normal.woff2` — Archivo variable (wght 100–900, wdth 62–125).
+- `assets/fonts/instrument-serif-normal.woff2`, `instrument-serif-italic.woff2` — Instrument Serif 400.
+
+---
+
+## 5. Discrepancies and items for the client to confirm
+
+1. **Publications page is broken at source.** The live page shows only the title "Comments on the new 4S regulations" and the fragment "The Hong Kong"; the rest of the article is missing. The new page presents a grounded summary, a "full commentary on request" note and a 4S call-to-action. **Supply the full article text** (and any future posts) to replace the note.
+2. **Two phone numbers.** Every old footer shows `+852 2690 0133`; the Contact page shows "Our Office: +852 2660 6547". Both are published on the new site — `2660 6547` as Office and `2690 0133` as General enquiries — but one may be a fax or obsolete. **Confirm which to keep.**
+3. **Experience claims.** Home said "Proudly served for over 30 years" and "over 30 years of expertise" for cranes, while About says the company was established in 2004 with "over 20 years" of service. The new site uses "Established 2004 / 20+ years" and keeps "over 30 years of expertise in the sale and use of cranes" only in the crane section (which may refer to the team). **Confirm the preferred figure.**
+4. **Crane catalogue.** The old "Download Catalouge" link pointed to a Google Drive PDF titled *Liebherr Cranes, Material & Telehandlers — Crane.Market* (a third-party reseller document). It is now self-hosted and shared by both listings. **Confirm you have the right to redistribute it, or supply an official Liebherr datasheet.** Both listings use the same catalogue because the old site linked the same file for both.
+5. **"AI construction equipment".** The original wording is retained throughout. If the preferred industry term is "AI-enabled construction equipment" or "construction technology", it can be changed globally.
+6. **"Luffing jib cranes"** was added to the sales/rental list in Services §02 and the FAQ; the old Services page did not mention it, but the current Terms & Conditions (clause 10) explicitly covers luffing jib cranes. Remove if not offered.
+7. **Custom works bullets.** The old copy mentions steel structure manufacturing and custom construction requests only. The new page adds two illustrative bullets ("Bespoke access and hanging platforms", "Other construction requests, assessed on enquiry") — **confirm or remove**.
+8. **Leadership bios** were lightly expanded: Richard "first point of contact for quotations and new enquiries", Harry "leads our drawing office and handles WhatsApp enquiries", John works "from our Shek Kong yard". These are consistent with the old contact page; adjust if inaccurate.
+9. **Warehouse hours** were "Irregular". The new page reads "Working hours: irregular — please call ahead before visiting."
+10. **Terms & Conditions PDF** lists Company Registration No. `34685931-000-06-26-4` and effective date 18 August 2026 — check these are current before publishing.
+11. **Social links** point to `linkedin.com/company/pfitnet` and `facebook.com/ProficiencyHK` (as on the old site).
+12. **Production domain.** OG tags, JSON-LD, `sitemap.xml` and `robots.txt` assume the site is served at `https://www.pfitnet.com/`. Update them if the first deployment uses a different domain (e.g. the GitHub Pages preview URL).
+
+---
+
+## 6. Unused or omitted items
+
+- A ninth client logo on the old home page (229×79 px) could not be captured — it may have been removed from the live DOM. Omitted.
+- Old Google Sites "Search" control, "Report abuse", "Page updated" and the mobile duplicate navigation were dropped.
+- Old hero slogans ("Guaranteed Satisfaction / Quality Solutions / Affordable Works") were folded into the copy rather than kept as a three-card row.
