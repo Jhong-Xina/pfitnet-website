@@ -5,6 +5,7 @@ A ground-up rebuild of **www.pfitnet.com** for Proficiency (HK) Limited — meta
 - **Design direction:** Swiss-industrial editorial. White paper, warm greys, safety orange used sparingly; Archivo + Instrument Serif; hairline rules, sharp corners, real project photography.
 - **Stack:** hand-written static HTML, one CSS file, one small vanilla-JS file. No build step, no framework, no external dependencies except lazy Google Maps embeds. Deploys anywhere — GitHub Pages, Cloudflare Pages, Netlify, S3 or classic web hosting.
 - **Pages:** Home, About, Services, Cranes on Sale, Projects, Publications, Contact, Legal Declaration, Terms & Conditions, 404.
+- **Preview:** https://jhong-xina.github.io/pfitnet-website/ (GitHub Pages, built from `main`).
 
 ---
 
