@@ -57,8 +57,7 @@
 
   --gutter: clamp(20px, 5vw, 56px);
   --container: 1320px;
-  --header-h: 0px;
-  --rail-w: 92px;
+  --header-h: 76px;
   --section-top: clamp(34px, 4vw, 60px);
   --section-bottom: clamp(56px, 7vw, 104px);
   --ease: cubic-bezier(0.22, 0.68, 0.16, 1);
@@ -82,7 +81,7 @@ html {
 }
 body {
   margin: 0;
-  padding-left: var(--rail-w);
+  padding-top: var(--header-h);
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-sans);
@@ -398,197 +397,21 @@ h3 {
   text-decoration-thickness: 2px;
 }
 
-/* ---------- Sidebar navigation (desktop) ---------- */
-.sidebar {
+/* ---------- Header (top navigation) ---------- */
+.site-header {
   position: fixed;
   top: 0;
   left: 0;
-  bottom: 0;
+  right: 0;
   z-index: 120;
-  width: var(--rail-w);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 16px 0 18px;
   background: var(--paper);
-  border-right: 1px solid var(--line);
-  transition: transform 1s var(--ease);
+  border-bottom: 1px solid var(--line);
+  transform: translateY(0);
+  transition: transform 0.8s var(--ease);
   will-change: transform;
 }
-.sidebar.is-away {
+.site-header.is-away {
   transform: translateY(-100%);
-}
-.sidebar__brand {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 56px;
-  height: 56px;
-  flex: none;
-}
-.sidebar__brand img {
-  width: 50px;
-  height: 50px;
-  object-fit: contain;
-}
-.side-nav {
-  margin-top: 16px;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-}
-.side-nav__link {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  width: 74px;
-  padding: 11px 4px 9px;
-  border-radius: 2px;
-  color: var(--muted);
-  font-size: 9.5px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  line-height: 1.1;
-  transition: color 0.2s var(--ease), background-color 0.2s var(--ease);
-}
-.side-nav__link svg {
-  width: 22px;
-  height: 22px;
-  flex: none;
-}
-.side-nav__link:hover {
-  color: var(--ink);
-  background: var(--surface);
-}
-.side-nav__link[aria-current="page"] {
-  color: var(--ink);
-}
-.side-nav__link[aria-current="page"]::before {
-  content: "";
-  position: absolute;
-  left: -9px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 3px;
-  height: 30px;
-  background: var(--accent);
-}
-.side-item {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-.sidebar .nav-item__toggle {
-  position: absolute;
-  top: 3px;
-  right: 1px;
-  width: 22px;
-  height: 22px;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 2px;
-  background: transparent;
-  color: var(--muted);
-  z-index: 2;
-}
-.sidebar .nav-item__toggle:hover {
-  color: var(--accent-ink);
-  background: var(--surface);
-}
-.sidebar .nav-item.is-open .nav-item__toggle svg {
-  transform: rotate(90deg);
-}
-.sidebar .nav-menu {
-  top: -8px;
-  left: calc(100% + 16px);
-  width: 304px;
-  transform: translateX(-8px);
-}
-.sidebar .nav-item.is-open .nav-menu {
-  transform: none;
-}
-.sidebar .nav-menu::before {
-  top: 0;
-  bottom: 0;
-  left: -18px;
-  right: auto;
-  width: 18px;
-  height: auto;
-}
-.sidebar__cta {
-  margin-top: auto;
-  flex: none;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  width: 64px;
-  padding: 12px 4px 10px;
-  border-radius: 2px;
-  background: var(--accent-btn);
-  color: #fff;
-  font-size: 9.5px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  line-height: 1.1;
-  transition: background-color 0.2s var(--ease);
-}
-.sidebar__cta:hover {
-  background: var(--accent-btn-h);
-}
-.sidebar__cta svg {
-  width: 20px;
-  height: 20px;
-}
-@media (min-width: 981px) and (max-height: 700px) {
-  .sidebar {
-    padding: 10px 0 12px;
-  }
-  .sidebar__brand {
-    width: 46px;
-    height: 46px;
-  }
-  .sidebar__brand img {
-    width: 42px;
-    height: 42px;
-  }
-  .side-nav {
-    margin-top: 8px;
-  }
-  .side-nav__link {
-    padding: 8px 4px 7px;
-    gap: 4px;
-  }
-  .side-nav__link svg {
-    width: 19px;
-    height: 19px;
-  }
-  .sidebar__cta {
-    padding: 9px 4px 8px;
-  }
-}
-
-/* ---------- Mobile header (shown ≤ 980px) ---------- */
-.site-header {
-  display: none;
-  position: relative;
-  z-index: 100;
-  background: var(--paper);
-  border-bottom: 1px solid transparent;
-  transition: border-color 0.25s var(--ease);
-}
-.site-header.is-scrolled {
-  border-bottom-color: var(--line);
 }
 .site-header__inner {
   display: flex;
@@ -693,7 +516,7 @@ h3 {
 }
 .nav-menu {
   position: absolute;
-  top: calc(100% + 12px);
+  top: calc(100% + 26px);
   left: -16px;
   z-index: 130;
   width: 318px;
@@ -711,8 +534,8 @@ h3 {
   position: absolute;
   left: 0;
   right: 0;
-  top: -14px;
-  height: 14px;
+  top: -28px;
+  height: 28px;
 }
 .nav-item.is-open .nav-menu {
   opacity: 1;
@@ -1822,41 +1645,96 @@ h3 {
   font-weight: 600;
 }
 
-/* Section sub-nav (services) */
-.subnav {
-  position: relative;
-  z-index: 60;
-  background: rgba(255, 255, 255, 0.96);
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+/* ---------- Services page: tab sidebar + content ---------- */
+.svc-layout {
+  width: min(100% - 2 * var(--gutter), var(--container));
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 208px minmax(0, 1fr);
+  column-gap: clamp(24px, 3.4vw, 56px);
+  align-items: start;
+  padding-bottom: clamp(36px, 4.6vw, 64px);
 }
-.subnav__inner {
+.svc-tabs {
+  position: sticky;
+  top: calc(var(--header-h) + 20px);
+  align-self: start;
+  padding-top: clamp(30px, 3.6vw, 52px);
+}
+.svc-tabs__label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.svc-tabs__nav {
   display: flex;
-  gap: clamp(18px, 2.6vw, 36px);
-  overflow-x: auto;
-  scrollbar-width: none;
+  flex-direction: column;
+  border-top: 1px solid var(--ink);
 }
-.subnav__inner::-webkit-scrollbar {
-  display: none;
-}
-.subnav a {
+.svc-tab {
   position: relative;
-  flex: none;
-  padding: 16px 0 14px;
-  font-size: 14.5px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 12px 0 12px 14px;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
   font-weight: 500;
   color: var(--muted);
-  white-space: nowrap;
-  border-bottom: 2px solid transparent;
-  transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+  line-height: 1.3;
+  transition: color 0.2s var(--ease), background-color 0.2s var(--ease);
 }
-.subnav a:hover {
-  color: var(--ink);
-}
-.subnav a.is-active {
-  color: var(--ink);
-  border-bottom-color: var(--accent);
+.svc-tab em {
+  font-style: normal;
+  font-size: 11.5px;
   font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  flex: none;
+  width: 16px;
+}
+.svc-tab:hover {
+  color: var(--ink);
+  background: var(--surface);
+}
+.svc-tab.is-active {
+  color: var(--ink);
+  font-weight: 600;
+}
+.svc-tab.is-active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--accent);
+}
+.svc-tab.is-active em {
+  color: var(--accent-ink);
+}
+.svc-content {
+  min-width: 0;
+}
+.svc-content .service-detail,
+.svc-content .cranes-block {
+  width: 100%;
+  margin: 0;
+}
+.svc-content .service-detail:first-of-type {
+  margin-top: 0;
+}
+.svc-content > .section {
+  padding-top: clamp(28px, 3.4vw, 48px);
+  padding-bottom: clamp(36px, 4.6vw, 64px);
+  border-top: 1px solid var(--line);
+}
+.svc-content > .section > .container {
+  width: 100%;
 }
 
 /* ---------- Service detail blocks ---------- */
@@ -3185,18 +3063,46 @@ h3 {
   :root {
     --header-h: 66px;
   }
-  body {
-    padding-left: 0;
-  }
-  .sidebar {
+  .site-nav {
     display: none;
   }
-  .site-header {
+  .svc-layout {
     display: block;
-    position: relative;
-    border-bottom: 1px solid var(--line);
+    padding-bottom: 24px;
   }
-  .site-nav {
+  .svc-tabs {
+    position: static;
+    padding-top: 14px;
+    margin-bottom: 4px;
+  }
+  .svc-tabs__label {
+    display: none;
+  }
+  .svc-tabs__nav {
+    flex-direction: row;
+    gap: 4px 24px;
+    overflow-x: auto;
+    border-top: 0;
+    border-bottom: 1px solid var(--line);
+    scrollbar-width: none;
+  }
+  .svc-tabs__nav::-webkit-scrollbar {
+    display: none;
+  }
+  .svc-tab {
+    flex: none;
+    padding: 10px 0 12px;
+    margin-bottom: -1px;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+  }
+  .svc-tab em {
+    display: none;
+  }
+  .svc-tab.is-active {
+    border-bottom-color: var(--accent);
+  }
+  .svc-tab.is-active::before {
     display: none;
   }
   .nav-toggle {
@@ -3538,36 +3444,6 @@ h3 {
 
 <a class="skip-link" href="#main">Skip to main content</a>
 
-<aside class="sidebar" aria-label="Primary navigation">
-  <a class="sidebar__brand" href="index.html" aria-label="Proficiency (HK) Limited — home">
-    <img src="assets/img/logo-mark.png" alt="" width="97" height="96">
-  </a>
-  <nav class="side-nav" aria-label="Primary">
-    <a class="side-nav__link" href="index.html" aria-current="page" data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/><path d="M10 21v-6h4v6"/></svg><span>Home</span></a>
-    <a class="side-nav__link" href="about.html" data-nav="about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V6.5L12 3l8 3.5V21"/><path d="M2.5 21h19"/><path d="M8 9h1.5M8 13h1.5M14.5 9H16M14.5 13H16"/><path d="M10 21v-4h4v4"/></svg><span>About</span></a>
-    <div class="side-item nav-item" data-nav-item>
-      <a class="side-nav__link" href="services.html" data-nav="services"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7"/><rect x="13.5" y="3.5" width="7" height="7"/><rect x="3.5" y="13.5" width="7" height="7"/><rect x="13.5" y="13.5" width="7" height="7"/></svg><span>Services</span></a>
-      <button class="side-nav__toggle nav-item__toggle" type="button" aria-expanded="false" aria-controls="services-menu" aria-label="Open services menu">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
-      </button>
-      <div class="nav-menu" id="services-menu" aria-label="Services">
-        <p class="nav-menu__label">Services</p>
-        <a href="services.html#scaffolding"><span>Metal scaffolding</span><span class="nav-menu__num">01</span></a>
-        <a href="services.html#cranes"><span>Crane sales &amp; rental</span><span class="nav-menu__num">02</span></a>
-        <a href="services.html#ai-equipment"><span>AI construction equipment</span><span class="nav-menu__num">03</span></a>
-        <a href="services.html#consultations"><span>Site consultations</span><span class="nav-menu__num">04</span></a>
-        <a href="services.html#custom-works"><span>Custom works</span><span class="nav-menu__num">05</span></a>
-        <a class="nav-menu__foot" href="services.html#cranes-on-sale"><span>Cranes on sale</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div>
-    </div>
-    <a class="side-nav__link" href="projects.html" data-nav="projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15.5-5-5L5 19.5"/></svg><span>Projects</span></a>
-    <a class="side-nav__link" href="contact.html" data-nav="contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="m3 6.5 9 6.5 9-6.5"/></svg><span>Contact</span></a>
-  </nav>
-  <a class="sidebar__cta" href="contact.html">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h9l3.5 3.5v13.5H6z"/><path d="M15 3.5V7h3.5"/><path d="M9.5 12h5M9.5 15.5h3"/></svg><span>Quote</span>
-  </a>
-</aside>
-
 <header class="site-header">
   <div class="container site-header__inner">
     <a class="brand" href="index.html" aria-label="Proficiency (HK) Limited — home">
@@ -3577,7 +3453,29 @@ h3 {
         <span class="brand__sub"><span>(HK)</span> LIMITED</span>
       </span>
     </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a class="site-nav__link" href="index.html" aria-current="page" data-nav="home">Home</a>
+      <a class="site-nav__link" href="about.html" data-nav="about">About</a>
+      <div class="nav-item" data-nav-item>
+        <a class="site-nav__link" href="services.html" data-nav="services">Services</a>
+        <button class="nav-item__toggle" type="button" aria-expanded="false" aria-controls="services-menu" aria-label="Open services menu">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="nav-menu" id="services-menu" aria-label="Services">
+          <p class="nav-menu__label">Services</p>
+          <a href="services.html#scaffolding"><span>Metal scaffolding</span><span class="nav-menu__num">01</span></a>
+          <a href="services.html#cranes"><span>Crane sales &amp; rental</span><span class="nav-menu__num">02</span></a>
+          <a href="services.html#ai-equipment"><span>AI construction equipment</span><span class="nav-menu__num">03</span></a>
+          <a href="services.html#consultations"><span>Site consultations</span><span class="nav-menu__num">04</span></a>
+          <a href="services.html#custom-works"><span>Custom works</span><span class="nav-menu__num">05</span></a>
+          <a class="nav-menu__foot" href="services.html#cranes-on-sale"><span>Cranes on sale</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+      <a class="site-nav__link" href="projects.html" data-nav="projects">Projects</a>
+      <a class="site-nav__link" href="contact.html" data-nav="contact">Contact</a>
+    </nav>
     <div class="site-header__actions">
+      <a class="btn btn--primary btn--sm" href="contact.html">Request a quote</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
         <span></span><span></span>
       </button>

@@ -117,46 +117,46 @@
     });
   }
 
-  /* ---------- Sidebar: slides up slowly after 30px of downward scroll ----------
-     - scrolling down by 30px (beyond the first 30px of the page) tucks it away
+  /* ---------- Top navigation bar: slides up slowly after 30px of downward scroll ----------
+     - scrolling down by 30px (beyond the first 30px of the page) tucks it up out of view
      - scrolling back up by 30px, or returning to within 30px of the top, brings it back */
-  var sidebar = $(".sidebar");
-  if (sidebar) {
-    var sbLastY = Math.max(window.scrollY, 0);
-    var sbDown = 0;
-    var sbUp = 0;
-    var sbTicking = false;
-    var sbThreshold = 30;
-    var updateSidebar = function () {
+  var siteHeader = $(".site-header");
+  if (siteHeader) {
+    var hdLastY = Math.max(window.scrollY, 0);
+    var hdDown = 0;
+    var hdUp = 0;
+    var hdTicking = false;
+    var hdThreshold = 30;
+    var updateHeader = function () {
       var y = Math.max(window.scrollY, 0);
-      var dy = y - sbLastY;
-      if (y <= sbThreshold) {
-        sidebar.classList.remove("is-away");
-        sbDown = 0;
-        sbUp = 0;
+      var dy = y - hdLastY;
+      if (y <= hdThreshold) {
+        siteHeader.classList.remove("is-away");
+        hdDown = 0;
+        hdUp = 0;
       } else {
-        if (dy > 0) { sbDown += dy; sbUp = 0; }
-        else if (dy < 0) { sbUp += -dy; sbDown = 0; }
-        if (sbDown >= sbThreshold && !sidebar.classList.contains("is-away")) {
-          if (sidebar.contains(document.activeElement)) document.activeElement.blur();
+        if (dy > 0) { hdDown += dy; hdUp = 0; }
+        else if (dy < 0) { hdUp += -dy; hdDown = 0; }
+        if (hdDown >= hdThreshold && !siteHeader.classList.contains("is-away")) {
+          if (siteHeader.contains(document.activeElement)) document.activeElement.blur();
           if (typeof closeNavMenu === "function") closeNavMenu(false);
-          sidebar.classList.add("is-away");
-          sbDown = 0;
-        } else if (sbUp >= sbThreshold && sidebar.classList.contains("is-away")) {
-          sidebar.classList.remove("is-away");
-          sbUp = 0;
+          siteHeader.classList.add("is-away");
+          hdDown = 0;
+        } else if (hdUp >= hdThreshold && siteHeader.classList.contains("is-away")) {
+          siteHeader.classList.remove("is-away");
+          hdUp = 0;
         }
       }
-      sbLastY = y;
-      sbTicking = false;
+      hdLastY = y;
+      hdTicking = false;
     };
     window.addEventListener("scroll", function () {
-      if (!sbTicking) {
-        sbTicking = true;
-        window.requestAnimationFrame(updateSidebar);
+      if (!hdTicking) {
+        hdTicking = true;
+        window.requestAnimationFrame(updateHeader);
       }
     }, { passive: true });
-    updateSidebar();
+    updateHeader();
   }
 
   /* ---------- Footer year ---------- */
@@ -559,7 +559,7 @@
         if (tabPanels[i]) tabPanels[i].hidden = !on;
       });
       if (updateHash && window.history && history.replaceState) {
-        history.replaceState(null, "", idx === 0 ? "#cranes" : "#" + tabPanels[idx].id);
+        history.replaceState(null, "", idx === 0 ? "#cranes" : "#cranes-on-sale");
       }
     };
     tabs.forEach(function (t, i) {
@@ -609,7 +609,14 @@
       if (openSaleTabFromHash()) scrollToCranesBlock(false);
     });
     if (openSaleTabFromHash()) {
+      // The browser may still scroll to the (previously hidden) panel fragment
+      // after we reveal it; re-align to the top of the Cranes block so the
+      // sub-tab bar stays visible.
       window.requestAnimationFrame(function () { scrollToCranesBlock(false); });
+      window.setTimeout(function () { if (window.location.hash === "#cranes-on-sale") scrollToCranesBlock(false); }, 120);
+      window.addEventListener("load", function () {
+        if (window.location.hash === "#cranes-on-sale") scrollToCranesBlock(false);
+      });
     }
   }
 
@@ -618,7 +625,7 @@
      eases its main content blocks in once, the first time they scroll into
      view — 1.2 s, no delay. Without JS, an IntersectionObserver or with
      reduced motion requested, nothing is hidden and no animation is applied. */
-  var mainSections = $$("main > section");
+  var mainSections = $$("main section");
   var canAnimateSections = "IntersectionObserver" in window && !reduceMotion;
   if (mainSections.length && canAnimateSections) {
     var animItems = [];
