@@ -55,7 +55,16 @@
 - Agencies: Proficiency represents **SCAFOM-RUX** and **Wolffkran** only.
   Kroll Cranes is no longer an agent — do not add Kroll agency claims or its
   logo (historical project captions for the City of Dreams are the only
-  remaining mentions).
+  remaining mentions). On home and About Wolffkran is the primary partner
+  (first/left, `.agency-card--primary`), and the home section is titled
+  "Our Partners".
+- Palette: brighter orange theme — `--accent #ff7e29`, `--accent-soft #ff9a55`,
+  `--accent-ink #c8470a`, `--accent-btn #ff8a3d` with dark `--on-accent`
+  text on primary buttons (never white text on bright orange).
+- Home Featured Projects (`.proj--left` / `.proj--right`): orange photo boxes
+  with layered slab + shadows, two projects (Kai Tak Sports Park, City of
+  Dreams); keep the negative pop-out margin ≤ 42 px + 10 px slab so the page
+  never overflows horizontally.
 - Navigation: fixed **top navigation bar** (`header.site-header`) with Home,
   About, Services (dropdown), Projects, Contact + "Request a quote"; scroll down
   30 px tucks it up slowly (0.8 s, `.is-away`), scroll up 30 px or near the top

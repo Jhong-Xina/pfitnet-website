@@ -44,11 +44,13 @@
   --muted: #565c64;
   --line: #e4e2dc;
   --line-2: #cfccc4;
-  --accent: #e4501a;
-  --accent-ink: #c2410c;
-  --accent-btn: #cc430e;
-  --accent-btn-h: #b93c0b;
-  --accent-on-dark: #ff7a45;
+  --accent: #ff7e29;
+  --accent-soft: #ff9a55;
+  --accent-ink: #c8470a;
+  --accent-btn: #ff8a3d;
+  --accent-btn-h: #ff7a1f;
+  --accent-on-dark: #ff9a5c;
+  --on-accent: #1a1208;
   --charcoal: #16181b;
   --charcoal-2: #1f2226;
   --danger: #b42318;
@@ -139,7 +141,7 @@ button {
 }
 ::selection {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 :focus-visible {
   outline: 2px solid var(--ink);
@@ -186,6 +188,13 @@ h3 {
   color: var(--body);
   max-width: 56ch;
   text-wrap: pretty;
+}
+.lede--subtle {
+  margin-top: 14px;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--muted);
+  max-width: 64ch;
 }
 .prose p,
 .body-copy p {
@@ -328,10 +337,11 @@ h3 {
 }
 .btn--primary {
   background: var(--accent-btn);
-  color: #fff;
+  color: var(--on-accent);
 }
 .btn--primary:hover {
   background: var(--accent-btn-h);
+  color: var(--on-accent);
 }
 .btn--ghost {
   border-color: var(--ink);
@@ -873,11 +883,11 @@ h3 {
   column-gap: var(--gutter);
 }
 .stat {
-  padding-left: clamp(16px, 2vw, 28px);
+  text-align: center;
+  padding-inline: clamp(10px, 1.6vw, 22px);
   border-left: 1px solid var(--line);
 }
 .stat:first-child {
-  padding-left: 0;
   border-left: 0;
 }
 .stat__num {
@@ -895,10 +905,14 @@ h3 {
 }
 .stat__label {
   margin-top: 10px;
+  margin-inline: auto;
   font-size: 14px;
-  line-height: 1.45;
+  line-height: 1.55;
   color: var(--muted);
-  max-width: 25ch;
+  max-width: 28ch;
+  text-align: justify;
+  text-align-last: center;
+  hyphens: auto;
 }
 
 /* ---------- Clients & agencies ---------- */
@@ -973,7 +987,7 @@ h3 {
 /* Agencies — manufacturers represented by Proficiency in Hong Kong */
 .agency-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: 1.18fr 1fr;
   column-gap: clamp(28px, 4vw, 64px);
   row-gap: 40px;
 }
@@ -1045,6 +1059,23 @@ h3 {
 .agency-card .link-arrow {
   margin-top: 24px;
 }
+.agency-card--primary {
+  border-top: 2px solid var(--accent);
+}
+.agency-card--primary .agency-card__logo {
+  min-height: 106px;
+}
+.agency-card--primary .agency-card__logo img {
+  max-height: 76px;
+  max-width: min(100%, 470px);
+}
+.agency-card--primary h3 {
+  font-size: clamp(1.9rem, 3vw, 2.55rem);
+}
+.agency-card--primary p {
+  font-size: 16.5px;
+}
+
 
 /* ---------- Principles (Why Proficiency) ---------- */
 .principles {
@@ -1059,7 +1090,7 @@ h3 {
 }
 .principles__media .frame {
   overflow: hidden;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 4 / 5;
   background: var(--surface-2);
 }
 .principles__media img {
@@ -1407,6 +1438,112 @@ h3 {
 }
 .team-photo__note .fact-list {
   margin-top: 22px;
+}
+
+/* ---------- Featured projects (home) ---------- */
+.proj {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: 28px;
+  align-items: center;
+}
+.proj + .proj {
+  margin-top: clamp(64px, 8vw, 120px);
+}
+.proj__box {
+  position: relative;
+  z-index: 0;
+  margin: 0;
+  padding: clamp(14px, 1.5vw, 22px) clamp(14px, 1.5vw, 22px) clamp(12px, 1.3vw, 18px);
+  background: var(--accent);
+  border-radius: 6px;
+  box-shadow: 0 30px 56px -22px rgba(255, 126, 41, 0.65), 0 16px 30px -18px rgba(19, 21, 24, 0.4);
+}
+.proj__box::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  opacity: 0.6;
+}
+.proj--left .proj__box {
+  grid-column: 1 / 8;
+  margin-left: calc(-1 * clamp(12px, 3.3vw, 42px));
+}
+.proj--left .proj__box::before {
+  top: 18px;
+  bottom: -16px;
+  left: -10px;
+  right: 20px;
+}
+.proj--right .proj__box {
+  grid-column: 6 / 13;
+  grid-row: 1;
+  margin-right: calc(-1 * clamp(12px, 3.3vw, 42px));
+}
+.proj--right .proj__box::before {
+  top: 18px;
+  bottom: -16px;
+  right: -10px;
+  left: 20px;
+}
+.proj__frame {
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: rgba(255, 255, 255, 0.25);
+}
+.proj__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease);
+}
+.proj__box:hover .proj__frame img {
+  transform: scale(1.025);
+}
+.proj__cap {
+  margin-top: 10px;
+  padding: 0 4px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--on-accent);
+}
+.proj--left .proj__content {
+  grid-column: 8 / 13;
+}
+.proj--right .proj__content {
+  grid-column: 1 / 6;
+  grid-row: 1;
+}
+.proj__content h3 {
+  margin-top: 10px;
+  font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+  letter-spacing: -0.03em;
+  line-height: 1.03;
+}
+.proj__content > p:not(.crane-tag) {
+  margin-top: 16px;
+  color: var(--body);
+  font-size: 16.5px;
+  line-height: 1.6;
+}
+.proj__label {
+  margin-top: 24px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.proj__content .fact-list {
+  margin-top: 10px;
+}
+.proj__content .link-arrow {
+  margin-top: 24px;
 }
 
 /* ---------- CTA band ---------- */
@@ -3001,7 +3138,7 @@ h3 {
   font-stretch: 108%;
   line-height: 0.9;
   letter-spacing: -0.05em;
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 .notfound h1 {
   margin-top: 12px;
@@ -3158,12 +3295,7 @@ h3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     row-gap: 26px;
   }
-  .stat:nth-child(3) {
-    padding-left: 0;
-    border-left: 0;
-  }
   .stat:nth-child(odd) {
-    padding-left: 0;
     border-left: 0;
   }
 
@@ -3179,10 +3311,10 @@ h3 {
   .principles__media {
     grid-column: 1 / 13;
     position: static;
-    max-width: 620px;
+    max-width: 420px;
   }
   .principles__media .frame {
-    aspect-ratio: 3 / 2;
+    aspect-ratio: 4 / 5;
   }
   .principles__list {
     grid-column: 1 / 13;
@@ -3234,6 +3366,17 @@ h3 {
   .agency-grid {
     grid-template-columns: 1fr;
     row-gap: 36px;
+  }
+  .proj + .proj {
+    margin-top: clamp(56px, 8vw, 84px);
+  }
+  .proj--left .proj__box,
+  .proj--right .proj__box,
+  .proj--left .proj__content,
+  .proj--right .proj__content {
+    grid-column: 1 / 13;
+    grid-row: auto;
+    margin: 0;
   }
   .leader__name,
   .leader__bio {
@@ -3379,13 +3522,9 @@ h3 {
     column-gap: 18px;
   }
   .stat {
-    padding-left: 14px;
-  }
-  .stat:nth-child(odd) {
-    padding-left: 0;
+    padding-inline: 8px;
   }
   .stat:nth-child(even) {
-    padding-left: 14px;
     border-left: 1px solid var(--line);
   }
   .stat__num {
@@ -3591,7 +3730,7 @@ h3 {
         <p class="section-head__aside">What we do</p>
         <div class="section-head__main">
           <h2 id="services-title">Our Services</h2>
-          <p class="lede">From the first drawing to the final dismantle — scaffolding, cranes, site safety technology and consultancy, supplied and supported by one team.</p>
+          <p class="lede lede--subtle">From the first drawing to the final dismantle — scaffolding, cranes, site safety technology and consultancy, supplied and supported by one team.</p>
         </div>
       </div>
       <div class="svc-index">
@@ -3700,34 +3839,20 @@ h3 {
     </div>
   </section>
 
-  <!-- ============ AGENCIES ============ -->
+  <!-- ============ OUR PARTNERS ============ -->
   <section class="section section--tight" id="agencies" aria-labelledby="agencies-title">
     <div class="container">
       <div class="section-head">
         <p class="section-head__aside">Our agencies</p>
         <div class="section-head__main">
-          <h2 id="agencies-title">Manufacturers we represent in Hong Kong.</h2>
-          <p class="lede">Exclusive agencies for two manufacturers whose equipment sets the standard in scaffolding and lifting.</p>
+          <h2 id="agencies-title">Our Partners</h2>
+          <p class="lede">Exclusive agencies for two partners whose equipment sets the standard in scaffolding and lifting.</p>
         </div>
       </div>
       <div class="agency-grid">
-        <article class="agency-card">
+        <article class="agency-card agency-card--primary">
           <div class="agency-card__head">
             <span class="agency-card__num" aria-hidden="true">01</span>
-            <span class="agency-card__tag">Sole Hong Kong agent</span>
-          </div>
-          <div class="agency-card__logo agency-card__logo--scafom">
-            <img src="assets/img/logos/scafom-rux.png" alt="SCAFOM-RUX" width="936" height="100" loading="lazy">
-          </div>
-          <h3>SCAFOM-RUX <span>Metal scaffolding systems</span></h3>
-          <p>German manufacturer of modular metal scaffolding. As sole Hong Kong agent we supply, rent and design with the full SCAFOM-RUX range — from falsework and formwork to access platforms, noise barriers and propping.</p>
-          <a class="link-arrow" href="services.html#scaffolding">Explore metal scaffolding
-            <svg class="icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-        </article>
-        <article class="agency-card">
-          <div class="agency-card__head">
-            <span class="agency-card__num" aria-hidden="true">02</span>
             <span class="agency-card__tag">Only Hong Kong agent</span>
           </div>
           <div class="agency-card__logo">
@@ -3739,6 +3864,20 @@ h3 {
             <svg class="icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
         </article>
+        <article class="agency-card">
+          <div class="agency-card__head">
+            <span class="agency-card__num" aria-hidden="true">02</span>
+            <span class="agency-card__tag">Sole Hong Kong agent</span>
+          </div>
+          <div class="agency-card__logo agency-card__logo--scafom">
+            <img src="assets/img/logos/scafom-rux.png" alt="SCAFOM-RUX" width="936" height="100" loading="lazy">
+          </div>
+          <h3>SCAFOM-RUX <span>Metal scaffolding systems</span></h3>
+          <p>German manufacturer of modular metal scaffolding. As sole Hong Kong agent we supply, rent and design with the full SCAFOM-RUX range — from falsework and formwork to access platforms, noise barriers and propping.</p>
+          <a class="link-arrow" href="services.html#scaffolding">Explore metal scaffolding
+            <svg class="icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </article>
       </div>
     </div>
   </section>
@@ -3747,18 +3886,18 @@ h3 {
   <section class="section section--surface" aria-labelledby="why-title">
     <div class="container">
       <div class="section-head">
-        <p class="section-head__aside">Why Proficiency</p>
+        <p class="section-head__aside">Experience, efficiency and excellence — in practice.</p>
         <div class="section-head__main">
-          <h2 id="why-title">Experience, efficiency and excellence — in practice.</h2>
+          <h2 id="why-title">Why Proficiency</h2>
           <p class="lede">Three things our clients rely on, and what each one means on a live site.</p>
         </div>
       </div>
       <div class="principles">
-        <figure class="principles__media reveal">
+        <figure class="principles__media">
           <div class="frame">
-            <img src="assets/img/scaffolders-sky.jpg" alt="Two scaffolders in high-visibility clothing and harnesses erecting a metal scaffold against a blue sky" width="955" height="628" loading="lazy" decoding="async">
+            <img src="assets/img/parisian-macau-wolffkran.jpg" alt="Red and white Wolffkran tower crane beside a high-rise building under construction at The Parisian Macao" width="718" height="924" loading="lazy" decoding="async">
           </div>
-          <figcaption class="figcaption-rule">Scaffolders erecting a metal access scaffold, Hong Kong.</figcaption>
+          <figcaption class="figcaption-rule">Wolffkran tower crane on The Parisian Macao construction, Cotai, Macau.</figcaption>
         </figure>
         <ol class="principles__list">
           <li class="principle">
@@ -3790,38 +3929,59 @@ h3 {
     </div>
   </section>
 
-  <!-- ============ FEATURED PROJECT ============ -->
+  <!-- ============ FEATURED PROJECTS ============ -->
   <section class="section" aria-labelledby="feature-title">
     <div class="container">
       <div class="section-head">
-        <p class="section-head__aside">Featured project</p>
+        <p class="section-head__aside">Selected work</p>
         <div class="section-head__main">
-          <h2 id="feature-title">Kai Tak Sports Park, Kowloon.</h2>
-          <p class="lede">Close to 200 tonnes of Proficiency scaffolding has supported the construction and maintenance of Hong Kong's newest world-class venue.</p>
+          <h2 id="feature-title">Featured Projects</h2>
+          <p class="lede">Two landmark builds that show the range — a world-class sports venue in Kowloon and an integrated resort in Cotai.</p>
         </div>
       </div>
-      <div class="feature">
-        <figure class="feature__media reveal">
-          <div class="frame">
+
+      <article class="proj proj--left" aria-labelledby="proj-kaitak">
+        <figure class="proj__box">
+          <div class="proj__frame">
             <img src="assets/img/kai-tak-aerial.jpg" alt="Aerial view of Kai Tak Sports Park under construction, with the stadium bowl, tower cranes and Kowloon skyline behind" width="2000" height="1333" loading="lazy" decoding="async">
           </div>
-          <figcaption class="figcaption-rule">Kai Tak Sports Park under construction, Kowloon, Hong Kong.</figcaption>
+          <figcaption class="proj__cap">Kai Tak Sports Park under construction, Kowloon, Hong Kong.</figcaption>
         </figure>
-        <div class="feature__content">
-          <p class="crane-tag">Scaffolding · Access platforms</p>
-          <h2>From the first frame to the final fit-out.</h2>
-          <p>We have supplied scaffolding for the construction and maintenance of Kai Tak Sports Park, working from the initial build through to internal renovations. The scope covers four areas:</p>
+        <div class="proj__content">
+          <p class="crane-tag">Kai Tak, Kowloon · Hong Kong</p>
+          <h3 id="proj-kaitak">Kai Tak Sports Park</h3>
+          <p>Close to 200 tonnes of Proficiency scaffolding supported the construction and maintenance of Hong Kong's newest world-class venue — from the initial build through to internal renovations.</p>
+          <h4 class="proj__label">What we provided</h4>
           <ul class="fact-list">
             <li>Access platforms designed for the jacking tower</li>
             <li>Custom hanging platforms for materials under the walkway</li>
             <li>Access platforms for the portal gantry</li>
             <li>Access platforms for the assembly of the roof trusses</li>
           </ul>
-          <a class="link-arrow" href="projects.html">View the project gallery
+        </div>
+      </article>
+
+      <article class="proj proj--right" aria-labelledby="proj-cod">
+        <figure class="proj__box">
+          <div class="proj__frame">
+            <img src="assets/img/city-of-dreams-kroll.jpg" alt="Red Kroll tower cranes on the City of Dreams construction site in Macau" width="1280" height="707" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="proj__cap">City of Dreams under construction, Cotai, Macau.</figcaption>
+        </figure>
+        <div class="proj__content">
+          <p class="crane-tag">Cotai, Macau · Integrated resort</p>
+          <h3 id="proj-cod">City of Dreams, Macau</h3>
+          <p>The City of Dreams integrated resort was built with Kroll tower cranes supplied by Proficiency — part of our overseas crane work across Macau and Europe.</p>
+          <h4 class="proj__label">What we provided</h4>
+          <ul class="fact-list">
+            <li>Kroll tower cranes for the construction of the integrated resort</li>
+            <li>Crane supply supporting the Cotai build programme</li>
+          </ul>
+          <a class="link-arrow" href="projects.html">View the full project gallery
             <svg class="icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
         </div>
-      </div>
+      </article>
     </div>
   </section>
 
