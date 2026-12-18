@@ -29,10 +29,36 @@
     var replayScrollBehavior = null;
     var holdTimer = 0;
     var carveFade = null;
-    var CARVE_HOLD = 4500;
-    var CARVE_FADE = 1100;
+    var CARVE_HOLD = 2000;
+    var CARVE_FADE = 900;
+    var watchedHero = null;
+
+    function unwatchHero() {
+      if (!watchedHero) return;
+      window.removeEventListener("scroll", checkHeroLeft);
+      window.removeEventListener("resize", checkHeroLeft);
+      watchedHero = null;
+    }
+
+    function checkHeroLeft() {
+      if (!watchedHero || root.classList.contains("is-loading") || !root.classList.contains("is-stamped")) return;
+      var r = watchedHero.getBoundingClientRect();
+      if (r.height <= 0) return;
+      var visible = Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0);
+      if (visible / r.height < 0.5) resetCarveHold();
+    }
+
+    function watchHero(hero) {
+      unwatchHero();
+      if (!hero) return;
+      watchedHero = hero;
+      window.addEventListener("scroll", checkHeroLeft, { passive: true });
+      window.addEventListener("resize", checkHeroLeft);
+      checkHeroLeft();
+    }
 
     function resetCarveHold() {
+      unwatchHero();
       if (holdTimer) {
         window.clearTimeout(holdTimer);
         holdTimer = 0;
@@ -54,6 +80,7 @@
         root.classList.remove("is-stamped");
         return;
       }
+      watchHero($(".hero"));
       holdTimer = window.setTimeout(function () {
         holdTimer = 0;
         if (!root.classList.contains("is-stamped") || root.classList.contains("is-loading")) return;
@@ -65,6 +92,7 @@
         var done = function () {
           if (carveFade !== fade) return;
           carveFade = null;
+          unwatchHero();
           root.classList.remove("is-stamped");
           try { fade.cancel(); } catch (err) {}
         };
@@ -257,15 +285,8 @@
           root.classList.add("is-stamped");
           word.style.visibility = "hidden";
           try { flights.forEach(function (a) { a.cancel(); }); } catch (err) {}
-
-          // The stamp is sold with a shadow that dissolves off the letters; the
-          // carved words themselves never move, scale or nudge, so their position
-          // after the swap is identical to the landing frame of the flying clone.
-          carve.animate([
-            { textShadow: "0 8px 22px rgba(0, 0, 0, 0.4), 0 2px 4px rgba(0, 0, 0, 0.28)" },
-            { offset: 0.5, textShadow: "0 3px 8px rgba(0, 0, 0, 0.16)" },
-            { textShadow: "0 0 0 rgba(0, 0, 0, 0)" }
-          ], { duration: 420, easing: "cubic-bezier(0.23, 1, 0.32, 1)" });
+          // No shadow, bounce, scale or nudge: the carved words appear exactly
+          // where the flying clone landed and stay still until they fade.
         }
 
         // Swap on the exact frame the flight finishes (the fallback timer covers
@@ -331,6 +352,11 @@
       }
     }
 
+    window.addEventListener("pagehide", resetCarveHold);
+    window.addEventListener("pageshow", function (e) {
+      if (e.persisted) resetCarveHold();
+    });
+
     if (root.classList.contains("is-loading")) {
       if (!existing) {
         root.classList.remove("is-loading", "is-stamped");
@@ -345,7 +371,7 @@
     }
 
     if (replayBtn) {
-      setReplayEnabled(true);
+      if (!introActive) setReplayEnabled(true);
       replayBtn.addEventListener("click", function () {
         if (introActive || !loaderMarkup) return;
         var holder = document.createElement("div");

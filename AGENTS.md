@@ -79,29 +79,35 @@
   `html.is-loading` and arms a 7 s failsafe, plus a `.page-loader` overlay.
   The overlay is a full-screen ink (`--charcoal`, z-index 400) cover: top meta
   ("Hong Kong · Since 2004" / "Scaffolding · Cranes", right half hidden
-  ≤ 600 px), the giant white `.wordmark` **Proficiency / (HK) Ltd.** (line 1
-  flush left, line 2 flush right, 15.35cqw, weight 800 / stretch 122%), the
-  orange `000%` counter and a 2 px progress bar. `main.js` `initPageLoader`
-  shows it for at least **1.8 s** (`MIN_SHOW`) while `load` +
-  `document.fonts.ready` settle (4.2 s cap), then lifts the ink sheet (660 ms),
-  removes the loader and unlocks scroll; hash deep links are re-scrolled after
-  cleanup. **No loader on page changes or reloads** — only the first page load
-  per tab; do not clear `pf-loader-seen` on navigation. On home the loader's
-  two lines fly as a per-line FLIP (line 1 anchored left, line 2 right) to the
-  real `.hero__carve` line boxes and swap on `Animation.finished` so the swap
-  is position-identical; there is **no landing bounce, scale, nudge or camera
-  shake** on the letters (only a 420 ms dissolving `text-shadow`). `.hero__carve`
-  (`.wordmark`, **12cqw**, deliberately smaller than the loader, height-clamped
-  between the caption rows) is `opacity: 0; visibility: hidden` by default and
-  shown only while `html.is-stamped`; it rests for **4.5 s** (`CARVE_HOLD`)
-  after the loader clears, fades out over **1.1 s** (`CARVE_FADE`), then loses
-  `is-stamped`. So revisits / later page changes / reduced motion / no JS show
-  no carved words, and the clean four-photo hero returns. Home also has a
+  ≤ 600 px), the white `.wordmark` **Proficiency / (HK) Ltd.** — a centred
+  max-content block only as wide as "Proficiency", line 1 flush left, line 2
+  flush right, **11cqw**, line-height **0.95** (keeps the "y" descender clear
+  of "(HK) Ltd."), weight 800 / stretch 122% — the orange `000%` counter and a
+  2 px progress bar. `main.js` `initPageLoader` shows it for at least **1.8 s**
+  (`MIN_SHOW`) while `load` + `document.fonts.ready` settle (4.2 s cap), then
+  lifts the ink sheet (660 ms), removes the loader and unlocks scroll; hash
+  deep links are re-scrolled after cleanup. **No loader on page changes or
+  reloads** — only the first page load per tab; do not clear `pf-loader-seen`
+  on navigation. On home the loader's two lines fly as a per-line FLIP (line 1
+  anchored left, line 2 right) to the real `.hero__carve` line boxes and swap
+  on `Animation.finished` so the swap is position-identical; there is **no
+  landing bounce, scale, nudge, camera shake or text-shadow** on the letters.
+  `.hero__carve` (`.wordmark`, **9.1cqw**, centred on the wall so it spans only
+  a little beyond the two middle photos, columns 2–3; height-clamped between
+  the caption rows) is `opacity: 0; visibility: hidden` by default and shown
+  only while `html.is-stamped`; it rests for **2.0 s** (`CARVE_HOLD`) after
+  the loader clears, fades out over **0.9 s** (`CARVE_FADE`), then loses
+  `is-stamped`. Leaving the hero also hides the words immediately: a
+  scroll/resize check calls `resetCarveHold()` once less than 50% of `.hero`
+  remains in view (cancelling hold/fade), and `pagehide` + persisted `pageshow`
+  reset the carved state so navigating away / returning via bfcache never
+  shows stale words. So revisits / later page changes / reduced motion / no JS
+  show no carved words, and the clean four-photo hero returns. Home also has a
   debug `.intro-replay` button ("Replay intro", fixed bottom-left,
-  `data-replay-intro`) that rebuilds the saved loader markup, jumps to the top
-  and replays loader → stamp → hold → fade on demand (cancelling any hold/fade
-  in progress; kept for debugging — remove the button + handler for production
-  if no longer wanted).
+  `data-replay-intro`, translated by i18n) that rebuilds the saved loader
+  markup, jumps to the top and replays loader → stamp → hold → fade on demand
+  (cancelling any hold/fade in progress; kept for debugging — remove the button
+  + handler for production if no longer wanted).
 - Clients carousel (home, `section.trust` / `.trust__inner` / `.logo-carousel`):
   sits **directly under the hero**, before Our Services, as a **compact
   horizontal band** closed by a full-width 1px `--line` border-bottom (the old

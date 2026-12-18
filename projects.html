@@ -85,6 +85,38 @@
   font-style: normal;
   font-display: swap;
 }
+/* Chinese localisation — self-hosted Noto Sans HK / SC subsets (OFL, see
+   OFL-NotoSans.txt). Archivo still handles Latin and numerals; these supply the
+   CJK glyphs actually used by the site (variable weight 100–900). The tiny
+   "UI" subsets render the language names inside the switcher on every page. */
+@font-face {
+  font-family: "Noto Sans HK";
+  src: url("assets/fonts/noto-sans-hk.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans SC";
+  src: url("assets/fonts/noto-sans-sc.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans HK UI";
+  src: url("assets/fonts/noto-sans-hk-ui.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans SC UI";
+  src: url("assets/fonts/noto-sans-sc-ui.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
 
 /* ---------- Tokens ---------- */
 :root {
@@ -160,14 +192,15 @@ html[data-theme="dark"] {
 }
 
 /* ---------- Chinese type stacks (html[data-lang]) ----------
-   Archivo covers Latin and numerals; CJK glyphs fall through to the platform
-   sans for the chosen Chinese locale. Headings relax the tight Latin tracking
-   and line-height so dense CJK characters breathe. */
+   Archivo covers Latin and numerals; CJK glyphs use the self-hosted Noto Sans
+   HK / SC subsets (same glyph set as the locale dictionaries), falling back to
+   platform fonts. Headings relax the tight Latin tracking and line-height so
+   dense CJK characters breathe. */
 html[data-lang="zh-HK"] {
-  --font-sans: "Archivo", "PingFang HK", "PingFang TC", "Noto Sans CJK HK", "Noto Sans HK", "Microsoft JhengHei", "Heiti TC", sans-serif;
+  --font-sans: "Archivo", "Noto Sans HK", "PingFang HK", "PingFang TC", "Noto Sans CJK HK", "Microsoft JhengHei", "Heiti TC", sans-serif;
 }
 html[data-lang="zh-CN"] {
-  --font-sans: "Archivo", "PingFang SC", "Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", "Heiti SC", sans-serif;
+  --font-sans: "Archivo", "Noto Sans SC", "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", "Heiti SC", sans-serif;
 }
 html[data-lang="zh-HK"] body,
 html[data-lang="zh-CN"] body {
@@ -838,6 +871,14 @@ html[data-theme="dark"] .theme-toggle__sun {
   text-align: left;
   font-variant-numeric: tabular-nums;
 }
+html[data-lang="zh-HK"] .lang-switch__code {
+  font-family: "Noto Sans HK UI", "PingFang HK", "Microsoft JhengHei", sans-serif;
+  letter-spacing: 0.02em;
+}
+html[data-lang="zh-CN"] .lang-switch__code {
+  font-family: "Noto Sans SC UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  letter-spacing: 0.02em;
+}
 .lang-switch__chevron {
   flex: none;
   color: var(--muted);
@@ -890,10 +931,20 @@ html[data-theme="dark"] .theme-toggle__sun {
   border-radius: 2px;
   background: transparent;
   color: var(--ink);
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 500;
   text-align: left;
   transition: background-color 0.18s var(--ease), color 0.18s var(--ease);
+}
+.lang-switch__item[lang="zh-HK"],
+.mobile-lang__btn[lang="zh-HK"] {
+  font-family: "Noto Sans HK UI", "PingFang HK", "Microsoft JhengHei", sans-serif;
+  letter-spacing: 0.02em;
+}
+.lang-switch__item[lang="zh-CN"],
+.mobile-lang__btn[lang="zh-CN"] {
+  font-family: "Noto Sans SC UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  letter-spacing: 0.02em;
 }
 .lang-switch__item svg {
   flex: none;
@@ -1219,6 +1270,10 @@ html[data-theme="dark"] .theme-toggle__sun {
   white-space: nowrap;
   transition: background-color 0.18s var(--ease), color 0.18s var(--ease);
 }
+.mobile-lang__btn[lang="zh-HK"],
+.mobile-lang__btn[lang="zh-CN"] {
+  font-size: 13px;
+}
 .mobile-lang__btn:first-child {
   border-left: 0;
 }
@@ -1434,16 +1489,20 @@ html.is-loading .page-loader {
   will-change: transform;
 }
 /* Shared brand lockup: the loader wordmark and the carved hero version use the
-   same type, line breaks and left/right alignment. The loader sets the words
-   at full frame width (15.35cqw); the hero carve is deliberately smaller
-   (12cqw), so the flight scales the word down as it stamps onto the photos. */
+   same type, line breaks and left/right alignment, set as a centred block
+   only as wide as its longest line ("Proficiency"). Line-height 0.95 leaves a
+   clear gap between the descender of "y" and the caps of "(HK) Ltd." The loader
+   sets the words at 11cqw; the hero carve is smaller (9.1cqw, spanning just
+   beyond the two middle photos), so the flight scales the word down as it
+   stamps onto the photos. */
 .wordmark {
   display: flex;
   flex-direction: column;
-  width: 100%;
+  width: max-content;
+  max-width: 100%;
   font-weight: 800;
   font-stretch: 122%;
-  line-height: 0.82;
+  line-height: 0.95;
   letter-spacing: -0.035em;
   white-space: nowrap;
 }
@@ -1454,7 +1513,8 @@ html.is-loading .page-loader {
   text-align: right;
 }
 .page-loader__word {
-  font-size: 15.35cqw;
+  margin-inline: auto;
+  font-size: 11cqw;
   color: #fff;
   transform-origin: top left;
   will-change: transform;
@@ -1492,9 +1552,6 @@ html.is-loading .page-loader {
   }
 }
 @media (max-width: 600px) {
-  .wordmark {
-    line-height: 0.92;
-  }
   .page-loader__top {
     justify-content: flex-start;
   }
@@ -1706,24 +1763,25 @@ html.is-loading .page-loader {
   align-self: start;
   text-align: right;
 }
-/* Brand lockup carved out of the four photos. It exists only for the intro:
+/* Brand lockup carved out of the photos. It exists only for the intro:
    main.js stamps it in on a first home visit (html.is-stamped), lets it rest
-   for a while, then fades it out; on later visits, without JS or with reduced
-   motion it never appears. The white letters sit above the photo wall's own
-   stacking context, so a hovered photo still pops underneath the cut-outs. The
-   type is kept to 12cqw — about three quarters of the frame width, so the
-   photographs stay the hero — and yields to the height between the two caption
-   rows on short screens. */
+   briefly, then fades it out (or hides it immediately when the hero is left);
+   on later visits, without JS or with reduced motion it never appears. The
+   white letters sit above the photo wall's own stacking context, so a hovered
+   photo still pops underneath the cut-outs. At 9.1cqw the block is only a
+   little wider than the two middle photos (columns 2–3), centred on the wall,
+   and yields to the height between the two caption rows on short screens. */
 .hero__carve {
   grid-area: 1 / 1;
   align-self: center;
+  justify-self: center;
   z-index: 3;
   pointer-events: none;
   opacity: 0;
   visibility: hidden;
   color: #fff;
-  font-size: min(12cqw, calc((max(100vh - var(--header-h), 420px) - 2 * var(--hero-pad) - 2 * var(--hero-caption-h) - 28px) / 1.64));
-  font-size: min(12cqw, calc((max(100svh - var(--header-h), 420px) - 2 * var(--hero-pad) - 2 * var(--hero-caption-h) - 28px) / 1.64));
+  font-size: min(9.1cqw, calc((max(100vh - var(--header-h), 420px) - 2 * var(--hero-pad) - 2 * var(--hero-caption-h) - 28px) / 1.9));
+  font-size: min(9.1cqw, calc((max(100svh - var(--header-h), 420px) - 2 * var(--hero-pad) - 2 * var(--hero-caption-h) - 28px) / 1.9));
 }
 html.is-stamped .hero__carve {
   opacity: 1;
@@ -1764,8 +1822,8 @@ html.is-stamped .hero__carve {
     letter-spacing: -0.04em;
   }
   .hero__carve {
-    font-size: min(12cqw, calc((max(100vh - var(--header-h), 420px) - 2 * var(--hero-pad) - 2 * var(--hero-caption-h) - 24px) / 1.84));
-    font-size: min(12cqw, calc((max(100svh - var(--header-h), 420px) - 2 * var(--hero-pad) - 2 * var(--hero-caption-h) - 24px) / 1.84));
+    font-size: min(9.1cqw, calc((max(100vh - var(--header-h), 420px) - 2 * var(--hero-pad) - 2 * var(--hero-caption-h) - 24px) / 1.9));
+    font-size: min(9.1cqw, calc((max(100svh - var(--header-h), 420px) - 2 * var(--hero-pad) - 2 * var(--hero-caption-h) - 24px) / 1.9));
   }
 }
 .figcaption-rule {
