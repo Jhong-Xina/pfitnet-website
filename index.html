@@ -2308,7 +2308,7 @@ html[data-lang="zh-CN"] .lang-switch__code {
 .proj__box {
   position: relative;
   margin: 0;
-  padding: clamp(14px, 1.5vw, 22px) clamp(14px, 1.5vw, 22px) clamp(12px, 1.3vw, 18px);
+  padding: clamp(14px, 1.5vw, 22px);
   background: var(--accent);
   border-radius: 6px;
   box-shadow: var(--proj-shadow);
@@ -2333,14 +2333,6 @@ html[data-lang="zh-CN"] .lang-switch__code {
 }
 .proj__box:hover .proj__frame img {
   transform: scale(1.025);
-}
-.proj__cap {
-  margin-top: 10px;
-  padding: 0 4px;
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.45;
-  color: var(--on-accent);
 }
 .proj--left .proj__content {
   grid-column: 8 / 13;
@@ -2437,13 +2429,6 @@ html[data-lang="zh-CN"] .lang-switch__code {
     margin-right: calc(-1 * var(--proj-bleed));
     padding-right: 0;
     border-radius: 6px 0 0 6px;
-  }
-  .proj--left .proj__cap {
-    padding-left: clamp(14px, 1.5vw, 22px);
-  }
-  .proj--right .proj__cap {
-    padding-right: clamp(14px, 1.5vw, 22px);
-    text-align: right;
   }
 }
 /* The orange box slides in from its own side as the project scrolls into view
@@ -5032,7 +5017,6 @@ html[data-theme="dark"] .pull-note {
           <div class="proj__frame">
             <img src="assets/img/kai-tak-aerial.jpg" alt="Aerial view of Kai Tak Sports Park under construction, with the stadium bowl, tower cranes and Kowloon skyline behind" width="2000" height="1333" loading="lazy" decoding="async" srcset="assets/img/kai-tak-aerial-480w.jpg 480w, assets/img/kai-tak-aerial-800w.jpg 800w, assets/img/kai-tak-aerial-1200w.jpg 1200w, assets/img/kai-tak-aerial.jpg 2000w" sizes="(max-width: 980px) 92vw, 58vw">
           </div>
-          <figcaption class="proj__cap">Kai Tak Sports Park under construction, Kowloon, Hong Kong.</figcaption>
         </figure>
         <div class="proj__content">
           <p class="crane-tag">Kai Tak, Kowloon · Hong Kong</p>
@@ -5053,7 +5037,6 @@ html[data-theme="dark"] .pull-note {
           <div class="proj__frame">
             <img src="assets/img/city-of-dreams-kroll.jpg" alt="Red Kroll tower cranes on the City of Dreams construction site in Macau" width="1280" height="707" loading="lazy" decoding="async" srcset="assets/img/city-of-dreams-kroll-480w.jpg 480w, assets/img/city-of-dreams-kroll-800w.jpg 800w, assets/img/city-of-dreams-kroll-1200w.jpg 1200w, assets/img/city-of-dreams-kroll.jpg 1280w" sizes="(max-width: 980px) 92vw, 58vw">
           </div>
-          <figcaption class="proj__cap">City of Dreams under construction, Cotai, Macau.</figcaption>
         </figure>
         <div class="proj__content">
           <p class="crane-tag">Cotai, Macau · Integrated resort</p>
