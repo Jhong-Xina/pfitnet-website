@@ -21,7 +21,6 @@
       try {
         var savedTheme = localStorage.getItem("pf-theme");
         if (savedTheme === "dark" || savedTheme === "light") theme = savedTheme;
-        else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) theme = "dark";
       } catch (e) {}
       root.setAttribute("data-theme", theme);
       var lang = "en";
@@ -1757,13 +1756,15 @@ html[data-lang="zh-CN"] .lang-switch__code {
 
 
 /* ---------- Why Proficiency (home) ----------
-   An editorial spread rebuilt from the ground up: poster-scale two-line
-   masthead, then a 6/6 split with a left-hand ledger of three principles
-   (oversized orange numerals, large headings, proof figures) and a tall site
-   plate on the right. On desktop the plate's frame stretches to the ledger
-   height so both columns finish together; at 980 px and below the plate moves
-   above the ledger and becomes a full-width 16:10 film crop (the masthead
-   aside returns above the title), then a 4:5 portrait again at ≤600 px. */
+   An editorial spread rebuilt from the ground up: the standard-scale section
+   title on the left (same h2 size as every other home section) with the old
+   aside bottom-aligned on the right, then a 6/6 split with a left-hand ledger
+   of three principles (oversized orange numerals, larger headings, proof
+   figures) and a tall site plate on the right. On desktop the plate's frame
+   stretches to the ledger height so both columns finish together; at 980 px
+   and below the plate moves above the ledger and becomes a full-width 16:10
+   film crop (the aside returns above the title), then a 4:5 portrait again at
+   ≤600 px. */
 .why__head {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -1774,10 +1775,6 @@ html[data-lang="zh-CN"] .lang-switch__code {
 .why__title {
   grid-column: 1 / 9;
   grid-row: 1;
-  max-width: 7.2em;
-  font-size: clamp(2.3rem, 12vw, 5.35rem);
-  line-height: 0.94;
-  letter-spacing: -0.038em;
 }
 .why__aside {
   grid-column: 10 / 13;
