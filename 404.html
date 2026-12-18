@@ -1756,77 +1756,153 @@ html[data-lang="zh-CN"] .lang-switch__code {
 }
 
 
-/* ---------- Principles (Why Proficiency) ---------- */
-.principles {
+/* ---------- Why Proficiency (home) ----------
+   An editorial spread rebuilt from the ground up: poster-scale two-line
+   masthead, then a 6/6 split with a left-hand ledger of three principles
+   (oversized orange numerals, large headings, proof figures) and a tall site
+   plate on the right. On desktop the plate's frame stretches to the ledger
+   height so both columns finish together; at 980 px and below the plate moves
+   above the ledger and becomes a full-width 16:10 film crop (the masthead
+   aside returns above the title), then a 4:5 portrait again at ≤600 px. */
+.why__head {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--gutter);
-  row-gap: 48px;
-  align-items: start;
+  align-items: end;
+  margin-bottom: clamp(36px, 4.4vw, 64px);
 }
-.principles__media {
-  grid-column: 1 / 6;
+.why__title {
+  grid-column: 1 / 9;
+  grid-row: 1;
+  max-width: 7.2em;
+  font-size: clamp(2.3rem, 12vw, 5.35rem);
+  line-height: 0.94;
+  letter-spacing: -0.038em;
 }
-.principles__media .frame {
+.why__aside {
+  grid-column: 10 / 13;
+  grid-row: 1;
+  align-self: end;
+  max-width: 26ch;
+  padding-bottom: 0.45em;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+}
+.why__aside::before {
+  content: "";
+  display: block;
+  width: 26px;
+  height: 2px;
+  background: var(--accent);
+  margin-bottom: 12px;
+}
+.why__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  align-items: stretch;
+}
+.why__list {
+  grid-column: 1 / 7;
+  grid-row: 1;
+  min-width: 0;
+  border-top: 1px solid var(--ink);
+}
+.why__media {
+  grid-column: 7 / 13;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.why__media .frame {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 520px;
   overflow: hidden;
-  aspect-ratio: 4 / 5;
   background: var(--surface-2);
 }
-.principles__media img {
+.why__media img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 50% 42%;
 }
-.principles__list {
-  grid-column: 6 / 13;
+.why__media .figcaption-rule {
+  flex: none;
+  max-width: 44ch;
 }
 .principle {
-  display: grid;
-  grid-template-columns: clamp(56px, 6vw, 86px) 1fr;
-  column-gap: clamp(12px, 2vw, 28px);
-  padding-block: clamp(26px, 3vw, 38px);
-  border-top: 1px solid var(--line-2);
-}
-.principle:last-child {
+  padding-block: clamp(24px, 2.5vw, 32px);
   border-bottom: 1px solid var(--line-2);
 }
-.principle:first-child {
-  border-top-color: var(--ink);
+.principle__head {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(14px, 1.4vw, 20px);
 }
 .principle__num {
-  font-size: clamp(1.35rem, 2vw, 1.75rem);
-  font-weight: 500;
-  font-stretch: 104%;
-  line-height: 1.15;
-  letter-spacing: -0.03em;
+  flex: none;
+  font-size: clamp(2.1rem, 3vw, 2.75rem);
+  font-weight: 800;
+  font-stretch: 122%;
+  line-height: 0.86;
+  letter-spacing: -0.04em;
   color: var(--accent-ink);
   font-variant-numeric: tabular-nums;
 }
 .principle h3 {
-  font-size: clamp(1.45rem, 2.3vw, 2rem);
-  letter-spacing: -0.025em;
+  font-size: clamp(1.65rem, 2.25vw, 2.2rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
 }
 .principle p {
   margin-top: 12px;
+  max-width: 60ch;
   color: var(--body);
-  max-width: 58ch;
+  text-wrap: pretty;
 }
-.principle__fact {
-  display: inline-block;
-  margin-top: 16px;
-  font-size: 13.5px;
-  font-weight: 600;
+.principle__proof {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px clamp(20px, 2.4vw, 34px);
+  margin-top: clamp(16px, 1.8vw, 22px);
+}
+.principle__datum {
+  min-width: 0;
+}
+.principle__datum:only-child {
+  grid-column: 1 / -1;
+}
+.principle__stat {
+  display: block;
+  font-size: clamp(1.45rem, 1.95vw, 1.75rem);
+  font-weight: 800;
+  font-stretch: 122%;
+  line-height: 1;
+  letter-spacing: -0.03em;
   color: var(--ink);
-  letter-spacing: 0.005em;
+  font-variant-numeric: tabular-nums;
 }
-.principle__fact::before {
-  content: "";
-  display: inline-block;
-  width: 14px;
-  height: 1.5px;
-  background: var(--accent);
-  vertical-align: middle;
-  margin-right: 8px;
+.principle__note {
+  display: block;
+  margin-top: 6px;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--body);
+  text-wrap: pretty;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* The masthead is the lead; the spread follows 110 ms into the same wave. */
+  .js .why__grid {
+    transition-delay: 110ms;
+  }
 }
 
 /* ---------- Our Services rail (home) ----------
@@ -4134,6 +4210,49 @@ html[data-theme="dark"] .pull-note {
   }
 }
 
+/* Why Proficiency stacks into a single editorial column: masthead, photo
+   plate, then the three-principle ledger across the full container. */
+@media (max-width: 980px) {
+  .why__head {
+    display: block;
+    margin-bottom: clamp(32px, 4vw, 48px);
+  }
+  .why__aside {
+    max-width: 36ch;
+    margin-bottom: 18px;
+    padding-bottom: 0;
+  }
+  .why__grid {
+    display: flex;
+    flex-direction: column;
+    row-gap: clamp(32px, 4vw, 44px);
+  }
+  .why__media {
+    order: -1;
+    width: 100%;
+  }
+  /* On tablets the plate becomes a full-width 16:10 film still (focused on
+     the crane cab and the scaffolded tower); phones return to the tall 4:5
+     portrait below. */
+  .why__media .frame {
+    flex: none;
+    aspect-ratio: 16 / 10;
+    min-height: 0;
+  }
+  .why__media img {
+    object-position: 50% 15%;
+  }
+}
+
+@media (max-width: 600px) {
+  .why__media .frame {
+    aspect-ratio: 4 / 5;
+  }
+  .why__media img {
+    object-position: 50% 42%;
+  }
+}
+
 @media (max-width: 980px) {
   :root {
     --header-h: 66px;
@@ -4205,18 +4324,6 @@ html[data-theme="dark"] .pull-note {
   .section-head__aside {
     margin-bottom: 16px;
     padding-top: 0;
-  }
-
-  .principles__media {
-    grid-column: 1 / 13;
-    position: static;
-    max-width: 420px;
-  }
-  .principles__media .frame {
-    aspect-ratio: 4 / 5;
-  }
-  .principles__list {
-    grid-column: 1 / 13;
   }
 
   .feature__media,
@@ -4427,8 +4534,24 @@ html[data-theme="dark"] .pull-note {
     row-gap: 36px;
   }
   .principle {
+    padding-block: 24px;
+  }
+  .principle__head {
+    gap: 12px;
+  }
+  .principle__num {
+    font-size: 2.15rem;
+  }
+  .principle h3 {
+    font-size: 1.55rem;
+  }
+  .principle p {
+    margin-top: 10px;
+  }
+  .principle__proof {
     grid-template-columns: 1fr;
-    row-gap: 10px;
+    gap: 14px;
+    margin-top: 16px;
   }
   .quote-form {
     padding: 22px 18px;
