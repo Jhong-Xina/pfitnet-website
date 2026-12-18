@@ -219,6 +219,7 @@ html[data-lang="zh-CN"] h2,
 html[data-lang="zh-CN"] h3,
 html[data-lang="zh-CN"] h4 {
   letter-spacing: 0;
+  font-stretch: 100%;
 }
 html[data-lang="zh-HK"] .display,
 html[data-lang="zh-HK"] h1,
@@ -346,25 +347,28 @@ button {
   display: none !important;
 }
 
-/* ---------- Typography ---------- */
+/* ---------- Typography ----------
+   Every heading uses the hero caption cut: Archivo ExtraBold (800) at 122%
+   width, matching "Tower Crane Dealer". Chinese locales keep Noto at 800. */
 h1,
 h2,
 h3,
 h4 {
-  font-weight: 600;
+  font-weight: 800;
+  font-stretch: 122%;
   color: var(--ink);
   text-wrap: balance;
 }
 .display,
 h1 {
   font-size: clamp(2.7rem, 5.9vw, 5.35rem);
-  font-stretch: 106%;
+  font-stretch: 122%;
   line-height: 0.99;
   letter-spacing: -0.035em;
 }
 h2 {
   font-size: clamp(1.95rem, 3.9vw, 3.3rem);
-  font-stretch: 104%;
+  font-stretch: 122%;
   line-height: 1.04;
   letter-spacing: -0.03em;
 }
@@ -1083,8 +1087,8 @@ html[data-lang="zh-CN"] .lang-switch__code {
   grid-column: 2;
   grid-row: 1;
   font-size: clamp(2rem, 7.8vw, 2.6rem);
-  font-weight: 600;
-  font-stretch: 104%;
+  font-weight: 800;
+  font-stretch: 122%;
   line-height: 1.04;
   letter-spacing: -0.03em;
 }
@@ -1493,12 +1497,11 @@ html.is-loading .page-loader {
   will-change: transform;
 }
 /* Shared brand lockup: the loader wordmark and the carved hero version use the
-   same type, line breaks and left/right alignment. Line-height 0.95 leaves a
-   clear gap between the descender of "y" and the caps of "(HK) Ltd."
+   same type, line breaks and left/right split alignment. Line-height 0.95
+   leaves a clear gap between the descender of "y" and the caps of "(HK) Ltd."
    On the loader the block spans the frame ("Proficiency" flush left,
    "(HK) Ltd." flush right, 11cqw), so the two lines fly inward from opposite
-   sides when they stamp. The hero carve is a smaller centred block only as
-   wide as "Proficiency" (9.1cqw, spanning just beyond the two middle photos). */
+   sides when they stamp and retain that left/right split in the hero. */
 .wordmark {
   display: flex;
   flex-direction: column;
@@ -1741,7 +1744,7 @@ html.is-loading .page-loader {
   z-index: 5;
   margin: 0;
   pointer-events: none;
-  font-weight: 600;
+  font-weight: 800;
   color: var(--ink);
 }
 .hero__word {
@@ -1771,49 +1774,30 @@ html.is-loading .page-loader {
    briefly, then fades it out (or hides it immediately when the hero is left);
    on later visits, without JS or with reduced motion it never appears. The
    white letters sit above the photo wall's own stacking context, so a hovered
-   photo still pops underneath the cut-outs. At 9.1cqw the block is only a
-   little wider than the two middle photos (columns 2–3), centred on the wall,
-   and yields to the height between the two caption rows on short screens. */
+   photo still pops underneath the cut-outs. It keeps the loader's left/right
+   split: line 1 ("Proficiency") sits flush left, line 2 ("(HK) Ltd.") flush
+   right, inside a centred block 66cqw wide (≈1.34× the two middle photos), so
+   each line still lands over the middle pair; 9.1cqw type is height-clamped
+   between the two caption rows on short screens. The soft indent shadow comes
+   from the inline SVG filter #pf-carve-indent in index.html (darkening all
+   inside edges of the glyphs — no outer drop shadow). */
 .hero__carve {
   grid-area: 1 / 1;
   align-self: center;
   justify-self: center;
-  width: max-content;
+  width: 66cqw;
   z-index: 3;
   pointer-events: none;
   opacity: 0;
   visibility: hidden;
   color: #fff;
+  filter: url(#pf-carve-indent);
   font-size: min(9.1cqw, calc((max(100vh - var(--header-h), 420px) - 2 * var(--hero-pad) - 2 * var(--hero-caption-h) - 28px) / 1.9));
   font-size: min(9.1cqw, calc((max(100svh - var(--header-h), 420px) - 2 * var(--hero-pad) - 2 * var(--hero-caption-h) - 28px) / 1.9));
 }
 html.is-stamped .hero__carve {
   opacity: 1;
   visibility: visible;
-}
-/* Indent shadow: each line duplicates its text through data-text and clips a
-   dark top-down gradient to the glyphs, so the white cut-outs read as pressed
-   into the photographs. It presses in over 320 ms when the stamp lands; there
-   is no outer drop shadow. */
-.hero__carve .wordmark__line {
-  position: relative;
-}
-.hero__carve .wordmark__line::after {
-  content: attr(data-text);
-  position: absolute;
-  inset: 0;
-  display: block;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  background-image: linear-gradient(180deg, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.36) 10%, rgba(0, 0, 0, 0.1) 28%, rgba(0, 0, 0, 0) 48%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  opacity: 0;
-  pointer-events: none;
-}
-html.is-stamped .hero__carve .wordmark__line::after {
-  opacity: 1;
-  transition: opacity 320ms var(--ease-out);
 }
 @media (prefers-reduced-motion: no-preference) {
   .hero__h1 {
@@ -2044,7 +2028,7 @@ html.is-stamped .hero__carve .wordmark__line::after {
   display: block;
   margin-top: 8px;
   font-size: 0.52em;
-  font-weight: 500;
+  font-weight: 800;
   letter-spacing: -0.005em;
   color: var(--muted);
 }
@@ -2201,7 +2185,7 @@ html.is-stamped .hero__carve .wordmark__line::after {
 }
 .svc-panel__title {
   font-size: clamp(1.15rem, 1.55vw, 1.4rem);
-  font-weight: 600;
+  font-weight: 800;
   line-height: 1.12;
   letter-spacing: -0.026em;
   color: var(--ink);
@@ -2607,7 +2591,7 @@ html.is-stamped .hero__carve .wordmark__line::after {
   margin-top: 28px;
   font-family: var(--font-sans);
   font-size: 11.5px;
-  font-weight: 600;
+  font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted);
@@ -2829,7 +2813,7 @@ html.is-stamped .hero__carve .wordmark__line::after {
 }
 .footer-col h2 {
   font-size: 12.5px;
-  font-weight: 600;
+  font-weight: 800;
   letter-spacing: 0.13em;
   text-transform: uppercase;
   color: #9aa0a8;
@@ -3105,7 +3089,7 @@ html.is-stamped .hero__carve .wordmark__line::after {
 .service-detail h3 {
   margin-top: 28px;
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 800;
   letter-spacing: 0.01em;
   color: var(--ink);
 }
@@ -3289,7 +3273,8 @@ html.is-stamped .hero__carve .wordmark__line::after {
   border: 0;
   text-align: left;
   font-size: clamp(1.05rem, 1.5vw, 1.22rem);
-  font-weight: 600;
+  font-weight: 800;
+  font-stretch: 122%;
   letter-spacing: -0.015em;
   line-height: 1.3;
   color: var(--ink);
@@ -3391,7 +3376,7 @@ html.is-stamped .hero__carve .wordmark__line::after {
   display: block;
   margin-top: 6px;
   font-size: 0.62em;
-  font-weight: 500;
+  font-weight: 800;
   letter-spacing: -0.015em;
   color: var(--body);
 }
@@ -3610,7 +3595,7 @@ html.is-stamped .hero__carve .wordmark__line::after {
 }
 .g-item__cap h3 {
   font-size: 17px;
-  font-weight: 600;
+  font-weight: 800;
   letter-spacing: -0.012em;
   line-height: 1.35;
 }
@@ -3672,7 +3657,7 @@ html.is-stamped .hero__carve .wordmark__line::after {
 }
 .lightbox__cap h2 {
   font-size: 1.05rem;
-  font-weight: 600;
+  font-weight: 800;
   color: #fff;
   letter-spacing: -0.01em;
   line-height: 1.35;
@@ -3997,7 +3982,7 @@ html.is-stamped .hero__carve .wordmark__line::after {
 }
 .contact-block h2 {
   font-size: 1.1rem;
-  font-weight: 600;
+  font-weight: 800;
   letter-spacing: -0.01em;
   margin-bottom: 12px;
 }
@@ -4141,7 +4126,7 @@ html.is-stamped .hero__carve .wordmark__line::after {
 }
 .legal-aside h2 {
   font-size: 1.05rem;
-  font-weight: 600;
+  font-weight: 800;
   margin-bottom: 10px;
 }
 .legal-aside p {
@@ -4166,7 +4151,7 @@ html.is-stamped .hero__carve .wordmark__line::after {
   letter-spacing: -0.015em;
 }
 .legal-section h2 span {
-  font-weight: 600;
+  font-weight: 800;
   color: var(--accent-ink);
   margin-right: 10px;
 }
@@ -4344,8 +4329,8 @@ html.is-stamped .hero__carve .wordmark__line::after {
 }
 .notfound__num {
   font-size: clamp(4.5rem, 13vw, 10rem);
-  font-weight: 600;
-  font-stretch: 108%;
+  font-weight: 800;
+  font-stretch: 122%;
   line-height: 0.9;
   letter-spacing: -0.05em;
   color: var(--accent-ink);
