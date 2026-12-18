@@ -48,7 +48,26 @@
       }, 7000);
     })();
   </script>
-  <style data-inline-css="assets/css/main.css">
+    <script>
+    /* Theme + language preference: applied before first paint to avoid a flash. */
+    (function () {
+      var root = document.documentElement;
+      var theme = "light";
+      try {
+        var savedTheme = localStorage.getItem("pf-theme");
+        if (savedTheme === "dark" || savedTheme === "light") theme = savedTheme;
+        else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) theme = "dark";
+      } catch (e) {}
+      root.setAttribute("data-theme", theme);
+      var lang = "en";
+      try {
+        var savedLang = localStorage.getItem("pf-lang");
+        if (savedLang === "zh-HK" || savedLang === "zh-CN" || savedLang === "en") lang = savedLang;
+      } catch (e) {}
+      root.setAttribute("data-lang", lang);
+    })();
+  </script>
+<style data-inline-css="assets/css/main.css">
 /* ==========================================================================
    Proficiency (HK) Limited — website stylesheet
    Design direction: Swiss-industrial editorial. One white paper background on
@@ -999,7 +1018,8 @@ h3 {
 /* ---------- Intro loader (first page view per tab only) ----------
    The inline head script adds html.is-loading on the first visit in a session;
    main.js counts assets, lifts the ink curtain and, on the home page, flies the
-   wordmark into the hero, where it stays carved out of the four photographs. */
+   wordmark into the hero, holds it carved out of the four photographs for a
+   few seconds, then fades it away. */
 html.is-loading {
   background: var(--charcoal);
   overflow: hidden;
@@ -1169,6 +1189,56 @@ html.is-loading .page-loader {
   }
 }
 
+/* Debug-only control on the home page: replays the loader + stamp on demand.
+   Sits like a small dark tag at the bottom-left of the viewport (inside the
+   white frame band under the hero at common desktop sizes). */
+.intro-replay {
+  position: fixed;
+  left: clamp(12px, 2vw, 24px);
+  bottom: clamp(10px, 1.6vh, 18px);
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  box-shadow: 0 8px 22px -10px rgba(19, 21, 24, 0.5);
+  opacity: 0.9;
+  transition: opacity 0.2s var(--ease), background-color 0.2s var(--ease),
+    border-color 0.2s var(--ease), transform 160ms var(--ease-out);
+}
+.intro-replay svg {
+  flex: none;
+  color: var(--accent-on-dark);
+  transition: transform 0.35s var(--ease-out);
+}
+.intro-replay:hover {
+  opacity: 1;
+  background: var(--charcoal-2);
+}
+.intro-replay:hover svg {
+  transform: rotate(-70deg);
+}
+.intro-replay:active {
+  transform: scale(0.97);
+}
+.intro-replay:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.intro-replay[disabled] {
+  opacity: 0;
+  pointer-events: none;
+}
+
 /* ---------- Hero: staggered four-photo wall with top/bottom captions ----------
    White frame on all four sides. "Metal / Scaffolding" sits above the two left
    scaffolding photos; the two right crane photos sit above "Crane / Dealer".
@@ -1322,26 +1392,28 @@ html.is-loading .page-loader {
   align-self: start;
   text-align: right;
 }
-/* Brand lockup carved out of the four photos (stamped in by the loader on a
-   first home visit; static on later visits and without JS). The white letters
-   sit above the photo wall's own stacking context, so a hovered photo still
-   pops underneath the cut-outs. The type is kept to 12cqw — about three
-   quarters of the frame width, so the photographs stay the hero — and yields
-   to the height between the two caption rows on short screens. */
+/* Brand lockup carved out of the four photos. It exists only for the intro:
+   main.js stamps it in on a first home visit (html.is-stamped), lets it rest
+   for a while, then fades it out; on later visits, without JS or with reduced
+   motion it never appears. The white letters sit above the photo wall's own
+   stacking context, so a hovered photo still pops underneath the cut-outs. The
+   type is kept to 12cqw — about three quarters of the frame width, so the
+   photographs stay the hero — and yields to the height between the two caption
+   rows on short screens. */
 .hero__carve {
   grid-area: 1 / 1;
   align-self: center;
   z-index: 3;
   pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
   color: var(--paper);
   font-size: min(12cqw, calc((max(100vh - var(--header-h), 420px) - 2 * var(--hero-pad) - 2 * var(--hero-caption-h) - 28px) / 1.64));
   font-size: min(12cqw, calc((max(100svh - var(--header-h), 420px) - 2 * var(--hero-pad) - 2 * var(--hero-caption-h) - 28px) / 1.64));
 }
-html.is-loading .hero__carve {
-  opacity: 0;
-}
-html.is-loading.is-stamped .hero__carve {
+html.is-stamped .hero__carve {
   opacity: 1;
+  visibility: visible;
 }
 @media (prefers-reduced-motion: no-preference) {
   .hero__h1 {
@@ -4374,6 +4446,7 @@ html.is-loading.is-stamped .hero__carve {
   ]
 }
   </script>
+  <script src="assets/js/i18n.js" defer></script>
   <script src="assets/js/main.js" defer></script>
 </head>
 <body data-page="home">
@@ -4434,7 +4507,24 @@ html.is-loading.is-stamped .hero__carve {
       <a class="site-nav__link" href="contact.html" data-nav="contact">Contact</a>
     </nav>
     <div class="site-header__actions">
-      <a class="btn btn--primary btn--sm" href="contact.html">Request a quote</a>
+      <div class="header-controls">
+        <button class="theme-toggle" type="button" data-theme-toggle data-i18n-dynamic aria-label="Switch to dark mode">
+          <svg class="theme-toggle__moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+          <svg class="theme-toggle__sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <div class="lang-switch" data-lang-switch>
+          <button class="lang-switch__btn" type="button" data-i18n-dynamic aria-expanded="false" aria-controls="lang-menu" aria-haspopup="menu" aria-label="Language: English">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 4 5.6 4 9s-1.4 6.4-4 9c-2.6-2.6-4-5.6-4-9s1.4-6.4 4-9Z"/></svg>
+            <span class="lang-switch__code" data-lang-code>EN</span>
+            <svg class="lang-switch__chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="lang-switch__menu" id="lang-menu" role="menu" aria-label="Language">
+            <button class="lang-switch__item" type="button" role="menuitemradio" aria-checked="true" data-lang-option="en" lang="en"><span>English</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg></button>
+            <button class="lang-switch__item" type="button" role="menuitemradio" aria-checked="false" data-lang-option="zh-HK" lang="zh-HK"><span>繁體中文</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg></button>
+            <button class="lang-switch__item" type="button" role="menuitemradio" aria-checked="false" data-lang-option="zh-CN" lang="zh-CN"><span>简体中文</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg></button>
+          </div>
+        </div>
+      </div>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
         <span></span><span></span>
       </button>
@@ -4476,9 +4566,24 @@ html.is-loading.is-stamped .hero__carve {
         <a class="mobile-nav__contact-item" href="tel:+85226606547"><span>Office</span><strong>+852 2660 6547</strong></a>
         <a class="mobile-nav__contact-item" href="mailto:rk123@pfitnet.com"><span>Email</span><strong>rk123@pfitnet.com</strong></a>
       </div>
-      <a class="btn btn--primary mobile-nav__cta" href="contact.html">Request a quotation
-        <svg class="icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
+      <div class="mobile-controls">
+        <div class="mobile-controls__group">
+          <span class="mobile-controls__label">Appearance</span>
+          <button class="mobile-theme" type="button" data-theme-toggle data-i18n-dynamic aria-label="Switch to dark mode">
+            <svg class="theme-toggle__moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+            <svg class="theme-toggle__sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <span data-theme-label>Light</span>
+          </button>
+        </div>
+        <div class="mobile-controls__group">
+          <span class="mobile-controls__label" id="mobile-lang-label">Language</span>
+          <div class="mobile-lang" role="group" aria-labelledby="mobile-lang-label">
+            <button class="mobile-lang__btn" type="button" data-lang-option="en" aria-pressed="true" lang="en">English</button>
+            <button class="mobile-lang__btn" type="button" data-lang-option="zh-HK" aria-pressed="false" lang="zh-HK">繁體中文</button>
+            <button class="mobile-lang__btn" type="button" data-lang-option="zh-CN" aria-pressed="false" lang="zh-CN">简体中文</button>
+          </div>
+        </div>
+      </div>
       <p class="mobile-nav__note">Sole Hong Kong agent: SCAFOM-RUX · Wolffkran</p>
     </div>
   </div>
@@ -4948,6 +5053,11 @@ html.is-loading.is-stamped .hero__carve {
     </div>
   </div>
 </footer>
+
+<button class="intro-replay" type="button" data-replay-intro aria-label="Replay the intro animation" disabled>
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.8-6.5"/><path d="M3 4v5h5"/></svg>
+  Replay intro
+</button>
 
 </body>
 </html>

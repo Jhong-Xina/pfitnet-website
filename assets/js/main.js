@@ -13,231 +13,362 @@
      The inline head script adds html.is-loading and records "pf-loader-seen"
      before first paint, so page changes never show the loader. Here we count to
      100 while window load + the font settle, lift the ink curtain and, on the
-     home page, fly the wordmark into the hero and stamp it into the carved
-     lockup. Without JS or with reduced motion the loader never appears. */
+     home page, fly the wordmark into the hero, stamp it into the carved
+     lockup, hold it for a few seconds and fade it away. Without JS or with
+     reduced motion the loader never appears. The home page's debug "Replay
+     intro" button rebuilds this markup and reruns the same sequence on
+     demand. */
   (function initPageLoader() {
     var root = document.documentElement;
-    if (!root.classList.contains("is-loading")) return;
+    var existing = $("#page-loader");
+    var replayBtn = $("[data-replay-intro]");
+    var loaderMarkup = existing ? existing.outerHTML : "";
+    var introActive = false;
+    var replayScrollBehavior = null;
+    var holdTimer = 0;
+    var carveFade = null;
+    var CARVE_HOLD = 4500;
+    var CARVE_FADE = 1100;
 
-    function clearLoadingState() {
-      window.__pfLoaderDone = true;
-      root.classList.remove("is-loading", "is-stamped");
-    }
-    var loader = $("#page-loader");
-    if (!loader) { clearLoadingState(); return; }
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      loader.hidden = true;
-      clearLoadingState();
-      return;
-    }
-
-    var isHome = !!document.body && document.body.getAttribute("data-page") === "home";
-    var bg = $(".page-loader__bg", loader);
-    var inner = $(".page-loader__inner", loader);
-    var topBar = $(".page-loader__top", loader);
-    var foot = $(".page-loader__foot", loader);
-    var word = $("[data-loader-word]", loader);
-    var countEl = $("[data-loader-count]", loader);
-    var bar = $("[data-loader-bar]", loader);
-    var carve = isHome ? $("[data-hero-carve]") : null;
-    var wall = isHome ? $(".hero__wall") : null;
-    var canAnimate = typeof loader.animate === "function";
-
-    var MIN_SHOW = 1300;
-    var COMPLETE_MS = 260;
-    var PRE_MS = MIN_SHOW - COMPLETE_MS;
-    var MAX_WAIT = 4200;
-    var start = now();
-    var ready = false;
-    var completeStart = 0;
-    var completeFrom = 0;
-    var shown = -1;
-    var exiting = false;
-    var finished = false;
-    var raf = 0;
-    var timers = [];
-
-    function now() {
-      return window.performance && performance.now ? performance.now() : Date.now();
-    }
-
-    function paint(p) {
-      p = Math.max(0, Math.min(100, p));
-      var rounded = Math.round(p);
-      if (rounded !== shown) {
-        shown = rounded;
-        if (countEl) countEl.textContent = ("00" + rounded).slice(-3);
+    function resetCarveHold() {
+      if (holdTimer) {
+        window.clearTimeout(holdTimer);
+        holdTimer = 0;
       }
-      if (bar) bar.style.transform = "scaleX(" + (p / 100).toFixed(4) + ")";
+      if (carveFade) {
+        var fade = carveFade;
+        carveFade = null;
+        try { fade.cancel(); } catch (err) {}
+      }
+      root.classList.remove("is-stamped");
     }
 
-    function after(ms, fn) {
-      timers.push(window.setTimeout(fn, ms));
-    }
-
-    function restoreHash() {
-      var hash = window.location.hash;
-      if (!hash || hash.length < 2) return;
-      if (hash === "#cranes-on-sale") {
-        try { window.dispatchEvent(new Event("hashchange")); } catch (err) {}
+    function scheduleCarveHide(carve) {
+      if (holdTimer) {
+        window.clearTimeout(holdTimer);
+        holdTimer = 0;
+      }
+      if (!carve || typeof carve.animate !== "function") {
+        root.classList.remove("is-stamped");
         return;
       }
-      var id = hash.slice(1);
-      try { id = decodeURIComponent(id); } catch (err) {}
-      var target = document.getElementById(id);
-      if (target) target.scrollIntoView({ behavior: "auto", block: "start" });
-    }
-
-    function cleanup() {
-      if (finished) return;
-      finished = true;
-      timers.forEach(function (id) { window.clearTimeout(id); });
-      clearLoadingState();
-      loader.hidden = true;
-      if (loader.parentNode) loader.parentNode.removeChild(loader);
-      restoreHash();
-    }
-
-    function simpleExit() {
-      if (finished) return;
-      if (!canAnimate || !bg || !inner) { cleanup(); return; }
-      bg.animate(
-        [{ transform: "translateY(0)" }, { transform: "translateY(-100%)" }],
-        { duration: 620, delay: 10, easing: "cubic-bezier(0.76, 0, 0.24, 1)", fill: "both" }
-      );
-      inner.animate(
-        [{ opacity: 1, transform: "translateY(0)" }, { opacity: 0, transform: "translateY(-26px)" }],
-        { duration: 320, delay: 10, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "both" }
-      );
-      after(660, cleanup);
-    }
-
-    function homeExit() {
-      if (!canAnimate || !bg || !word || !carve) { simpleExit(); return; }
-      var src = word.getBoundingClientRect();
-      var dst = carve.getBoundingClientRect();
-      if (!src.width || !src.height || !dst.width || !dst.height) { simpleExit(); return; }
-
-      var scale = dst.width / src.width;
-      var dx = dst.left - src.left;
-      var dy = dst.top - src.top;
-      var tx = "translate(" + dx.toFixed(2) + "px, " + dy.toFixed(2) + "px) scale(" + scale.toFixed(4) + ")";
-
-      // Chrome leaves first; the ink sheet lifts from the bottom, revealing
-      // the hero while the wordmark winds up and slams into place.
-      [topBar, foot].forEach(function (el) {
-        if (!el) return;
-        el.animate(
-          [{ opacity: 1, transform: "translateY(0)" }, { opacity: 0, transform: "translateY(-12px)" }],
-          { duration: 240, delay: 10, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "both" }
+      holdTimer = window.setTimeout(function () {
+        holdTimer = 0;
+        if (!root.classList.contains("is-stamped") || root.classList.contains("is-loading")) return;
+        var fade = carve.animate(
+          [{ opacity: 1 }, { opacity: 0 }],
+          { duration: CARVE_FADE, easing: "cubic-bezier(0.22, 0.68, 0.16, 1)", fill: "forwards" }
         );
-      });
-      bg.animate(
-        [{ transform: "translateY(0)" }, { transform: "translateY(-100%)" }],
-        { duration: 660, delay: 10, easing: "cubic-bezier(0.76, 0, 0.24, 1)", fill: "both" }
-      );
+        carveFade = fade;
+        var done = function () {
+          if (carveFade !== fade) return;
+          carveFade = null;
+          root.classList.remove("is-stamped");
+          try { fade.cancel(); } catch (err) {}
+        };
+        if (fade.finished && fade.finished.then) fade.finished.then(done, function () {});
+        else fade.onfinish = done;
+      }, CARVE_HOLD);
+    }
 
-      var LAND_AT = 430;
-      var FLIGHT_DELAY = 30;
-      var FLIGHT_MS = 600;
-      var landOffset = (LAND_AT - FLIGHT_DELAY) / FLIGHT_MS;
-      var flight = word.animate([
-        { transform: "translate(0px, 0px) scale(1)", easing: "cubic-bezier(0.33, 1, 0.68, 1)" },
-        {
-          offset: 0.25,
-          transform: "translate(" + (dx * 0.12).toFixed(2) + "px, " + (dy * 0.12 - 16).toFixed(2) + "px) scale(" + (scale * 1.03).toFixed(4) + ")",
-          easing: "cubic-bezier(0.7, 0, 0.84, 0)"
-        },
-        { offset: landOffset, transform: tx },
-        { offset: 1, transform: tx }
-      ], { duration: FLIGHT_MS, delay: FLIGHT_DELAY, fill: "both" });
+    function setReplayEnabled(on) {
+      if (!replayBtn) return;
+      replayBtn.disabled = !on;
+      if (on) replayBtn.removeAttribute("aria-busy");
+      else replayBtn.setAttribute("aria-busy", "true");
+    }
 
-      var landed = false;
-      function land() {
-        if (landed || finished) return;
-        landed = true;
-        root.classList.add("is-stamped");
-        try { flight.cancel(); } catch (err) {}
-        word.style.visibility = "hidden";
+    function startLoader(loader, isReplay) {
+      introActive = true;
+      setReplayEnabled(false);
 
-        // Press down on landing, rebound, then let the shadow fade so the
-        // letters settle as clean cut-outs.
-        carve.animate([
-          {
-            transform: "translateY(3px) scale(0.99)",
-            textShadow: "0 10px 24px rgba(0, 0, 0, 0.42), 0 2px 4px rgba(0, 0, 0, 0.3)"
-          },
-          {
-            offset: 0.55,
-            transform: "translateY(0) scale(1.008)",
-            textShadow: "0 3px 8px rgba(0, 0, 0, 0.2)"
-          },
-          { transform: "translateY(0) scale(1)", textShadow: "0 0 0 rgba(0, 0, 0, 0)" }
-        ], { duration: 440, easing: "cubic-bezier(0.23, 1, 0.32, 1)" });
+      function clearLoadingState() {
+        window.__pfLoaderDone = true;
+        root.classList.remove("is-loading", "is-stamped");
+      }
 
-        if (wall) {
-          wall.animate([
-            { transform: "translateY(3px) scale(0.998)" },
-            { transform: "translateY(0) scale(1)" }
-          ], { duration: 360, easing: "cubic-bezier(0.23, 1, 0.32, 1)" });
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches && !isReplay) {
+        loader.hidden = true;
+        if (loader.parentNode) loader.parentNode.removeChild(loader);
+        clearLoadingState();
+        introActive = false;
+        setReplayEnabled(true);
+        return;
+      }
+
+      var isHome = !!document.body && document.body.getAttribute("data-page") === "home";
+      var bg = $(".page-loader__bg", loader);
+      var inner = $(".page-loader__inner", loader);
+      var topBar = $(".page-loader__top", loader);
+      var foot = $(".page-loader__foot", loader);
+      var word = $("[data-loader-word]", loader);
+      var countEl = $("[data-loader-count]", loader);
+      var bar = $("[data-loader-bar]", loader);
+      var carve = isHome ? $("[data-hero-carve]") : null;
+      var canAnimate = typeof loader.animate === "function";
+
+      var MIN_SHOW = 1800;
+      var COMPLETE_MS = 260;
+      var PRE_MS = MIN_SHOW - COMPLETE_MS;
+      var MAX_WAIT = 4200;
+      var start = now();
+      var ready = false;
+      var completeStart = 0;
+      var completeFrom = 0;
+      var shown = -1;
+      var exiting = false;
+      var finished = false;
+      var raf = 0;
+      var timers = [];
+
+      function now() {
+        return window.performance && performance.now ? performance.now() : Date.now();
+      }
+
+      function paint(p) {
+        p = Math.max(0, Math.min(100, p));
+        var rounded = Math.round(p);
+        if (rounded !== shown) {
+          shown = rounded;
+          if (countEl) countEl.textContent = ("00" + rounded).slice(-3);
+        }
+        if (bar) bar.style.transform = "scaleX(" + (p / 100).toFixed(4) + ")";
+      }
+
+      function after(ms, fn) {
+        timers.push(window.setTimeout(fn, ms));
+      }
+
+      function restoreHash() {
+        var hash = window.location.hash;
+        if (!hash || hash.length < 2) return;
+        if (hash === "#cranes-on-sale") {
+          try { window.dispatchEvent(new Event("hashchange")); } catch (err) {}
+          return;
+        }
+        var id = hash.slice(1);
+        try { id = decodeURIComponent(id); } catch (err) {}
+        var target = document.getElementById(id);
+        if (!target) return;
+        try {
+          target.scrollIntoView({ behavior: "instant", block: "start" });
+        } catch (err) {
+          target.scrollIntoView(true);
         }
       }
 
-      after(LAND_AT, land);
-      after(910, cleanup);
-    }
-
-    function exit() {
-      if (finished || exiting) return;
-      exiting = true;
-      window.cancelAnimationFrame(raf);
-      paint(100);
-      if (isHome && carve) homeExit();
-      else simpleExit();
-    }
-
-    function frame(ts) {
-      if (finished || exiting) return;
-      var elapsed = ts - start;
-      if (!completeStart) {
-        if (ready && elapsed >= PRE_MS) {
-          completeStart = ts;
-          completeFrom = Math.max(shown, 92);
-        } else if (elapsed < PRE_MS) {
-          var t = Math.max(elapsed, 0) / PRE_MS;
-          paint(92 * (1 - Math.pow(1 - t, 2.2)));
+      function cleanup() {
+        if (finished) return;
+        finished = true;
+        timers.forEach(function (id) { window.clearTimeout(id); });
+        window.__pfLoaderDone = true;
+        // Unlock the page and remove the loader, but keep the stamped carve on
+        // screen for its hold time; scheduleCarveHide fades it out afterwards.
+        var keepCarve = !!(isHome && carve && root.classList.contains("is-stamped"));
+        root.classList.remove("is-loading");
+        if (!keepCarve) root.classList.remove("is-stamped");
+        loader.hidden = true;
+        if (loader.parentNode) loader.parentNode.removeChild(loader);
+        if (isReplay) {
+          if (replayScrollBehavior !== null) {
+            root.style.scrollBehavior = replayScrollBehavior;
+            replayScrollBehavior = null;
+          }
         } else {
-          // Slow network: ease from 93 towards 97 while load/fonts settle.
-          var wait = elapsed - PRE_MS;
-          paint(93 + 4 * (1 - Math.exp(-wait / 900)));
+          restoreHash();
         }
-      } else {
-        var ct = Math.min((ts - completeStart) / COMPLETE_MS, 1);
-        paint(completeFrom + (100 - completeFrom) * (1 - Math.pow(1 - ct, 3)));
-        if (ct >= 1) { exit(); return; }
+        introActive = false;
+        setReplayEnabled(true);
+        if (keepCarve) scheduleCarveHide(carve);
       }
+
+      function simpleExit() {
+        if (finished) return;
+        if (!canAnimate || !bg || !inner) { cleanup(); return; }
+        bg.animate(
+          [{ transform: "translateY(0)" }, { transform: "translateY(-100%)" }],
+          { duration: 620, delay: 10, easing: "cubic-bezier(0.76, 0, 0.24, 1)", fill: "both" }
+        );
+        inner.animate(
+          [{ opacity: 1, transform: "translateY(0)" }, { opacity: 0, transform: "translateY(-26px)" }],
+          { duration: 320, delay: 10, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "both" }
+        );
+        after(660, cleanup);
+      }
+
+      function homeExit() {
+        if (!canAnimate || !bg || !word || !carve) { simpleExit(); return; }
+        var lines = $$(".wordmark__line", word);
+        var dstLines = $$(".wordmark__line", carve);
+        if (lines.length !== 2 || dstLines.length !== 2) { simpleExit(); return; }
+        var srcLines = lines.map(function (el) { return el.getBoundingClientRect(); });
+        var dstRects = dstLines.map(function (el) { return el.getBoundingClientRect(); });
+        if (!srcLines[0].width || !srcLines[0].height || !srcLines[1].width || !srcLines[1].height ||
+            !dstRects[0].width || !dstRects[0].height || !dstRects[1].width) {
+          simpleExit();
+          return;
+        }
+
+        // Both lines shrink by the exact line-height ratio (destination line /
+        // loader line, i.e. the font-size ratio). Line 1 tracks the carve's
+        // left edge and line 2 tracks its right edge, using the real carve line
+        // boxes as targets — so on the final keyframe each flying line box sits
+        // exactly where the carved line will be. The swap is position-identical.
+        var scale = dstRects[0].height / srcLines[0].height;
+        var moves = [
+          { tx: dstRects[0].left - srcLines[0].left, ty: dstRects[0].top - srcLines[0].top, origin: "left top" },
+          { tx: dstRects[1].right - srcLines[1].right, ty: dstRects[1].top - srcLines[1].top, origin: "right top" }
+        ];
+
+        // Chrome leaves first; the ink sheet lifts from the bottom, revealing
+        // the hero while the wordmark winds up and slams into place.
+        [topBar, foot].forEach(function (el) {
+          if (!el) return;
+          el.animate(
+            [{ opacity: 1, transform: "translateY(0)" }, { opacity: 0, transform: "translateY(-12px)" }],
+            { duration: 240, delay: 10, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "both" }
+          );
+        });
+        bg.animate(
+          [{ transform: "translateY(0)" }, { transform: "translateY(-100%)" }],
+          { duration: 660, delay: 10, easing: "cubic-bezier(0.76, 0, 0.24, 1)", fill: "both" }
+        );
+
+        var FLIGHT_DELAY = 30;
+        var FLIGHT_MS = 400;
+        var flights = lines.map(function (el, i) {
+          var m = moves[i];
+          el.style.transformOrigin = m.origin;
+          var wind = "translate(" + (m.tx * 0.12).toFixed(2) + "px, " + (m.ty * 0.12 - 16).toFixed(2) + "px) scale(" + (scale * 1.03).toFixed(4) + ")";
+          var landed = "translate(" + m.tx.toFixed(3) + "px, " + m.ty.toFixed(3) + "px) scale(" + scale.toFixed(5) + ")";
+          return el.animate([
+            { transform: "translate(0px, 0px) scale(1)", easing: "cubic-bezier(0.33, 1, 0.68, 1)" },
+            { offset: 0.32, transform: wind, easing: "cubic-bezier(0.7, 0, 0.84, 0)" },
+            { offset: 1, transform: landed }
+          ], { duration: FLIGHT_MS, delay: FLIGHT_DELAY, fill: "both" });
+        });
+
+        var landedAlready = false;
+        function land() {
+          if (landedAlready || finished) return;
+          landedAlready = true;
+          root.classList.add("is-stamped");
+          word.style.visibility = "hidden";
+          try { flights.forEach(function (a) { a.cancel(); }); } catch (err) {}
+
+          // The stamp is sold with a shadow that dissolves off the letters; the
+          // carved words themselves never move, scale or nudge, so their position
+          // after the swap is identical to the landing frame of the flying clone.
+          carve.animate([
+            { textShadow: "0 8px 22px rgba(0, 0, 0, 0.4), 0 2px 4px rgba(0, 0, 0, 0.28)" },
+            { offset: 0.5, textShadow: "0 3px 8px rgba(0, 0, 0, 0.16)" },
+            { textShadow: "0 0 0 rgba(0, 0, 0, 0)" }
+          ], { duration: 420, easing: "cubic-bezier(0.23, 1, 0.32, 1)" });
+        }
+
+        // Swap on the exact frame the flight finishes (the fallback timer covers
+        // browsers without Animation.finished or a cancelled promise).
+        if (typeof Promise === "function" && flights[0].finished && flights[0].finished.then) {
+          Promise.all(flights.map(function (a) { return a.finished; })).then(land, function () {});
+        }
+        after(FLIGHT_DELAY + FLIGHT_MS + 90, land);
+        after(910, cleanup);
+      }
+
+      function exit() {
+        if (finished || exiting) return;
+        exiting = true;
+        window.cancelAnimationFrame(raf);
+        paint(100);
+        if (isHome && carve) homeExit();
+        else simpleExit();
+      }
+
+      function frame(ts) {
+        if (finished || exiting) return;
+        var elapsed = ts - start;
+        if (!completeStart) {
+          if (ready && elapsed >= PRE_MS) {
+            completeStart = ts;
+            completeFrom = Math.max(shown, 92);
+          } else if (elapsed < PRE_MS) {
+            var t = Math.max(elapsed, 0) / PRE_MS;
+            paint(92 * (1 - Math.pow(1 - t, 2.2)));
+          } else {
+            // Slow network: ease from 93 towards 97 while load/fonts settle.
+            var wait = elapsed - PRE_MS;
+            paint(93 + 4 * (1 - Math.exp(-wait / 900)));
+          }
+        } else {
+          var ct = Math.min((ts - completeStart) / COMPLETE_MS, 1);
+          paint(completeFrom + (100 - completeFrom) * (1 - Math.pow(1 - ct, 3)));
+          if (ct >= 1) { exit(); return; }
+        }
+        raf = window.requestAnimationFrame(frame);
+      }
+
+      paint(0);
       raf = window.requestAnimationFrame(frame);
+
+      function markReady() { ready = true; }
+      if (typeof Promise === "function") {
+        var pageReady = new Promise(function (resolve) {
+          if (document.readyState === "complete") { resolve(); return; }
+          window.addEventListener("load", function () { resolve(); }, { once: true });
+          window.setTimeout(resolve, MAX_WAIT);
+        });
+        var fontsReady = (document.fonts && document.fonts.ready)
+          ? Promise.race([
+              document.fonts.ready.then(function () {}, function () {}),
+              new Promise(function (resolve) { window.setTimeout(resolve, MAX_WAIT); })
+            ])
+          : Promise.resolve();
+        Promise.all([pageReady, fontsReady]).then(markReady, markReady);
+      } else {
+        window.setTimeout(markReady, 600);
+      }
     }
 
-    paint(0);
-    raf = window.requestAnimationFrame(frame);
+    if (root.classList.contains("is-loading")) {
+      if (!existing) {
+        root.classList.remove("is-loading", "is-stamped");
+        window.__pfLoaderDone = true;
+      } else {
+        startLoader(existing, false);
+      }
+    } else if (existing && existing.parentNode) {
+      // Later page views skip the intro; keep the markup only for the replay
+      // button and drop the hidden node from the DOM.
+      existing.parentNode.removeChild(existing);
+    }
 
-    function markReady() { ready = true; }
-    if (typeof Promise === "function") {
-      var pageReady = new Promise(function (resolve) {
-        if (document.readyState === "complete") { resolve(); return; }
-        window.addEventListener("load", function () { resolve(); }, { once: true });
-        window.setTimeout(resolve, MAX_WAIT);
+    if (replayBtn) {
+      setReplayEnabled(true);
+      replayBtn.addEventListener("click", function () {
+        if (introActive || !loaderMarkup) return;
+        var holder = document.createElement("div");
+        holder.innerHTML = loaderMarkup;
+        var fresh = holder.firstElementChild;
+        if (!fresh) return;
+        var stale = $("#page-loader");
+        if (stale && stale.parentNode) stale.parentNode.removeChild(stale);
+
+        // Jump straight back to the hero before the curtain covers the page:
+        // smooth scrolling stays off until the replay cleans up.
+        replayScrollBehavior = root.style.scrollBehavior;
+        root.style.scrollBehavior = "auto";
+        try {
+          window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+        } catch (err) {
+          root.getBoundingClientRect();
+          window.scrollTo(0, 0);
+        }
+
+        document.body.appendChild(fresh);
+        resetCarveHold();
+        root.classList.add("is-loading");
+        startLoader(fresh, true);
       });
-      var fontsReady = (document.fonts && document.fonts.ready)
-        ? Promise.race([
-            document.fonts.ready.then(function () {}, function () {}),
-            new Promise(function (resolve) { window.setTimeout(resolve, MAX_WAIT); })
-          ])
-        : Promise.resolve();
-      Promise.all([pageReady, fontsReady]).then(markReady, markReady);
-    } else {
-      window.setTimeout(markReady, 600);
     }
   })();
 

@@ -948,7 +948,8 @@ h3 {
 /* ---------- Intro loader (first page view per tab only) ----------
    The inline head script adds html.is-loading on the first visit in a session;
    main.js counts assets, lifts the ink curtain and, on the home page, flies the
-   wordmark into the hero, where it stays carved out of the four photographs. */
+   wordmark into the hero, holds it carved out of the four photographs for a
+   few seconds, then fades it away. */
 html.is-loading {
   background: var(--charcoal);
   overflow: hidden;
@@ -1118,6 +1119,56 @@ html.is-loading .page-loader {
   }
 }
 
+/* Debug-only control on the home page: replays the loader + stamp on demand.
+   Sits like a small dark tag at the bottom-left of the viewport (inside the
+   white frame band under the hero at common desktop sizes). */
+.intro-replay {
+  position: fixed;
+  left: clamp(12px, 2vw, 24px);
+  bottom: clamp(10px, 1.6vh, 18px);
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  box-shadow: 0 8px 22px -10px rgba(19, 21, 24, 0.5);
+  opacity: 0.9;
+  transition: opacity 0.2s var(--ease), background-color 0.2s var(--ease),
+    border-color 0.2s var(--ease), transform 160ms var(--ease-out);
+}
+.intro-replay svg {
+  flex: none;
+  color: var(--accent-on-dark);
+  transition: transform 0.35s var(--ease-out);
+}
+.intro-replay:hover {
+  opacity: 1;
+  background: var(--charcoal-2);
+}
+.intro-replay:hover svg {
+  transform: rotate(-70deg);
+}
+.intro-replay:active {
+  transform: scale(0.97);
+}
+.intro-replay:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.intro-replay[disabled] {
+  opacity: 0;
+  pointer-events: none;
+}
+
 /* ---------- Hero: staggered four-photo wall with top/bottom captions ----------
    White frame on all four sides. "Metal / Scaffolding" sits above the two left
    scaffolding photos; the two right crane photos sit above "Crane / Dealer".
@@ -1271,26 +1322,28 @@ html.is-loading .page-loader {
   align-self: start;
   text-align: right;
 }
-/* Brand lockup carved out of the four photos (stamped in by the loader on a
-   first home visit; static on later visits and without JS). The white letters
-   sit above the photo wall's own stacking context, so a hovered photo still
-   pops underneath the cut-outs. The type is kept to 12cqw — about three
-   quarters of the frame width, so the photographs stay the hero — and yields
-   to the height between the two caption rows on short screens. */
+/* Brand lockup carved out of the four photos. It exists only for the intro:
+   main.js stamps it in on a first home visit (html.is-stamped), lets it rest
+   for a while, then fades it out; on later visits, without JS or with reduced
+   motion it never appears. The white letters sit above the photo wall's own
+   stacking context, so a hovered photo still pops underneath the cut-outs. The
+   type is kept to 12cqw — about three quarters of the frame width, so the
+   photographs stay the hero — and yields to the height between the two caption
+   rows on short screens. */
 .hero__carve {
   grid-area: 1 / 1;
   align-self: center;
   z-index: 3;
   pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
   color: var(--paper);
   font-size: min(12cqw, calc((max(100vh - var(--header-h), 420px) - 2 * var(--hero-pad) - 2 * var(--hero-caption-h) - 28px) / 1.64));
   font-size: min(12cqw, calc((max(100svh - var(--header-h), 420px) - 2 * var(--hero-pad) - 2 * var(--hero-caption-h) - 28px) / 1.64));
 }
-html.is-loading .hero__carve {
-  opacity: 0;
-}
-html.is-loading.is-stamped .hero__carve {
+html.is-stamped .hero__carve {
   opacity: 1;
+  visibility: visible;
 }
 @media (prefers-reduced-motion: no-preference) {
   .hero__h1 {
