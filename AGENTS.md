@@ -63,15 +63,17 @@
   stagger) to every `<section>` in `<main>` (except `.hero`) via `[data-anim]`
   / `.is-inview`. The trigger line is **3/4 of the way down the viewport**
   (`rootMargin: "0px 0px -25% 0px"`, threshold 0; the scroll fallback checks
-  `r.top < innerHeight * 0.75`) — the stat counters use the same line. Blocks
-  taller than two viewports get `data-anim="fade"` (opacity only, no rise) so
+  `r.top < innerHeight * 0.75`). Blocks taller than two viewports get
+  `data-anim="fade"` (opacity only, no rise) so
   in-page anchors inside them (e.g. Terms TOC) land accurately. Keep it
   progressive: visible without JS, disabled under `prefers-reduced-motion`, and
   covered by a debounced scroll fallback (no global timer, so every section
   still animates whenever it is reached).
 - Clients carousel (home, `section.trust` / `.trust__inner` / `.logo-carousel`):
-  sits **directly under the hero**, before the stats strip, as a **compact
-  horizontal band**: `.trust__inner` is a 5fr/9fr grid with `.trust__title`
+  sits **directly under the hero**, before Our Services, as a **compact
+  horizontal band** closed by a full-width 1px `--line` border-bottom (the old
+  stats strip below it was deleted — do not reintroduce it):
+  `.trust__inner` is a 5fr/9fr grid with `.trust__title`
   (eyebrow "Clients" + "Trusted by Hong Kong's construction leaders") on the
   **left of the carousel** and the logo strip on the right. There is **no
   description/intro copy** and **no Pause/Play button** (explicit client
@@ -165,11 +167,10 @@
   not bring back boxed cards, numbered kickers, arrow chips, bullet dashes,
   glow ellipses or a looping scroll button (AI template tells the client
   rejected). On the home page the order is Hero → Clients carousel ("Trusted
-  by Hong Kong's construction leaders") → Stats → Our Services (`#services-title`)
+  by Hong Kong's construction leaders") → Our Services (`#services-title`)
   → Featured Projects → Our Partners → Why Proficiency → Track record → CTA;
-  Our Services is the second `.section` content section, after the hero,
-  clients carousel and stats strip, and Featured Projects always follows it
-  directly.
+  Our Services is the second `.section` content section, directly after the
+  hero + clients carousel, and Featured Projects always follows it directly.
 - Design taste (Emil Kowalski — `emil-design-eng` + `choreograph`, installed at
   `~/.config/opencode/skills/`, source `github.com/emilkowalski/skills`, MIT):
   one entrance per container (the hero H1 rises once, 600 ms `--ease-out:
@@ -194,16 +195,25 @@
 - Palette: brighter orange theme — `--accent #ff7e29`, `--accent-soft #ff9a55`,
   `--accent-ink #c8470a`, `--accent-btn #ff8a3d` with dark `--on-accent`
   text on primary buttons (never white text on bright orange).
-- Home Featured Projects (`.proj--left` / `.proj--right`): two orange photo
-  boxes (Kai Tak Sports Park, City of Dreams) with a **single plain
-  `box-shadow`** — no `::before` slab or manual shadow shape. On desktop
-  (≥ 981 px) the left box has no frame on its left side and bleeds flush to the
-  left viewport edge (photo edge-to-edge); the bottom box mirrors it on the
-  right (caption right-aligned). Mobile/tablet keeps the framed card inside
-  the container. Each box slides in from its own side on reveal (`.js
-  .proj__box`, `--proj-slide`) driven by `.proj.is-inview`; `.projects-feature`
-  and `body` use `overflow-x: clip` so the slide and bleed never cause
-  horizontal scrolling.
+- Home Featured Projects (`.projects-feature` / `.proj-grid` / `.proj`):
+  rebuilt as a **two-column editorial spread** directly under Our Services —
+  the two projects (Kai Tak Sports Park, City of Dreams) sit side by side in
+  one grid row (`grid-template-columns: repeat(2, minmax(0, 1fr))`,
+  `column-gap: clamp(24px, 3.2vw, 48px)`, no row gap) so they read much closer
+  together (section ≈ 1350 px at 1440 vs 1663 px before). Each `.proj__box`
+  is a plain sharp-cornered figure with a 2px orange top rule and 12px top
+  padding — **no orange fill, rounded card, box-shadow, bleed, or per-card
+  slide-in** (the old `.proj--left`/`.proj--right` orange pop-out boxes are
+  gone). Photo frame `aspect-ratio: 16 / 10`, caption below in muted 13px,
+  then `.proj__content`: orange square `.crane-tag`, H3
+  `clamp(1.65rem, 2.7vw, 2.35rem)`, 16px paragraph, "What we provided" label
+  + hairline `.fact-list`. Hover zoom `scale(1.025)` is gated behind
+  `@media (hover: hover) and (pointer: fine)`; section load-in on
+  `.proj-grid` / `.proj-grid__foot` handles reveal. The shared "View the full
+  project gallery" link lives in `.proj-grid__foot` (right-aligned desktop,
+  left ≤ 720 px), not inside a card. ≤ 720 px stacks to one column with
+  `row-gap: clamp(34px, 6vw, 44px)`, full-width photos and left-aligned foot
+  link; 721–980 px stays two columns.
 - Navigation: fixed **top navigation bar** (`header.site-header`) with Home,
   About, Services (dropdown), Projects, Contact + "Request a quote"; scroll down
   30 px tucks it up slowly (0.8 s, `.is-away`), scroll up 30 px or near the top

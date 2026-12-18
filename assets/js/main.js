@@ -179,53 +179,6 @@
   /* ---------- Footer year ---------- */
   $$("[data-year]").forEach(function (el) { el.textContent = String(new Date().getFullYear()); });
 
-  /* ---------- Stats count-up ---------- */
-  var counters = $$("[data-count]");
-  if (counters.length) {
-    var runCounter = function (el) {
-      var target = parseFloat(el.getAttribute("data-count"));
-      var suffix = el.getAttribute("data-suffix") || "";
-      var prefix = el.getAttribute("data-prefix") || "";
-      var unit = el.getAttribute("data-unit") || "";
-      var unitClass = el.getAttribute("data-unit-class") || "";
-      var render = function (v) {
-        el.textContent = prefix + v + suffix;
-        if (unit) {
-          var u = document.createElement("span");
-          if (unitClass) u.className = unitClass;
-          u.textContent = unit;
-          el.appendChild(u);
-        }
-      };
-      if (reduceMotion || !("IntersectionObserver" in window)) { render(target); return; }
-      var start = null;
-      var dur = 1000;
-      var tick = function (ts) {
-        if (start === null) start = ts;
-        var p = Math.min((ts - start) / dur, 1);
-        var eased = 1 - Math.pow(1 - p, 3);
-        render(Math.round(target * eased));
-        if (p < 1) requestAnimationFrame(tick);
-        else render(target);
-      };
-      render(0);
-      requestAnimationFrame(tick);
-    };
-    if ("IntersectionObserver" in window) {
-      var cObs = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            runCounter(entry.target);
-            cObs.unobserve(entry.target);
-          }
-        });
-      }, { rootMargin: "0px 0px -25% 0px", threshold: 0 });
-      counters.forEach(function (el) { cObs.observe(el); });
-    } else {
-      counters.forEach(runCounter);
-    }
-  }
-
   /* ---------- Client logo carousel (home) ----------
      Duplicates the logo set for a seamless loop and starts the marquee.
      Hover (fine pointers) and off-screen state pause it; reduced motion or
