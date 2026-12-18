@@ -110,15 +110,17 @@
   five panels show full copy in equal columns. End with the `.svc-rail__foot`
   link to `services.html`. Do not bring back the old `.svc-index` list + side
   image panel. On the home page **Featured Projects (`.projects-feature`) must
-  always sit immediately after Our Services**. Home rail photos 01, 03, 04, 05
-  are Pexels-licensed **stock placeholders** (`service-metal-scaffolding.jpg`,
-  `service-ai-equipment.jpg`, `service-consultations.jpg`,
-  `service-custom-works.jpg`, 1800×1200 originals + 480w/800w/1200w variants,
-  credits in `docs/CONTENT-INVENTORY.md` §4.1c; panel 01 has
-  `.svc-panel--scaffolding` for `object-position: 56% 50%`); panel 02 keeps
-  `city-of-dreams-cranes.jpg`. The Services/About/Projects pages keep the
-  original project photos and captions. Swap the placeholders when real
-  service photography arrives.
+  always sit immediately after Our Services**. Home rail photo 01
+  (`service-metal-scaffolding.jpg`) is a **client-supplied 1800×1350 (4:3)
+  replacement** (480w/800w/1200w variants, `.svc-panel--scaffolding` →
+  `object-position: 26% 50%`; green-netted scaffold on the CLP Power Shatin
+  Centre; previously Pexels 11788353) and panel 02 keeps
+  `city-of-dreams-cranes.jpg`. Home photos 03, 04, 05 are Pexels-licensed
+  **stock placeholders** (`service-ai-equipment.jpg`,
+  `service-consultations.jpg`, `service-custom-works.jpg`, 1800×1200 originals
+  + 480w/800w/1200w variants, credits in `docs/CONTENT-INVENTORY.md` §4.1c).
+  The Services/About/Projects pages keep the original project photos and
+  captions. Swap the placeholders when real service photography arrives.
 - No sticky positioning anywhere: header, sub-nav, Why-Proficiency image and
   legal sidebar all scroll normally. The home hero
   is exactly the screen below the fixed navbar (`height: calc(100svh -
