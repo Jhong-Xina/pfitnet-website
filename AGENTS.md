@@ -44,19 +44,23 @@
 ## Project context
 
 - Static site for Proficiency (HK) Limited: hand-written HTML, one CSS file
-  (`assets/css/main.css`), one vanilla-JS file (`assets/js/main.js`). No build
+  (`assets/css/main.css`), two vanilla-JS files (`assets/js/i18n.js` for
+  theme + localisation and `assets/js/main.js` for interactions). No build
   step, no package manager, no framework.
 - Deploy target: Netlify via `netlify.toml` (publish directory `.`, legacy
   301 redirects, security headers + CSP, asset caching). The contact form uses
   Netlify Forms (`name="quote"`, `data-netlify="true"`) with an automatic
   mailto + WhatsApp fallback when the POST to `/` is not handled.
-- Fonts: only **Archivo** (self-hosted variable font). Do not reintroduce
-  Instrument Serif or any other display serif.
-- Backgrounds: every page and every section is white (`--paper`); separate
-  sections with spacing and 1px hairlines, not tinted/grey bands. Only the
-  footer is charcoal. Do not add borders/gridlines around the client logo
-  carousel. Keep the generous section rhythm (`--section-top` 60–108 px,
-  `--section-bottom` 76–132 px) so each section reads as its own block, and put
+- Fonts: only **Archivo** (self-hosted variable font) for Latin/numerals;
+  Chinese locales fall back to system CJK stacks via `html[data-lang]`. Do not
+  reintroduce Instrument Serif or any other display serif.
+- Backgrounds: every page and every section is paper (`--paper` white in light
+  mode; `html[data-theme="dark"]` overrides the token block to near-black paper
+  with off-white ink and `--accent-ink #ffa15f`); separate sections with spacing
+  and 1px hairlines, not tinted/grey bands. Only the footer is charcoal. Do not
+  add borders/gridlines around the client logo carousel. Keep the generous
+  section rhythm (`--section-top` 60–108 px, `--section-bottom` 76–132 px) so
+  each section reads as its own block, and put
   no `position: sticky` on content sections (the Services tab sidebar `.svc-tabs`
   is the only sticky element).
 - Motion: `main.js` adds a 1.2 s scroll-triggered load-in (no delay, no
@@ -252,11 +256,27 @@
   auto; margin: 0`), boxes stay framed inside the container, and the 36 px
   gap applies.
 - Navigation: fixed **top navigation bar** (`header.site-header`) with Home,
-  About, Services (dropdown), Projects, Contact + "Request a quote"; scroll down
-  30 px tucks it up slowly (0.8 s, `.is-away`), scroll up 30 px or near the top
-  brings it back; mobile shows brand + hamburger menu with Services sub-links.
-  Duplicated in every HTML file; keep desktop nav, mobile nav and
-  `aria-current="page"` in sync. On `services.html` the section tabs
+  About, Services (dropdown), Projects, Contact, a **light/dark toggle**
+  (`[data-theme-toggle]`) and a **language switcher** (`[data-lang-switch]`:
+  English · 繁體中文 · 简体中文) — the old "Request a quote" header CTA was
+  replaced by these controls; scroll down 30 px tucks it up slowly (0.8 s,
+  `.is-away`), scroll up 30 px or near the top brings it back; mobile (≤ 980 px)
+  shows brand + hamburger menu with Services sub-links and `[data-theme-toggle]`
+  / `[data-lang-option]` controls in `.mobile-controls`. Duplicated in every
+  HTML file; keep desktop nav, mobile nav and `aria-current="page"` in sync.
+- Theme & localisation: inline head script sets `html[data-theme]` (stored
+  `pf-theme`, else `prefers-color-scheme`) and `html[data-lang]` (stored
+  `pf-lang`) before first paint; `assets/js/i18n.js` (loaded before `main.js`)
+  holds the zh-HK / zh-CN dictionaries keyed by English source text, walks text
+  nodes + `alt`/`aria-label`/`placeholder`/`title`/`data-title`/`data-caption`,
+  updates `<title>`/meta description, exposes `window.PFI18N.t()` and
+  `.onChange()`. JS-owned dynamic regions use `data-i18n-skip` (gallery status,
+  lightbox title/caption/count, form status title/text); JS-rewritten control
+  labels use `data-i18n-dynamic`. Main pages + shared chrome are fully
+  translated; `legal.html` and `terms.html` keep `<main data-i18n-skip>` body
+  copy in English and show `[data-lang-note]` when Chinese is active. To add
+  copy, add the English string and its zh-HK/zh-CN entries to `i18n.js`.
+- Services page tabs: on `services.html` the section tabs
   (Scaffolding … FAQ) are a vertical sticky card sidebar (`.svc-tabs`) beside
   `.svc-content`; Cranes live inside it as sub-tabs under `#cranes`
   (`#crane-services` and `#crane-sale-panel`, hash `#cranes-on-sale`); there is no cranes.html or publications.html page —

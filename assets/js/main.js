@@ -8,6 +8,8 @@
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
   var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); };
+  var I18N = window.PFI18N || null;
+  var tr = function (key, vars) { return I18N ? I18N.t(key, vars) : key; };
 
   /* ---------- First-view intro loader (one page load per tab/session) ----------
      The inline head script adds html.is-loading and records "pf-loader-seen"
@@ -386,9 +388,13 @@
   var navToggle = $(".nav-toggle");
   var mobileNav = $("#mobile-nav");
   if (navToggle && mobileNav) {
+    var syncNavLabel = function () {
+      var open = navToggle.getAttribute("aria-expanded") === "true";
+      navToggle.setAttribute("aria-label", tr(open ? "Close menu" : "Open menu"));
+    };
     var setNav = function (open) {
       navToggle.setAttribute("aria-expanded", String(open));
-      navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      syncNavLabel();
       mobileNav.classList.toggle("is-open", open);
       document.body.classList.toggle("no-scroll", open);
       if (open) {
@@ -397,6 +403,7 @@
         if (first) first.focus();
       }
     };
+    if (I18N) I18N.onChange(syncNavLabel);
     navToggle.addEventListener("click", function () {
       setNav(navToggle.getAttribute("aria-expanded") !== "true");
     });
@@ -409,7 +416,7 @@
         setNav(false);
         navToggle.focus();
       } else if (e.key === "Tab") {
-        var focusables = $$(".site-header a, .site-header button, #mobile-nav a").filter(function (el) {
+        var focusables = $$(".site-header a, .site-header button, #mobile-nav a, #mobile-nav button").filter(function (el) {
           return el.getClientRects().length > 0;
         });
         if (!focusables.length) return;
@@ -689,7 +696,9 @@
     var gItems = $$(".g-item", gallery);
     var filterBtns = $$(".filter-btn");
     var status = $("[data-gallery-status]");
+    var galleryFilter = "all";
     var applyFilter = function (filter) {
+      galleryFilter = filter;
       var shown = 0;
       gItems.forEach(function (item) {
         var tags = (item.getAttribute("data-tags") || "").split(/\s+/);
@@ -701,14 +710,19 @@
         b.setAttribute("aria-pressed", String(b.getAttribute("data-filter") === filter));
       });
       if (status) {
-        var label = filter === "all" ? "All projects" : filter.charAt(0).toUpperCase() + filter.slice(1);
-        status.textContent = "Showing " + shown + " of " + gItems.length + " projects — " + label;
+        var label = filter === "all" ? tr("All projects") : tr(filter.charAt(0).toUpperCase() + filter.slice(1));
+        status.textContent = tr("Showing {shown} of {total} projects — {label}", {
+          shown: shown,
+          total: gItems.length,
+          label: label
+        });
       }
     };
     filterBtns.forEach(function (btn) {
       btn.addEventListener("click", function () { applyFilter(btn.getAttribute("data-filter")); });
     });
     applyFilter("all");
+    if (I18N) I18N.onChange(function () { applyFilter(galleryFilter); });
 
     /* Lightbox */
     var dialog = $("#lightbox");
@@ -762,6 +776,7 @@
       dialog.addEventListener("close", function () {
         document.body.classList.remove("no-scroll");
       });
+      if (I18N) I18N.onChange(function () { if (dialog.open) renderLb(); });
     }
   }
 
@@ -789,8 +804,8 @@
       }
       var msg = form.elements.message;
       if (crane && msg) {
-        if (!msg.value.trim()) msg.value = "Enquiry about: " + crane + "\n\n";
-        form.elements.topic.value = "Crane enquiry — " + crane;
+        if (!msg.value.trim()) msg.value = tr("Enquiry about: {crane}", { crane: crane }) + "\n\n";
+        form.elements.topic.value = tr("Crane enquiry — {crane}", { crane: crane });
         if (svc === null) form.elements.service.value = "crane-sales";
       }
       if (params.get("message") && msg && !crane) msg.value = params.get("message");
@@ -838,45 +853,54 @@
     var buildMessage = function () {
       var e = form.elements;
       var lines = [];
-      lines.push("Name: " + e.name.value.trim());
-      if (e.company.value.trim()) lines.push("Company: " + e.company.value.trim());
-      lines.push("Email: " + e.email.value.trim());
-      if (e.phone.value.trim()) lines.push("Phone: " + e.phone.value.trim());
-      lines.push("Service needed: " + (e.service.options[e.service.selectedIndex] ? e.service.options[e.service.selectedIndex].text : e.service.value));
-      if (e.topic && e.topic.value.trim()) lines.push("Subject: " + e.topic.value.trim());
-      if (e.location.value.trim()) lines.push("Project location: " + e.location.value.trim());
-      if (e.timeline.value) lines.push("Required on site: " + e.timeline.options[e.timeline.selectedIndex].text);
+      lines.push(tr("Name:") + " " + e.name.value.trim());
+      if (e.company.value.trim()) lines.push(tr("Company:") + " " + e.company.value.trim());
+      lines.push(tr("Email:") + " " + e.email.value.trim());
+      if (e.phone.value.trim()) lines.push(tr("Phone:") + " " + e.phone.value.trim());
+      lines.push(tr("Service needed:") + " " + (e.service.options[e.service.selectedIndex] ? e.service.options[e.service.selectedIndex].text : e.service.value));
+      if (e.topic && e.topic.value.trim()) lines.push(tr("Subject:") + " " + e.topic.value.trim());
+      if (e.location.value.trim()) lines.push(tr("Project location:") + " " + e.location.value.trim());
+      if (e.timeline.value) lines.push(tr("Required on site:") + " " + e.timeline.options[e.timeline.selectedIndex].text);
       lines.push("");
-      lines.push("Message:");
+      lines.push(tr("Message:"));
       lines.push(e.message.value.trim());
       lines.push("");
-      lines.push("— Sent from pfitnet.com contact form");
+      lines.push(tr("— Sent from pfitnet.com contact form"));
       return lines.join("\n");
     };
 
     var sending = false;
+    var lastStatus = null;
 
-    var showStatus = function (title, text, mailHref, waHref, waLabel) {
-      if (statusTitle && title) statusTitle.textContent = title;
-      if (statusText) statusText.textContent = text;
+    var renderStatus = function () {
+      if (!lastStatus) return;
+      var s = lastStatus;
+      if (statusTitle) statusTitle.textContent = tr(s.titleKey, s.titleVars);
+      if (statusText) statusText.textContent = s.textKey ? tr(s.textKey, s.textVars) : "";
       if (openMail) {
-        if (mailHref) {
-          openMail.href = mailHref;
+        if (s.mailHref) {
+          openMail.href = s.mailHref;
           openMail.hidden = false;
         } else {
           openMail.hidden = true;
         }
       }
       if (waLink) {
-        if (waHref) waLink.href = waHref;
-        if (waLabel) waLink.textContent = waLabel;
+        if (s.waHref) waLink.href = s.waHref;
+        if (s.waKey) waLink.textContent = tr(s.waKey);
       }
+    };
+
+    var showStatus = function (spec) {
+      lastStatus = spec;
+      renderStatus();
       if (statusBox) {
         statusBox.hidden = false;
         statusBox.focus({ preventScroll: true });
         statusBox.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
       }
     };
+    if (I18N) I18N.onChange(function () { renderStatus(); });
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -892,10 +916,10 @@
       }
       var data = form.elements;
       var firstName = data.name.value.trim().split(/\s+/)[0];
-      var subject = "[Quotation request] " + (data.topic && data.topic.value.trim() ? data.topic.value.trim() : data.service.options[data.service.selectedIndex].text) + " — " + data.name.value.trim();
+      var subject = tr("[Quotation request]") + " " + (data.topic && data.topic.value.trim() ? data.topic.value.trim() : data.service.options[data.service.selectedIndex].text) + " — " + data.name.value.trim();
       var body = buildMessage();
       var mailto = "mailto:" + TO + "?cc=" + encodeURIComponent(CC) + "&subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-      var wa = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("Hello Proficiency (HK) Ltd.,\n\n" + body);
+      var wa = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(tr("Hello Proficiency (HK) Ltd.,") + "\n\n" + body);
       var btnHtml = submitBtn ? submitBtn.innerHTML : "";
       if (statusBox) statusBox.hidden = true;
 
@@ -904,7 +928,7 @@
         if (!submitBtn) return;
         submitBtn.disabled = on;
         if (on) {
-          submitBtn.textContent = "Sending enquiry…";
+          submitBtn.textContent = tr("Sending enquiry…");
         } else {
           submitBtn.innerHTML = btnHtml;
         }
@@ -915,12 +939,15 @@
          or a network failure. */
       var fallbackToEmail = function () {
         setSending(false);
-        showStatus(
-          "Your enquiry is ready to send",
-          "Your email app should now open with your enquiry ready to send to " + TO + " (cc " + CC + "). If nothing opened, use the buttons below.",
-          mailto, wa, "Send via WhatsApp"
-        );
-        if (submitBtn) submitBtn.textContent = "Enquiry prepared — send it from your email app";
+        showStatus({
+          titleKey: "Your enquiry is ready to send",
+          textKey: "Your email app should now open with your enquiry ready to send to {to} (cc {cc}). If nothing opened, use the buttons below.",
+          textVars: { to: TO, cc: CC },
+          mailHref: mailto,
+          waHref: wa,
+          waKey: "Send via WhatsApp"
+        });
+        if (submitBtn) submitBtn.textContent = tr("Enquiry prepared — send it from your email app");
         window.location.href = mailto;
       };
 
@@ -942,11 +969,17 @@
       }).then(function (res) {
         if (!res.ok) throw new Error("Form endpoint returned " + res.status);
         setSending(false);
-        showStatus(
-          "Enquiry sent — thank you" + (firstName ? ", " + firstName : "") + ".",
-          "We have received your enquiry and will respond within 24 hours. For anything urgent, call +852 2660 6547 or message us on WhatsApp.",
-          null, wa, "Chat on WhatsApp"
-        );
+        var titleSpec = firstName
+          ? { titleKey: "Enquiry sent — thank you, {name}.", titleVars: { name: firstName } }
+          : { titleKey: "Enquiry sent — thank you." };
+        showStatus({
+          titleKey: titleSpec.titleKey,
+          titleVars: titleSpec.titleVars,
+          textKey: "We have received your enquiry and will respond within 24 hours. For anything urgent, call +852 2660 6547 or message us on WhatsApp.",
+          mailHref: null,
+          waHref: wa,
+          waKey: "Chat on WhatsApp"
+        });
         form.reset();
         Object.keys(fields).forEach(function (key) { showError(key, false); });
       }).catch(function () {
@@ -956,7 +989,7 @@
   }
 
   /* ---------- Cranes sub-tabs (services page) ---------- */
-  var tablist = $('[role="tablist"][aria-label="Cranes"]');
+  var tablist = $('.cranes-block [role="tablist"]');
   if (tablist) {
     var tabs = $$('[role="tab"]', tablist);
     var tabPanels = tabs.map(function (t) { return document.getElementById(t.getAttribute("aria-controls")); });
@@ -1041,7 +1074,7 @@
       if (!frame) return;
       var iframe = document.createElement("iframe");
       iframe.src = btn.getAttribute("data-src") || "";
-      iframe.title = btn.getAttribute("data-title") || "Map";
+      iframe.title = btn.getAttribute("data-title") || tr("Map");
       iframe.loading = "lazy";
       iframe.setAttribute("referrerpolicy", "no-referrer-when-downgrade");
       iframe.setAttribute("allowfullscreen", "");

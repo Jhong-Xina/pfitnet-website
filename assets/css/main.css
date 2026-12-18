@@ -36,6 +36,12 @@
   --charcoal: #16181b;
   --charcoal-2: #1f2226;
   --danger: #b42318;
+  --on-ink: #ffffff;
+  --input-placeholder: #7b8189;
+  --input-hover: #a9a69e;
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23131518' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  --menu-shadow: 0 22px 44px -16px rgba(19, 21, 24, 0.22);
+  --proj-shadow: 0 24px 50px -14px rgba(19, 21, 24, 0.4);
 
   --font-sans: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
 
@@ -46,6 +52,87 @@
   --section-bottom: clamp(76px, 9vw, 132px);
   --ease: cubic-bezier(0.22, 0.68, 0.16, 1);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+  color-scheme: light;
+}
+
+/* ---------- Dark theme tokens (html[data-theme="dark"]) ----------
+   Same editorial system inverted: near-black paper, warm off-white ink,
+   slightly brighter orange for text accents. Swapped instantly (no colour
+   transitions) so the toggle feels crisp. */
+html[data-theme="dark"] {
+  --paper: #0e1013;
+  --surface: #16191d;
+  --surface-2: #1e2228;
+  --ink: #f2f3f5;
+  --body: #c2c7ce;
+  --muted: #939aa3;
+  --line: #262a31;
+  --line-2: #3b414a;
+  --accent: #ff8a3d;
+  --accent-soft: #ffa368;
+  --accent-ink: #ffa15f;
+  --accent-btn: #ff8a3d;
+  --accent-btn-h: #ff9a55;
+  --accent-on-dark: #ff9a5c;
+  --on-accent: #1a1208;
+  --charcoal: #080a0c;
+  --charcoal-2: #14171b;
+  --danger: #ff7b6e;
+  --on-ink: #0e1013;
+  --input-placeholder: #7e858e;
+  --input-hover: #5d646d;
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23f2f3f5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  --menu-shadow: 0 22px 44px -16px rgba(0, 0, 0, 0.62);
+  --proj-shadow: 0 24px 50px -14px rgba(0, 0, 0, 0.68);
+
+  color-scheme: dark;
+}
+
+/* ---------- Chinese type stacks (html[data-lang]) ----------
+   Archivo covers Latin and numerals; CJK glyphs fall through to the platform
+   sans for the chosen Chinese locale. Headings relax the tight Latin tracking
+   and line-height so dense CJK characters breathe. */
+html[data-lang="zh-HK"] {
+  --font-sans: "Archivo", "PingFang HK", "PingFang TC", "Noto Sans CJK HK", "Noto Sans HK", "Microsoft JhengHei", "Heiti TC", sans-serif;
+}
+html[data-lang="zh-CN"] {
+  --font-sans: "Archivo", "PingFang SC", "Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", "Heiti SC", sans-serif;
+}
+html[data-lang="zh-HK"] body,
+html[data-lang="zh-CN"] body {
+  line-height: 1.72;
+}
+html[data-lang="zh-HK"] h1,
+html[data-lang="zh-HK"] h2,
+html[data-lang="zh-HK"] h3,
+html[data-lang="zh-HK"] h4,
+html[data-lang="zh-CN"] h1,
+html[data-lang="zh-CN"] h2,
+html[data-lang="zh-CN"] h3,
+html[data-lang="zh-CN"] h4 {
+  letter-spacing: 0;
+}
+html[data-lang="zh-HK"] .display,
+html[data-lang="zh-HK"] h1,
+html[data-lang="zh-CN"] .display,
+html[data-lang="zh-CN"] h1 {
+  line-height: 1.14;
+  font-stretch: 100%;
+}
+html[data-lang="zh-HK"] h2,
+html[data-lang="zh-CN"] h2 {
+  line-height: 1.2;
+  font-stretch: 100%;
+}
+html[data-lang="zh-HK"] .hero,
+html[data-lang="zh-CN"] .hero {
+  --hero-caption-lh: 1.06;
+}
+html[data-lang="zh-HK"] .hero__word,
+html[data-lang="zh-CN"] .hero__word {
+  letter-spacing: 0;
+  font-stretch: 100%;
 }
 
 /* ---------- Reset / base ---------- */
@@ -252,7 +339,7 @@ h3 {
   top: -100px;
   z-index: 300;
   background: var(--ink);
-  color: #fff;
+  color: var(--on-ink);
   padding: 12px 18px;
   font-size: 14px;
   font-weight: 600;
@@ -350,7 +437,7 @@ h3 {
 }
 .btn--ghost:hover {
   background: var(--ink);
-  color: #fff;
+  color: var(--on-ink);
 }
 .btn--ghost-light {
   border-color: rgba(255, 255, 255, 0.55);
@@ -536,7 +623,7 @@ h3 {
   padding: 10px;
   background: var(--paper);
   border: 1px solid var(--line);
-  box-shadow: 0 22px 44px -16px rgba(19, 21, 24, 0.22);
+  box-shadow: var(--menu-shadow);
   opacity: 0;
   visibility: hidden;
   transform: translateY(-6px);
@@ -608,6 +695,154 @@ h3 {
   gap: 14px;
   flex: none;
 }
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.theme-toggle,
+.lang-switch__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  border: 1px solid var(--line-2);
+  border-radius: 2px;
+  background: var(--paper);
+  color: var(--ink);
+  transition: border-color 0.18s var(--ease), color 0.18s var(--ease),
+    background-color 0.18s var(--ease), transform 160ms var(--ease-out);
+}
+.theme-toggle {
+  width: 40px;
+  padding: 0;
+}
+.theme-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+.theme-toggle__sun {
+  display: none;
+}
+html[data-theme="dark"] .theme-toggle__moon {
+  display: none;
+}
+html[data-theme="dark"] .theme-toggle__sun {
+  display: block;
+}
+@media (hover: hover) and (pointer: fine) {
+  .theme-toggle:hover,
+  .lang-switch__btn:hover {
+    border-color: var(--ink);
+  }
+  .theme-toggle:hover {
+    color: var(--accent-ink);
+  }
+}
+.theme-toggle:active,
+.lang-switch__btn:active {
+  transform: scale(0.96);
+}
+.lang-switch {
+  position: relative;
+}
+.lang-switch__btn {
+  gap: 7px;
+  padding: 0 9px 0 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+.lang-switch__btn > svg:first-child {
+  flex: none;
+  color: var(--muted);
+  transition: color 0.18s var(--ease);
+}
+.lang-switch__btn:hover > svg:first-child,
+.lang-switch.is-open .lang-switch__btn > svg:first-child {
+  color: var(--accent-ink);
+}
+.lang-switch__code {
+  min-width: 2.2em;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.lang-switch__chevron {
+  flex: none;
+  color: var(--muted);
+  transition: transform 0.24s var(--ease), color 0.18s var(--ease);
+}
+.lang-switch.is-open .lang-switch__btn {
+  border-color: var(--ink);
+}
+.lang-switch.is-open .lang-switch__chevron {
+  transform: rotate(180deg);
+}
+.lang-switch__menu {
+  position: absolute;
+  top: calc(100% + 14px);
+  right: 0;
+  z-index: 130;
+  min-width: 196px;
+  padding: 8px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: var(--menu-shadow);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity 0.2s var(--ease), transform 0.2s var(--ease), visibility 0s linear 0.2s;
+}
+.lang-switch__menu::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -16px;
+  height: 16px;
+}
+.lang-switch.is-open .lang-switch__menu {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
+}
+.lang-switch__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  padding: 6px 10px;
+  min-height: 38px;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  transition: background-color 0.18s var(--ease), color 0.18s var(--ease);
+}
+.lang-switch__item svg {
+  flex: none;
+  color: var(--accent-ink);
+  opacity: 0;
+  transition: opacity 0.16s var(--ease);
+}
+.lang-switch__item[aria-checked="true"] {
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+.lang-switch__item[aria-checked="true"] svg {
+  opacity: 1;
+}
+.lang-switch__item:hover,
+.lang-switch__item:focus-visible {
+  background: var(--surface);
+  color: var(--accent-ink);
+}
 .nav-toggle {
   display: none;
   position: relative;
@@ -648,7 +883,7 @@ h3 {
   border-color: var(--ink);
 }
 .nav-toggle[aria-expanded="true"] span {
-  background: #fff;
+  background: var(--on-ink);
 }
 .nav-toggle[aria-expanded="true"] span:nth-child(1) {
   transform: translateY(6px) rotate(45deg);
@@ -846,9 +1081,87 @@ h3 {
 .mobile-nav__foot :focus-visible {
   outline-color: #fff;
 }
-.mobile-nav__cta {
+.mobile-controls {
+  display: grid;
+  gap: 14px;
   width: 100%;
-  padding: 15px 20px;
+  align-content: center;
+}
+.mobile-controls__group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+.mobile-controls__label {
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #9aa0a8;
+}
+.mobile-theme {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 2px;
+  background: transparent;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  transition: border-color 0.18s var(--ease), color 0.18s var(--ease),
+    background-color 0.18s var(--ease), transform 160ms var(--ease-out);
+}
+.mobile-theme svg {
+  flex: none;
+  color: var(--accent-on-dark);
+}
+@media (hover: hover) and (pointer: fine) {
+  .mobile-theme:hover {
+    border-color: #fff;
+  }
+}
+.mobile-theme:active {
+  transform: scale(0.96);
+}
+.mobile-lang {
+  display: inline-flex;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.mobile-lang__btn {
+  min-height: 36px;
+  padding: 0 11px;
+  border: 0;
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+  background: transparent;
+  color: #c9cdd2;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color 0.18s var(--ease), color 0.18s var(--ease);
+}
+.mobile-lang__btn:first-child {
+  border-left: 0;
+}
+.mobile-lang__btn[aria-pressed="true"] {
+  background: #fff;
+  color: var(--charcoal);
+  font-weight: 600;
+}
+@media (hover: hover) and (pointer: fine) {
+  .mobile-lang__btn:not([aria-pressed="true"]):hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+  }
 }
 .mobile-nav__note {
   padding-top: 13px;
@@ -871,9 +1184,10 @@ h3 {
     max-width: 380px;
     gap: 8px 24px;
   }
-  .mobile-nav__cta {
+  .mobile-controls {
     width: auto;
-    min-width: 230px;
+    min-width: 0;
+    gap: 10px;
   }
   .mobile-nav__note {
     grid-column: 1 / -1;
@@ -1132,9 +1446,9 @@ html.is-loading .page-loader {
   gap: 7px;
   height: 32px;
   padding: 0 12px;
-  border: 1px solid var(--ink);
+  border: 1px solid #131518;
   border-radius: 2px;
-  background: var(--ink);
+  background: #131518;
   color: #fff;
   font-size: 12px;
   font-weight: 600;
@@ -1152,7 +1466,7 @@ html.is-loading .page-loader {
 }
 .intro-replay:hover {
   opacity: 1;
-  background: var(--charcoal-2);
+  background: #1f2226;
 }
 .intro-replay:hover svg {
   transform: rotate(-70deg);
@@ -1337,7 +1651,7 @@ html.is-loading .page-loader {
   pointer-events: none;
   opacity: 0;
   visibility: hidden;
-  color: var(--paper);
+  color: #fff;
   font-size: min(12cqw, calc((max(100vh - var(--header-h), 420px) - 2 * var(--hero-pad) - 2 * var(--hero-caption-h) - 28px) / 1.64));
   font-size: min(12cqw, calc((max(100svh - var(--header-h), 420px) - 2 * var(--hero-pad) - 2 * var(--hero-caption-h) - 28px) / 1.64));
 }
@@ -2067,7 +2381,7 @@ html.is-stamped .hero__carve {
   padding: clamp(14px, 1.5vw, 22px) clamp(14px, 1.5vw, 22px) clamp(12px, 1.3vw, 18px);
   background: var(--accent);
   border-radius: 6px;
-  box-shadow: 0 24px 50px -14px rgba(19, 21, 24, 0.4);
+  box-shadow: var(--proj-shadow);
 }
 .proj--left .proj__box {
   grid-column: 1 / 8;
@@ -3071,10 +3385,11 @@ html.is-stamped .hero__carve {
 .filter-btn[aria-pressed="true"] {
   background: var(--ink);
   border-color: var(--ink);
-  color: #fff;
+  color: var(--on-ink);
 }
 .filter-btn[aria-pressed="true"] .count {
-  color: rgba(255, 255, 255, 0.65);
+  color: var(--on-ink);
+  opacity: 0.65;
 }
 .gallery-status {
   margin-top: 22px;
@@ -3411,19 +3726,19 @@ html.is-stamped .hero__carve {
   resize: vertical;
 }
 .field select {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23131518' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-image: var(--select-arrow);
   background-repeat: no-repeat;
   background-position: right 14px center;
   padding-right: 40px;
 }
 .field input::placeholder,
 .field textarea::placeholder {
-  color: #7b8189;
+  color: var(--input-placeholder);
 }
 .field input:hover,
 .field select:hover,
 .field textarea:hover {
-  border-color: #a9a69e;
+  border-color: var(--input-hover);
 }
 .field input:focus,
 .field select:focus,
@@ -3709,6 +4024,17 @@ html.is-stamped .hero__carve {
   font-size: 14px;
   color: var(--muted);
 }
+.legal-lang-note {
+  width: min(100% - 2 * var(--gutter), var(--container));
+  margin: 20px auto 0;
+  padding: 12px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--body);
+}
 .terms-meta {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -3879,6 +4205,44 @@ html.is-stamped .hero__carve {
   margin-top: 30px;
 }
 
+/* ---------- Dark theme: media, logos, cards ----------
+   Logos are dark artwork on transparent PNGs, so the dark theme lightens them
+   (client logos become light greyscale marks; partner logos keep their hues via
+   a 180° hue rotation after inversion). Brand mark and maps follow suit. */
+html[data-theme="dark"] .brand__mark {
+  filter: invert(1);
+}
+html[data-theme="dark"] .logo-carousel__cell img {
+  filter: grayscale(1) invert(1);
+  opacity: 0.68;
+}
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="dark"] .logo-carousel__cell:hover img {
+    filter: grayscale(1) invert(1);
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+/* Wolffkran's logo is a red plate with white type, so it stays as-is on dark;
+   SCAFOM-RUX's dark navy wordmark flips to clean white for legibility. */
+html[data-theme="dark"] .agency-card__logo--scafom img {
+  filter: brightness(0) invert(1);
+  opacity: 0.9;
+}
+html[data-theme="dark"] .map-card iframe {
+  filter: grayscale(1) invert(0.92) hue-rotate(180deg) contrast(0.95);
+}
+html[data-theme="dark"] .map-card:hover iframe,
+html[data-theme="dark"] .map-card:focus-within iframe {
+  filter: invert(0.92) hue-rotate(180deg) contrast(0.95);
+}
+html[data-theme="dark"] .quote-form,
+html[data-theme="dark"] .legal-aside,
+html[data-theme="dark"] .form-status,
+html[data-theme="dark"] .pull-note {
+  background: var(--surface);
+}
+
 /* ---------- Section load-in on scroll (progressive enhancement) ----------
    main.js marks the content blocks of each <section> with [data-anim] and
    staggers them with --anim-i. Without JS, or with reduced motion, everything
@@ -3977,6 +4341,9 @@ html.is-stamped .hero__carve {
     transform: scale(1.12);
   }
   .svc-tab.is-active::before {
+    display: none;
+  }
+  .header-controls {
     display: none;
   }
   .nav-toggle {
