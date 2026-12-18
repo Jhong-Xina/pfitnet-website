@@ -24,8 +24,12 @@
   `https://htmlpreview.github.io/?https://github.com/Jhong-Xina/pfitnet-website/blob/preview/rebuild-v2/index.html`
   Verify the link resolves and serves the pushed commit before reporting it
   (replace the branch in the URL if a different preview branch was used).
-  Include any verified hosted Netlify preview URL too when available; local
-  fallback: `python3 -m http.server 8080` → http://localhost:8080.
+  The raw GitHub CDN caches branches for up to ~5 minutes, so verify with and
+  also include the commit-pinned link
+  `https://htmlpreview.github.io/?https://github.com/Jhong-Xina/pfitnet-website/blob/<short-sha>/index.html`
+  when the branch cache is still stale. Include any verified hosted Netlify
+  preview URL too when available; local fallback:
+  `python3 -m http.server 8080` → http://localhost:8080.
 - **No-Netlify guardrails:** keep Netlify production branch = `main`, branch
   deploys = None and deploy previews = Off; `netlify.toml` skips docs-only
   commits via `build.ignore`. GitHub Pages only serves `main`, so the raw
@@ -78,12 +82,11 @@
 - No sticky positioning anywhere: header, sub-nav, services photo panel,
   Why-Proficiency image and legal sidebar all scroll normally. The home hero
   is exactly the screen below the fixed navbar (`height: calc(100svh -
-  var(--header-h))`, overflow hidden) and is a **four-photo vertical wall
-  over a typographic caption rail** (client sketch concept, rounds 15–17;
-  tested by `test_round12.js`): four equal tall portrait photographs in one
-  4-column grid inside a **white frame** on the left, right and bottom
-  (`--hero-pad: clamp(28px, 4vw, 56px)`; `padding: 0 var(--hero-pad)
-  var(--hero-pad)` → 56 px sides at 1440, 28 px on phones) with the **same
+  var(--header-h))`, overflow hidden) and is a **staggered four-photo wall
+  with top-left and bottom-right captions** (client sketch concept, rounds
+  15–18): four equal tall portrait photographs inside a **white frame on all
+  four sides** (`--hero-pad: clamp(28px, 4vw, 56px)`; `padding: var(--hero-pad)`
+  → 56 px top/right/bottom/left at 1440, 28 px on phones) with the **same
   larger gap between every photo** (`--hero-gap: clamp(8px, 1.4vw, 22px)` →
   20 px at 1440). Photos 1–2 `hero-tall-scaffold-1.jpg` +
   `hero-tall-scaffold-2.jpg` → `services.html#scaffolding`; photos 3–4
@@ -91,25 +94,38 @@
   — native 2:3 portrait stock photographs (1000×1500 + 480w/800w `srcset`
   variants, Pexels License; credits and source URLs in
   `docs/CONTENT-INVENTORY.md` §4.1b). The hero contains **nothing else**
-  except the wall and the H1 caption rail below it (no CTA, lede, proof line,
-  partner marks, meta, image caption or scroll cue). `.hero` is a two-row
-  grid (`grid-template-rows: minmax(0, 1fr) auto`, `row-gap: clamp(14px,
-  2.2vh, 24px)`) so the wall takes the remaining height and `.hero__h1` sits
-  in flow under the photos inside the white frame. `.hero__h1` uses the same
-  4-column grid + gap and shows only **Metal / Scaffolding** (left half,
-  columns 1–2, flush left to the frame) and **Crane / Dealer** (right half,
-  columns 3–4, flush right to the frame), each stacked on **two lines** with
-  `<br>` (`Metal <br>Scaffolding`, `Crane <br>Dealer` — keep the space before
-  `<br>` so `textContent` still reads "Metal Scaffolding" / "Crane Dealer") —
-  ink `--ink` on the white paper band, weight 800, `font-stretch: 122%`,
-  `letter-spacing: -0.035em`, `line-height: 0.9`,
-  `clamp(1.45rem, 3.8vw, 3.5rem)` desktop/tablet (54.7 px at 1440); phones
-  switch to `font-stretch: 106%` and `clamp(1.25rem, 5.95vw, 1.45rem)`
-  (23.2 px at 390) so "Scaffolding" always fits its half; no text-shadow,
-  panel, glow or gradient. Keep the full client-specified H1 text: `<span
-  class="sr-only">Professional </span>` and `<span class="sr-only"> Sale &amp;
-  Rental and </span>` flank the two strongs so `textContent` stays
-  "Professional Metal Scaffolding Sale & Rental and Crane Dealer".
+  except the wall and the H1 (no CTA, lede, proof line, partner marks, meta,
+  image caption or scroll cue). Layout: `.hero__wall` and `.hero__h1` are
+  stacked in the same single `.hero` grid cell (`grid-area: 1 / 1`), each an
+  identical 4-column × 3-row grid:
+  `grid-template-rows: var(--hero-caption-h) minmax(0, 1fr) var(--hero-caption-h)`,
+  `column-gap: var(--hero-gap)`, `row-gap: clamp(14px, 2.2vh, 24px)`, with
+  `--hero-caption-size: clamp(2.5rem, 6.1vw, 6.25rem)`,
+  `--hero-caption-lh: 0.86`,
+  `--hero-caption-h: calc(var(--hero-caption-size) * var(--hero-caption-lh) * 2)`
+  (87.8 px type / 151 px caption row at 1440; 100 px max at 1920).
+  Scaffolding photos (`--scaf1`, `--scaf2`) occupy columns 1–2 and span rows
+  2–3 (starting **below** the left caption); crane photos (`--crane1`,
+  `--crane2`) occupy columns 3–4 and span rows 1–2 (starting at the top of
+  the frame, **above** the right caption). All four photos end up the same
+  height (inner height − caption row − row gap: 541 px at 1440×900), with
+  the left pair offset down by one caption row + gap. `.hero__h1`
+  (`pointer-events: none`, `z-index: 5`) shows only **Metal / Scaffolding**
+  above the two left photos (row 1, columns 1–2, `text-align: left`, flush
+  left to the frame) and **Crane / Dealer** below the two right photos (row
+  3, columns 3–4, `text-align: right`, flush right to the frame), each
+  stacked on **two lines** with `<br>` (`Metal <br>Scaffolding`, `Crane
+  <br>Dealer` — keep the space before `<br>` so `textContent` still reads
+  "Metal Scaffolding" / "Crane Dealer") — ink `--ink` on white, weight 800,
+  `font-stretch: 122%`, `letter-spacing: -0.035em`; phones (≤ 600 px)
+  override `--hero-caption-size: clamp(1.25rem, 7vw, 2.25rem)`,
+  `--hero-caption-lh: 0.9`, `font-stretch: 106%`,
+  `letter-spacing: -0.04em` (27.3 px at 390) so "Scaffolding" always fits
+  its half; no text-shadow, panel, glow or gradient. Keep the full
+  client-specified H1 text: `<span class="sr-only">Professional </span>` and
+  `<span class="sr-only"> Sale &amp; Rental and </span>` flank the two
+  strongs so `textContent` stays "Professional Metal Scaffolding Sale &
+  Rental and Crane Dealer".
   **Hovering a photo pops it up gently** (`.hero__shot:hover`:
   `scale(var(--pop-s))` = **1.03**, `filter: brightness(1.05)`, inset
   highlight + a **much more subtle soft shadow** (`0 12px 28px -8px
