@@ -195,25 +195,31 @@
 - Palette: brighter orange theme — `--accent #ff7e29`, `--accent-soft #ff9a55`,
   `--accent-ink #c8470a`, `--accent-btn #ff8a3d` with dark `--on-accent`
   text on primary buttons (never white text on bright orange).
-- Home Featured Projects (`.projects-feature` / `.proj-grid` / `.proj`):
-  rebuilt as a **two-column editorial spread** directly under Our Services —
-  the two projects (Kai Tak Sports Park, City of Dreams) sit side by side in
-  one grid row (`grid-template-columns: repeat(2, minmax(0, 1fr))`,
-  `column-gap: clamp(24px, 3.2vw, 48px)`, no row gap) so they read much closer
-  together (section ≈ 1350 px at 1440 vs 1663 px before). Each `.proj__box`
-  is a plain sharp-cornered figure with a 2px orange top rule and 12px top
-  padding — **no orange fill, rounded card, box-shadow, bleed, or per-card
-  slide-in** (the old `.proj--left`/`.proj--right` orange pop-out boxes are
-  gone). Photo frame `aspect-ratio: 16 / 10`, caption below in muted 13px,
-  then `.proj__content`: orange square `.crane-tag`, H3
-  `clamp(1.65rem, 2.7vw, 2.35rem)`, 16px paragraph, "What we provided" label
-  + hairline `.fact-list`. Hover zoom `scale(1.025)` is gated behind
-  `@media (hover: hover) and (pointer: fine)`; section load-in on
-  `.proj-grid` / `.proj-grid__foot` handles reveal. The shared "View the full
-  project gallery" link lives in `.proj-grid__foot` (right-aligned desktop,
-  left ≤ 720 px), not inside a card. ≤ 720 px stacks to one column with
-  `row-gap: clamp(34px, 6vw, 44px)`, full-width photos and left-aligned foot
-  link; 721–980 px stays two columns.
+- Home Featured Projects (`.projects-feature` / `.proj--left` /
+  `.proj--right`): **keep the two alternating orange pop-out boxes** (Kai Tak
+  Sports Park photo left/text right; City of Dreams text left/photo right) —
+  the client explicitly rejected replacing them with side-by-side cards. Each
+  `.proj__box` keeps its 6px radius, **single plain `box-shadow`**
+  (`0 24px 50px -14px rgba(19, 21, 24, 0.4)` — no `::before` slab or manual
+  shadow shape), and on desktop (≥ 981 px) the left box still bleeds flush to
+  the left viewport edge with no left frame, the right box mirrors it on the
+  right. The boxes **slide in from their own sides** on reveal (`.js
+  .proj__box`, `--proj-slide: clamp(80px, 20vw, 300px)`, ± translateX,
+  opacity 0 → 1 over 1.2 s `--ease` / 0.8 s opacity, driven by
+  `.proj.is-inview`); `.projects-feature { overflow-x: clip }` contains the
+  slide/bleed. `.proj + .proj` vertical gap was tightened to
+  `clamp(36px, 3.9vw, 56px)` (56 px at 1440, 36 px ≤ 923 px — was up to
+  120 px). Inside `.proj__content`, editorial type formatting: `.crane-tag`
+  becomes a 12px uppercase tracked `--accent-ink` label led by a 22×1.5 px
+  orange line (no square); H3 `clamp(2rem, 3.4vw, 3rem)` / line-height 1 /
+  tracking −0.035em; paragraph 17px / 1.65 `--body`; `.proj__label` is an
+  11.5px muted uppercase label with a trailing 1px `--line` rule; the
+  "What we provided" `.fact-list` uses CSS counters (`01`, `02`…) in 11px
+  `--accent-ink` numerals in a 26px column, 12px vertical padding, hairline
+  row dividers, no square bullets; gallery `.link-arrow` margin-top 26px. At
+  ≤ 980 px both rows stack in one column (`grid-column: 1 / 13; grid-row:
+  auto; margin: 0`), boxes stay framed inside the container, and the 36 px
+  gap applies.
 - Navigation: fixed **top navigation bar** (`header.site-header`) with Home,
   About, Services (dropdown), Projects, Contact + "Request a quote"; scroll down
   30 px tucks it up slowly (0.8 s, `.is-away`), scroll up 30 px or near the top

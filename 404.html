@@ -13,6 +13,24 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/archivo-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    /* First-view intro loader: only the first page loaded in this tab/session. */
+    (function () {
+      var root = document.documentElement;
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var seen = false;
+      try { seen = !!sessionStorage.getItem("pf-loader-seen"); } catch (e) {}
+      if (seen) return;
+      try { sessionStorage.setItem("pf-loader-seen", "1"); } catch (e) {}
+      root.classList.add("is-loading");
+      window.setTimeout(function () {
+        if (!window.__pfLoaderDone) {
+          window.__pfLoaderDone = true;
+          root.classList.remove("is-loading", "is-stamped");
+        }
+      }, 7000);
+    })();
+  </script>
   <style data-inline-css="assets/css/main.css">
 /* ==========================================================================
    Proficiency (HK) Limited — website stylesheet
@@ -74,6 +92,7 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-padding-top: 24px;
+  scrollbar-gutter: stable;
 }
 @media (prefers-reduced-motion: no-preference) {
   html {
@@ -957,6 +976,179 @@ h3 {
   }
 }
 
+/* ---------- Intro loader (first page view per tab only) ----------
+   The inline head script adds html.is-loading on the first visit in a session;
+   main.js counts assets, lifts the ink curtain and, on the home page, flies the
+   wordmark into the hero, where it stays carved out of the four photographs. */
+html.is-loading {
+  background: var(--charcoal);
+  overflow: hidden;
+}
+.page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  display: none;
+  overflow: hidden;
+  color: #fff;
+}
+html.is-loading .page-loader {
+  display: block;
+}
+.page-loader__bg {
+  position: absolute;
+  inset: 0;
+  background: var(--charcoal);
+  will-change: transform;
+}
+.page-loader__inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: 100%;
+  height: 100%;
+  padding: clamp(20px, 3vh, 32px) var(--gutter) clamp(20px, 3.4vh, 36px);
+  container-type: inline-size;
+}
+.page-loader__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: clamp(10px, 0.8vw, 11.5px);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.56);
+}
+.page-loader__stage {
+  display: flex;
+  align-items: center;
+  min-height: 0;
+}
+.page-loader__foot {
+  min-width: 0;
+}
+.page-loader__readout {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: clamp(12px, 1.6vh, 18px);
+}
+.page-loader__label {
+  padding-bottom: 0.28em;
+  font-size: clamp(10px, 0.8vw, 11.5px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.56);
+}
+.page-loader__count {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.1em;
+  font-size: clamp(1.5rem, 2.6vw, 2.35rem);
+  font-weight: 600;
+  font-stretch: 108%;
+  line-height: 0.86;
+  letter-spacing: -0.03em;
+  color: var(--accent-on-dark);
+  font-variant-numeric: tabular-nums;
+}
+.page-loader__pct {
+  font-size: 0.5em;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: rgba(255, 255, 255, 0.56);
+}
+.page-loader__track {
+  position: relative;
+  height: 2px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.16);
+}
+.page-loader__bar {
+  position: absolute;
+  inset: 0;
+  background: var(--accent-btn);
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+/* Shared brand lockup: the loader wordmark and the carved hero version use the
+   same type, line breaks and left/right alignment. The loader sets the words
+   at full frame width (15.35cqw); the hero carve is deliberately smaller
+   (12cqw), so the flight scales the word down as it stamps onto the photos. */
+.wordmark {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  font-weight: 800;
+  font-stretch: 122%;
+  line-height: 0.82;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+.wordmark__line {
+  display: block;
+}
+.wordmark__line--right {
+  text-align: right;
+}
+.page-loader__word {
+  font-size: 15.35cqw;
+  color: #fff;
+  transform-origin: top left;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.is-loading .page-loader__word .wordmark__line {
+    animation: loaderLineIn 760ms var(--ease-out) both;
+  }
+  html.is-loading .page-loader__word .wordmark__line:nth-child(2) {
+    animation-delay: 80ms;
+  }
+  html.is-loading .page-loader__top,
+  html.is-loading .page-loader__foot {
+    animation: loaderChromeIn 620ms var(--ease-out) 160ms both;
+  }
+}
+@keyframes loaderLineIn {
+  from {
+    clip-path: inset(110% -0.1em -0.1em -0.1em);
+    transform: translateY(0.12em);
+  }
+  to {
+    clip-path: inset(-0.1em -0.1em -0.1em -0.1em);
+    transform: none;
+  }
+}
+@keyframes loaderChromeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 600px) {
+  .wordmark {
+    line-height: 0.92;
+  }
+  .page-loader__top {
+    justify-content: flex-start;
+  }
+  .page-loader__top span:last-child {
+    display: none;
+  }
+}
+
 /* ---------- Hero: staggered four-photo wall with top/bottom captions ----------
    White frame on all four sides. "Metal / Scaffolding" sits above the two left
    scaffolding photos; the two right crane photos sit above "Crane / Dealer".
@@ -970,6 +1162,7 @@ h3 {
   --hero-caption-lh: 0.86;
   --hero-caption-h: calc(var(--hero-caption-size) * var(--hero-caption-lh) * 2);
   --pop-s: 1.03;
+  container-type: inline-size;
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -990,6 +1183,10 @@ h3 {
   row-gap: var(--hero-row-gap);
   min-width: 0;
   min-height: 0;
+}
+.hero__wall {
+  position: relative;
+  z-index: 1;
 }
 .hero__shot--scaf1 {
   grid-column: 1;
@@ -1105,6 +1302,27 @@ h3 {
   align-self: start;
   text-align: right;
 }
+/* Brand lockup carved out of the four photos (stamped in by the loader on a
+   first home visit; static on later visits and without JS). The white letters
+   sit above the photo wall's own stacking context, so a hovered photo still
+   pops underneath the cut-outs. The type is kept to 12cqw — about three
+   quarters of the frame width, so the photographs stay the hero — and yields
+   to the height between the two caption rows on short screens. */
+.hero__carve {
+  grid-area: 1 / 1;
+  align-self: center;
+  z-index: 3;
+  pointer-events: none;
+  color: var(--paper);
+  font-size: min(12cqw, calc((max(100vh - var(--header-h), 420px) - 2 * var(--hero-pad) - 2 * var(--hero-caption-h) - 28px) / 1.64));
+  font-size: min(12cqw, calc((max(100svh - var(--header-h), 420px) - 2 * var(--hero-pad) - 2 * var(--hero-caption-h) - 28px) / 1.64));
+}
+html.is-loading .hero__carve {
+  opacity: 0;
+}
+html.is-loading.is-stamped .hero__carve {
+  opacity: 1;
+}
 @media (prefers-reduced-motion: no-preference) {
   .hero__h1 {
     animation: heroRise 600ms var(--ease-out) both;
@@ -1138,6 +1356,10 @@ h3 {
   .hero__word {
     font-stretch: 106%;
     letter-spacing: -0.04em;
+  }
+  .hero__carve {
+    font-size: min(12cqw, calc((max(100vh - var(--header-h), 420px) - 2 * var(--hero-pad) - 2 * var(--hero-caption-h) - 24px) / 1.84));
+    font-size: min(12cqw, calc((max(100svh - var(--header-h), 420px) - 2 * var(--hero-pad) - 2 * var(--hero-caption-h) - 24px) / 1.84));
   }
 }
 .figcaption-rule {
@@ -1804,87 +2026,177 @@ h3 {
   margin-top: 22px;
 }
 
-/* ---------- Featured projects (home): two-column editorial spread ---------- */
-.proj-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: clamp(24px, 3.2vw, 48px);
-  align-items: start;
-}
+/* ---------- Featured projects (home) ---------- */
 .proj {
-  min-width: 0;
+  --proj-bleed: max(var(--gutter), (100vw - var(--container)) / 2);
+  --proj-slide: clamp(80px, 20vw, 300px);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: 28px;
+  align-items: center;
+}
+.proj + .proj {
+  margin-top: clamp(36px, 3.9vw, 56px);
 }
 .proj__box {
+  position: relative;
   margin: 0;
-  padding-top: 12px;
-  border-top: 2px solid var(--accent);
+  padding: clamp(14px, 1.5vw, 22px) clamp(14px, 1.5vw, 22px) clamp(12px, 1.3vw, 18px);
+  background: var(--accent);
+  border-radius: 6px;
+  box-shadow: 0 24px 50px -14px rgba(19, 21, 24, 0.4);
+}
+.proj--left .proj__box {
+  grid-column: 1 / 8;
+}
+.proj--right .proj__box {
+  grid-column: 6 / 13;
+  grid-row: 1;
 }
 .proj__frame {
   overflow: hidden;
   aspect-ratio: 16 / 10;
-  background: var(--surface-2);
+  background: rgba(255, 255, 255, 0.25);
 }
 .proj__frame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 520ms var(--ease-out);
+  transition: transform 0.8s var(--ease);
 }
-@media (hover: hover) and (pointer: fine) {
-  .proj__box:hover .proj__frame img {
-    transform: scale(1.025);
-  }
+.proj__box:hover .proj__frame img {
+  transform: scale(1.025);
 }
 .proj__cap {
   margin-top: 10px;
+  padding: 0 4px;
   font-size: 13px;
+  font-weight: 500;
   line-height: 1.45;
-  color: var(--muted);
+  color: var(--on-accent);
 }
-.proj__content {
-  padding-top: clamp(16px, 1.8vw, 22px);
+.proj--left .proj__content {
+  grid-column: 8 / 13;
+}
+.proj--right .proj__content {
+  grid-column: 1 / 6;
+  grid-row: 1;
+}
+.proj__content .crane-tag {
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+}
+.proj__content .crane-tag::before {
+  width: 22px;
+  height: 1.5px;
+  background: var(--accent);
 }
 .proj__content h3 {
-  margin-top: 10px;
-  font-size: clamp(1.65rem, 2.7vw, 2.35rem);
-  letter-spacing: -0.03em;
-  line-height: 1.04;
+  margin-top: 14px;
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  letter-spacing: -0.035em;
+  line-height: 1;
 }
 .proj__content > p:not(.crane-tag) {
-  margin-top: 14px;
+  margin-top: 18px;
   color: var(--body);
-  font-size: 16px;
-  line-height: 1.6;
+  font-size: 17px;
+  line-height: 1.65;
 }
 .proj__label {
-  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 28px;
   font-family: var(--font-sans);
-  font-size: 12.5px;
+  font-size: 11.5px;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--ink);
+  color: var(--muted);
+}
+.proj__label::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
 }
 .proj__content .fact-list {
-  margin-top: 10px;
+  counter-reset: proj-fact;
+  margin-top: 4px;
+  border-top: 0;
 }
 .proj__content .fact-list li {
-  padding-top: 11px;
-  padding-bottom: 11px;
+  counter-increment: proj-fact;
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  column-gap: 8px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
 }
-.proj-grid__foot {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: clamp(22px, 2.6vw, 32px);
+.proj__content .fact-list li::before {
+  content: counter(proj-fact, decimal-leading-zero);
+  position: static;
+  width: auto;
+  height: auto;
+  background: none;
+  color: var(--accent-ink);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 2;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
 }
-@media (max-width: 720px) {
-  .proj-grid {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: clamp(34px, 6vw, 44px);
+.proj__content .link-arrow {
+  margin-top: 26px;
+}
+
+/* Desktop: the left box has no frame on its left side — the photo runs flush
+   to the viewport edge — and the right box mirrors it on the right. */
+@media (min-width: 981px) {
+  .proj--left .proj__box {
+    margin-left: calc(-1 * var(--proj-bleed));
+    padding-left: 0;
+    border-radius: 0 6px 6px 0;
   }
-  .proj-grid__foot {
-    justify-content: flex-start;
-    margin-top: 24px;
+  .proj--right .proj__box {
+    margin-right: calc(-1 * var(--proj-bleed));
+    padding-right: 0;
+    border-radius: 6px 0 0 6px;
+  }
+  .proj--left .proj__cap {
+    padding-left: clamp(14px, 1.5vw, 22px);
+  }
+  .proj--right .proj__cap {
+    padding-right: clamp(14px, 1.5vw, 22px);
+    text-align: right;
+  }
+}
+/* The orange box slides in from its own side as the project scrolls into view
+   (same trigger as the section load-in, 3/4 down the viewport). */
+.projects-feature {
+  overflow-x: clip;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .proj__box {
+    opacity: 0;
+    transform: translateX(calc(-1 * var(--proj-slide)));
+    transition: transform 1.2s var(--ease), opacity 0.8s var(--ease);
+  }
+  .js .proj--right .proj__box {
+    transform: translateX(var(--proj-slide));
+  }
+  .js .proj.is-inview .proj__box {
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -3718,6 +4030,14 @@ h3 {
     grid-template-columns: 1fr;
     row-gap: 36px;
   }
+  .proj--left .proj__box,
+  .proj--right .proj__box,
+  .proj--left .proj__content,
+  .proj--right .proj__content {
+    grid-column: 1 / 13;
+    grid-row: auto;
+    margin: 0;
+  }
   .leader__name,
   .leader__bio {
     grid-column: 1 / 13;
@@ -3909,6 +4229,29 @@ h3 {
   <script src="assets/js/main.js" defer></script>
 </head>
 <body data-page="404">
+
+<div class="page-loader" id="page-loader" role="status" aria-label="Loading Proficiency (HK) Ltd.">
+  <div class="page-loader__bg" aria-hidden="true"></div>
+  <div class="page-loader__inner" aria-hidden="true">
+    <div class="page-loader__top">
+      <span>Hong Kong · Since 2004</span>
+      <span>Scaffolding · Cranes</span>
+    </div>
+    <div class="page-loader__stage">
+      <div class="page-loader__word wordmark" data-loader-word>
+        <span class="wordmark__line">Proficiency</span>
+        <span class="wordmark__line wordmark__line--right">(HK) Ltd.</span>
+      </div>
+    </div>
+    <div class="page-loader__foot">
+      <div class="page-loader__readout">
+        <span class="page-loader__label">Loading</span>
+        <span class="page-loader__count"><span data-loader-count>000</span><span class="page-loader__pct">%</span></span>
+      </div>
+      <div class="page-loader__track"><span class="page-loader__bar" data-loader-bar></span></div>
+    </div>
+  </div>
+</div>
 
 <a class="skip-link" href="#main">Skip to main content</a>
 
