@@ -1,22 +1,41 @@
 # Agent instructions — pfitnet-website
 
-## Do not commit or push to GitHub unless explicitly told
+## Publishing policy — preview branch only, never `main`
 
-- **Never** run `git commit`, `git push`, `gh pr create`, `gh pr merge`, or any
-  other action that publishes to a remote, unless the user explicitly asks for
-  it in the current conversation. Leave finished work as uncommitted local
-  changes and report what changed.
-- **Why:** GitHub pushes trigger automatic deploys (Netlify builds) and the
-  user wants to conserve limited Netlify deploy credits.
-- **Credit-saving guardrails:** `main` is the Netlify production branch — do
-  not push to it for previews. Put work on a `preview/*` branch (GitHub Pages
-  only serves `main`, and Netlify branch deploys / deploy previews should stay
-  disabled). `netlify.toml` skips builds for docs-only commits via
-  `build.ignore`.
-- Asking to commit is not permission to push, and vice versa. When in doubt,
-  ask first.
-- When permission is given: plain `git`/`gh` only, no `--force`, no `--admin`
-  merges, and never commit secrets or machine-local files.
+- **User intention (why):** Netlify deploy credits are limited. The user does
+  **not** want previews or routine edits published to `main` (the Netlify
+  production branch), because every push to `main` consumes a Netlify deploy.
+  They want edits published to the existing PR/preview branch so they can
+  preview changes without touching production.
+- **Default publish target:** `preview/rebuild-v2` (the PR preview branch).
+  When website edits are finished and verified, commit them and push to this
+  preview branch — this preview-branch publishing is the standing, explicit
+  exception to "do not commit or push unless asked". Do not wait for a separate
+  request to publish to the preview branch. If the user names another preview
+  branch, use that branch.
+- **Never publish to `main`:** do not commit or push to `main`, merge the PR,
+  run `gh pr merge`, or take any other action that publishes to production
+  unless the user explicitly asks for production publication in the current
+  conversation. Asking to commit a preview, preview a change, or "publish it"
+  means the preview branch, not `main`.
+- **Always output a preview link:** every delivery/report must end with a
+  clickable preview link for the pushed branch, plus the branch name and short
+  commit SHA. The standard no-Netlify preview link is:
+  `https://htmlpreview.github.io/?https://github.com/Jhong-Xina/pfitnet-website/blob/preview/rebuild-v2/index.html`
+  Verify the link resolves and serves the pushed commit before reporting it
+  (replace the branch in the URL if a different preview branch was used).
+  Include any verified hosted Netlify preview URL too when available; local
+  fallback: `python3 -m http.server 8080` → http://localhost:8080.
+- **No-Netlify guardrails:** keep Netlify production branch = `main`, branch
+  deploys = None and deploy previews = Off; `netlify.toml` skips docs-only
+  commits via `build.ignore`. GitHub Pages only serves `main`, so the raw
+  htmlpreview link above is the preview.
+- **Git safety:** plain `git`/`gh` only — no `--force`, no `--admin` merges;
+  if a push is rejected (protection, non-fast-forward), report the failure
+  instead of working around it. Never commit secrets or machine-local files
+  (`.env`, seeds, bundles, caches); leave them out and report what was
+  excluded. Read-only local git commands (`git status`, `git diff`, `git log`)
+  are always fine.
 
 ## Project context
 
@@ -31,10 +50,11 @@
   Instrument Serif or any other display serif.
 - Backgrounds: every page and every section is white (`--paper`); separate
   sections with spacing and 1px hairlines, not tinted/grey bands. Only the
-  footer is charcoal. Do not add borders/gridlines around the client logo wall.
-  Keep the generous section rhythm (`--section-top` 60–108 px, `--section-bottom`
-  76–132 px) so each section reads as its own block, and put no `position: sticky`
-  on content sections (the Services tab sidebar `.svc-tabs` is the only sticky element).
+  footer is charcoal. Do not add borders/gridlines around the client logo
+  carousel. Keep the generous section rhythm (`--section-top` 60–108 px,
+  `--section-bottom` 76–132 px) so each section reads as its own block, and put
+  no `position: sticky` on content sections (the Services tab sidebar `.svc-tabs`
+  is the only sticky element).
 - Motion: `main.js` adds a 1.2 s scroll-triggered load-in (no delay, no
   stagger) to every `<section>` in `<main>` (except `.hero`) via `[data-anim]`
   / `.is-inview`. The trigger line is **3/4 of the way down the viewport**
@@ -45,35 +65,48 @@
   progressive: visible without JS, disabled under `prefers-reduced-motion`, and
   covered by a debounced scroll fallback (no global timer, so every section
   still animates whenever it is reached).
+- Clients carousel (home, `section.trust` / `.logo-carousel`): sits **directly
+  under the hero**, before the stats strip. Eight client logos are greyscale at
+  rest (`filter: grayscale(1); opacity: 0.62`); hovering a logo (fine pointers
+  only) pauses the strip, restores full colour and scales it 1.1× over 280 ms.
+  JS clones the `.logo-carousel__set` for a seamless 44 s marquee (2 identical
+  sets, `translate3d(-50%, 0, 0)`), pauses on viewport hover, off-screen
+  (`IntersectionObserver`) and the Pause/Play toggle. Without JS or under
+  `prefers-reduced-motion` the clone/toggle are not created and the logos show
+  as a borderless static 4×2 grid (2 columns ≤ 980 px). Do not reintroduce the
+  old `.logo-wall` / full-colour-by-default grid.
 - No sticky positioning anywhere: header, sub-nav, services photo panel,
   Why-Proficiency image and legal sidebar all scroll normally. The home hero
   is exactly the screen below the fixed navbar (`height: calc(100svh -
-  var(--header-h))`, overflow hidden) and is a **four-photo vertical wall**
-  (client sketch concept, rounds 15–16; tested by `test_round12.js`): four
-  equal tall portrait photographs in one 4-column grid inside a **white
-  frame** on the left, right and bottom (`--hero-pad: clamp(28px, 4vw, 56px)`;
-  `padding: 0 var(--hero-pad) var(--hero-pad)` → 56 px sides/bottom at 1440,
-  28 px on phones; wall height = hero height − bottom band, width = viewport −
-  2 × side band) with the **same larger gap between every photo**
-  (`--hero-gap: clamp(8px, 1.4vw, 22px)` → 20 px at 1440). Photos 1–2
-  `hero-tall-scaffold-1.jpg` +
+  var(--header-h))`, overflow hidden) and is a **four-photo vertical wall
+  over a typographic caption rail** (client sketch concept, rounds 15–17;
+  tested by `test_round12.js`): four equal tall portrait photographs in one
+  4-column grid inside a **white frame** on the left, right and bottom
+  (`--hero-pad: clamp(28px, 4vw, 56px)`; `padding: 0 var(--hero-pad)
+  var(--hero-pad)` → 56 px sides at 1440, 28 px on phones) with the **same
+  larger gap between every photo** (`--hero-gap: clamp(8px, 1.4vw, 22px)` →
+  20 px at 1440). Photos 1–2 `hero-tall-scaffold-1.jpg` +
   `hero-tall-scaffold-2.jpg` → `services.html#scaffolding`; photos 3–4
   `hero-tall-crane-1.jpg` + `hero-tall-crane-2.jpg` → `services.html#cranes`
   — native 2:3 portrait stock photographs (1000×1500 + 480w/800w `srcset`
   variants, Pexels License; credits and source URLs in
   `docs/CONTENT-INVENTORY.md` §4.1b). The hero contains **nothing else**
-  except the H1 overlay (no CTA, lede, proof line, partner marks, meta,
-  caption or scroll cue). The overlay (`.hero__h1`, `position: absolute;
-  inset: 0 var(--hero-pad) var(--hero-pad) var(--hero-pad); pointer-events:
-  none`, same 4-column grid + gap) shows only **Metal / Scaffolding** (left
-  half, grid columns 1–3) and **Crane / Dealer** (right half, 3–5), each
-  stacked on **two lines** with `<br>` (`Metal <br>Scaffolding`, `Crane
-  <br>Dealer` — keep the space before `<br>` so `textContent` still reads
-  "Metal Scaffolding" / "Crane Dealer") — white, weight 800,
-  `clamp(2.4rem, 6.6vw, 7rem)` desktop/tablet (95 px at 1440),
-  `clamp(1.35rem, 7vw, 2.1rem)` phones, heavy multi-layer dark drop shadows,
-  no glow/gradient; each word is centred on its half of the wall. Keep the
-  full client-specified H1 text: `<span
+  except the wall and the H1 caption rail below it (no CTA, lede, proof line,
+  partner marks, meta, image caption or scroll cue). `.hero` is a two-row
+  grid (`grid-template-rows: minmax(0, 1fr) auto`, `row-gap: clamp(14px,
+  2.2vh, 24px)`) so the wall takes the remaining height and `.hero__h1` sits
+  in flow under the photos inside the white frame. `.hero__h1` uses the same
+  4-column grid + gap and shows only **Metal / Scaffolding** (left half,
+  columns 1–2, flush left to the frame) and **Crane / Dealer** (right half,
+  columns 3–4, flush right to the frame), each stacked on **two lines** with
+  `<br>` (`Metal <br>Scaffolding`, `Crane <br>Dealer` — keep the space before
+  `<br>` so `textContent` still reads "Metal Scaffolding" / "Crane Dealer") —
+  ink `--ink` on the white paper band, weight 800, `font-stretch: 122%`,
+  `letter-spacing: -0.035em`, `line-height: 0.9`,
+  `clamp(1.45rem, 3.8vw, 3.5rem)` desktop/tablet (54.7 px at 1440); phones
+  switch to `font-stretch: 106%` and `clamp(1.25rem, 5.95vw, 1.45rem)`
+  (23.2 px at 390) so "Scaffolding" always fits its half; no text-shadow,
+  panel, glow or gradient. Keep the full client-specified H1 text: `<span
   class="sr-only">Professional </span>` and `<span class="sr-only"> Sale &amp;
   Rental and </span>` flank the two strongs so `textContent` stays
   "Professional Metal Scaffolding Sale & Rental and Crane Dealer".
@@ -88,9 +121,11 @@
   found 1.06 too much. The H1 rises once (`heroRise` 600 ms `--ease-out`). Do
   not bring back boxed cards, numbered kickers, arrow chips, bullet dashes,
   glow ellipses or a looping scroll button (AI template tells the client
-  rejected). On the home page, Our Services (`#services-title`, "Our
-  Services") is the second content section, right after the hero + stats
-  strip.
+  rejected). On the home page the order is Hero → Clients carousel ("Trusted
+  by Hong Kong's construction leaders") → Stats → Our Services (`#services-title`)
+  → Our Partners → Why Proficiency → Featured Projects → Track record → CTA;
+  Our Services is the second `.section` content section, after the hero,
+  clients carousel and stats strip.
 - Design taste (Emil Kowalski — `emil-design-eng` + `choreograph`, installed at
   `~/.config/opencode/skills/`, source `github.com/emilkowalski/skills`, MIT):
   one entrance per container (the hero H1 rises once, 600 ms `--ease-out:
@@ -98,7 +133,8 @@
   stay crisp (≤ 300 ms; press feedback `:active { transform: scale(0.97) }`
   on `.btn`; `.hero__shot:active` 0.995); motion that moves (the photo hover
   pop, 450 ms) is gated behind `@media (hover: hover) and (pointer: fine)`;
-  no infinite decorative loops; never animate from `scale(0)`; specify exact
+  no infinite decorative loops (the explicitly requested, pausable client logo
+  carousel is the one exception); never animate from `scale(0)`; specify exact
   transition properties (no `transition: all`). Start new components from
   these rules before inventing a card or badge.
 - Layout rule: no block should leave an obviously empty right side — three-item

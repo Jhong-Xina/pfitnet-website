@@ -974,12 +974,16 @@ h3 {
   }
 }
 
-/* ---------- Hero: full-bleed four-photo wall ---------- */
+/* ---------- Hero: four-photo wall with a typographic caption rail ---------- */
 .hero {
   --hero-gap: clamp(8px, 1.4vw, 22px);
   --hero-pad: clamp(28px, 4vw, 56px);
   --pop-s: 1.03;
   position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  row-gap: clamp(14px, 2.2vh, 24px);
   height: calc(100vh - var(--header-h));
   height: calc(100svh - var(--header-h));
   min-height: 420px;
@@ -990,7 +994,7 @@ h3 {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   column-gap: var(--hero-gap);
-  height: 100%;
+  min-height: 0;
 }
 .hero__shot {
   position: relative;
@@ -1057,42 +1061,34 @@ h3 {
   transform: scale(0.995);
   transition-duration: 120ms;
 }
-/* Two words over the wall: "Metal Scaffolding" on the left, "Crane Dealer" on the right, white with heavy shadows. */
+/* Caption rail below the wall: "Metal Scaffolding" under photos 1–2,
+   "Crane Dealer" under photos 3–4, set in ink on the white frame. */
 .hero__h1 {
-  position: absolute;
-  inset: 0 var(--hero-pad) var(--hero-pad) var(--hero-pad);
-  z-index: 5;
-  margin: 0;
-  pointer-events: none;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   column-gap: var(--hero-gap);
-  align-items: center;
+  align-items: start;
+  margin: 0;
   font-weight: 600;
+  color: var(--ink);
 }
 .hero__word {
   display: block;
-  padding: 0 2%;
-  font-size: clamp(2.4rem, 6.6vw, 7rem);
+  font-size: clamp(1.45rem, 3.8vw, 3.5rem);
   font-weight: 800;
-  font-stretch: 106%;
-  line-height: 0.92;
-  letter-spacing: -0.045em;
-  color: #fff;
-  text-align: center;
+  font-stretch: 122%;
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+  color: var(--ink);
   white-space: nowrap;
-  text-shadow:
-    0 1px 0 rgba(0, 0, 0, 0.55),
-    0 3px 4px rgba(0, 0, 0, 0.8),
-    0 8px 18px rgba(0, 0, 0, 0.72),
-    0 18px 44px rgba(0, 0, 0, 0.7),
-    0 34px 90px rgba(0, 0, 0, 0.72);
 }
 .hero__word--left {
   grid-column: 1 / 3;
+  text-align: left;
 }
 .hero__word--right {
   grid-column: 3 / 5;
+  text-align: right;
 }
 @media (prefers-reduced-motion: no-preference) {
   .hero__h1 {
@@ -1121,8 +1117,9 @@ h3 {
 }
 @media (max-width: 600px) {
   .hero__word {
-    padding: 0 1%;
-    font-size: clamp(1.35rem, 7vw, 2.1rem);
+    font-size: clamp(1.25rem, 5.95vw, 1.45rem);
+    font-stretch: 106%;
+    letter-spacing: -0.04em;
     line-height: 0.92;
   }
 }
@@ -1190,10 +1187,10 @@ h3 {
   hyphens: auto;
 }
 
-/* ---------- Clients & agencies ---------- */
+/* ---------- Clients carousel & agencies ---------- */
 .trust {
-  padding-top: clamp(44px, 5.4vw, 80px);
-  padding-bottom: clamp(56px, 6.6vw, 96px);
+  padding-top: clamp(40px, 4.8vw, 72px);
+  padding-bottom: clamp(34px, 4.2vw, 60px);
 }
 .trust__head {
   display: grid;
@@ -1201,7 +1198,7 @@ h3 {
   column-gap: var(--gutter);
   row-gap: 16px;
   align-items: end;
-  margin-bottom: clamp(28px, 3.4vw, 44px);
+  margin-bottom: clamp(26px, 3vw, 40px);
 }
 .trust__title {
   grid-column: 1 / 9;
@@ -1221,42 +1218,154 @@ h3 {
   color: var(--muted);
   padding-bottom: 0.2em;
 }
-.logo-wall {
+
+/* Client logo carousel.
+   Static 4×2 grid by default and under reduced motion / no JS; once JS adds
+   .is-active, the duplicated track scrolls continuously and pauses on hover,
+   off-screen, or via the Pause/Play button. Logos stay greyscale until hover. */
+.logo-carousel {
+  --logo-cell-w: clamp(220px, 22vw, 300px);
+  --logo-cell-h: 98px;
+  --logo-cell-gap: clamp(16px, 1.8vw, 24px);
+  --logo-marquee-duration: 44s;
+  position: relative;
+}
+.logo-carousel__set {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(20px, 2.6vw, 34px) clamp(16px, 2.4vw, 32px);
+  gap: clamp(18px, 2.2vw, 28px) clamp(16px, 2.4vw, 32px);
 }
-.logo-wall__cell {
+.logo-carousel__cell {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 112px;
+  min-height: 104px;
   padding: 8px 10px;
-  background: transparent;
 }
-.logo-wall__cell img {
+.logo-carousel__cell img {
   width: auto;
   height: auto;
   max-width: 82%;
   max-height: 54px;
   object-fit: contain;
-  transition: transform 0.35s var(--ease);
+  filter: grayscale(1);
+  opacity: 0.62;
+  transition: transform 280ms var(--ease-out), filter 280ms var(--ease-out), opacity 280ms var(--ease-out);
 }
-.logo-wall__cell img.logo--wide {
+.logo-carousel__cell img.logo--wide {
   max-width: 96%;
   max-height: 44px;
 }
-.logo-wall__cell img.logo--tall {
+.logo-carousel__cell img.logo--tall {
   max-height: 68px;
 }
-.logo-wall__cell img.logo--compact {
+.logo-carousel__cell img.logo--compact {
   max-height: 46px;
   max-width: 68%;
 }
-@media (hover: hover) {
-  .logo-wall__cell:hover img {
-    transform: scale(1.05);
+@media (hover: hover) and (pointer: fine) {
+  .logo-carousel__cell:hover {
+    z-index: 2;
   }
+  .logo-carousel__cell:hover img {
+    filter: grayscale(0);
+    opacity: 1;
+    transform: scale(1.1);
+  }
+  .logo-carousel.is-active .logo-carousel__viewport:hover .logo-carousel__track {
+    animation-play-state: paused;
+  }
+}
+.logo-carousel.is-active .logo-carousel__viewport {
+  overflow: hidden;
+  padding-block: 14px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 3.5%, #000 96.5%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 3.5%, #000 96.5%, transparent 100%);
+}
+.logo-carousel.is-active .logo-carousel__track {
+  display: flex;
+  width: max-content;
+  animation: logoMarquee var(--logo-marquee-duration) linear infinite;
+  will-change: transform;
+}
+.logo-carousel.is-active .logo-carousel__set {
+  display: flex;
+  flex: none;
+  gap: 0;
+}
+.logo-carousel.is-active .logo-carousel__cell {
+  flex: 0 0 var(--logo-cell-w);
+  width: var(--logo-cell-w);
+  min-height: var(--logo-cell-h);
+  padding: 8px var(--logo-cell-gap);
+}
+.logo-carousel.is-active.is-paused .logo-carousel__track,
+.logo-carousel.is-active.is-offscreen .logo-carousel__track {
+  animation-play-state: paused;
+}
+@keyframes logoMarquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.logo-carousel__foot {
+  display: none;
+  justify-content: flex-end;
+  margin-top: 4px;
+}
+.logo-carousel.is-active .logo-carousel__foot {
+  display: flex;
+}
+.logo-carousel__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 7px 12px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--line-2);
+  border-radius: 2px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.2s var(--ease), border-color 0.2s var(--ease),
+    background-color 0.2s var(--ease), transform 160ms var(--ease-out);
+}
+.logo-carousel__toggle[hidden] {
+  display: none;
+}
+.logo-carousel__toggle:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.logo-carousel__toggle:active {
+  transform: scale(0.97);
+}
+.logo-carousel__toggle:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 2px;
+}
+.logo-carousel__toggle svg {
+  flex: none;
+}
+.logo-carousel__icon--play {
+  display: none;
+}
+.logo-carousel.is-paused .logo-carousel__toggle .logo-carousel__icon--pause {
+  display: none;
+}
+.logo-carousel.is-paused .logo-carousel__toggle .logo-carousel__icon--play {
+  display: block;
 }
 
 /* Agencies — manufacturers represented by Proficiency in Hong Kong */
@@ -3665,22 +3774,27 @@ h3 {
   .trust__intro {
     max-width: 56ch;
   }
-  .logo-wall {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px 20px;
+  .logo-carousel {
+    --logo-cell-w: clamp(190px, 27vw, 260px);
+    --logo-cell-h: 90px;
+    --logo-cell-gap: clamp(14px, 2.4vw, 22px);
   }
-  .logo-wall__cell {
+  .logo-carousel__set {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .logo-carousel__cell {
     min-height: 92px;
     padding: 6px 8px;
   }
-  .logo-wall__cell img {
+  .logo-carousel__cell img {
     max-height: 46px;
     max-width: 84%;
   }
-  .logo-wall__cell img.logo--tall {
+  .logo-carousel__cell img.logo--tall {
     max-height: 58px;
   }
-  .logo-wall__cell img.logo--wide {
+  .logo-carousel__cell img.logo--wide {
     max-width: 94%;
     max-height: 38px;
   }
@@ -3869,18 +3983,23 @@ h3 {
   .quote-form {
     padding: 22px 18px;
   }
-  .logo-wall__cell {
+  .logo-carousel {
+    --logo-cell-w: clamp(168px, 46vw, 200px);
+    --logo-cell-h: 80px;
+    --logo-cell-gap: 14px;
+  }
+  .logo-carousel__cell {
     min-height: 76px;
     padding: 4px 6px;
   }
-  .logo-wall__cell img {
+  .logo-carousel__cell img {
     max-height: 38px;
     max-width: 88%;
   }
-  .logo-wall__cell img.logo--tall {
+  .logo-carousel__cell img.logo--tall {
     max-height: 48px;
   }
-  .logo-wall__cell img.logo--wide {
+  .logo-carousel__cell img.logo--wide {
     max-height: 30px;
     max-width: 96%;
   }
@@ -4127,6 +4246,58 @@ h3 {
     <h1 id="hero-title" class="hero__h1"><span class="sr-only">Professional </span><strong class="xbold hero__word hero__word--left">Metal <br>Scaffolding</strong><span class="sr-only"> Sale &amp; Rental and </span><strong class="xbold hero__word hero__word--right">Crane <br>Dealer</strong></h1>
   </section>
 
+  <!-- ============ CLIENTS ============ -->
+  <section class="trust" id="clients" aria-labelledby="trust-title">
+    <div class="container">
+      <div class="trust__head">
+        <div class="trust__title">
+          <p class="section-head__aside">Clients</p>
+          <h2 id="trust-title">Trusted by Hong Kong's construction leaders</h2>
+        </div>
+        <p class="trust__intro">Main contractors and developers we have worked alongside on some of the city's largest projects.</p>
+      </div>
+      <div class="logo-carousel" data-logo-carousel role="region" aria-roledescription="carousel" aria-label="Client logos">
+        <div class="logo-carousel__viewport">
+          <div class="logo-carousel__track">
+            <div class="logo-carousel__set">
+              <figure class="logo-carousel__cell">
+                <img class="logo--wide" src="assets/img/logos/leighton.png" alt="Leighton" width="1096" height="180" loading="lazy" decoding="async">
+              </figure>
+              <figure class="logo-carousel__cell">
+                <img src="assets/img/logos/build-king.png" alt="Build King" width="307" height="105" loading="lazy" decoding="async">
+              </figure>
+              <figure class="logo-carousel__cell">
+                <img class="logo--tall" src="assets/img/logos/dragages.png" alt="Dragages Hong Kong" width="356" height="180" loading="lazy" decoding="async">
+              </figure>
+              <figure class="logo-carousel__cell">
+                <img src="assets/img/logos/hip-hing.png" alt="Hip Hing" width="525" height="200" loading="lazy" decoding="async">
+              </figure>
+              <figure class="logo-carousel__cell">
+                <img src="assets/img/logos/new-world-construction.png" alt="New World Construction Company Limited" width="985" height="180" loading="lazy" decoding="async">
+              </figure>
+              <figure class="logo-carousel__cell">
+                <img src="assets/img/logos/sun-hung-kai-properties.png" alt="Sun Hung Kai Properties" width="758" height="150" loading="lazy" decoding="async">
+              </figure>
+              <figure class="logo-carousel__cell">
+                <img src="assets/img/logos/paul-y.png" alt="Paul Y. Engineering" width="370" height="102" loading="lazy" decoding="async">
+              </figure>
+              <figure class="logo-carousel__cell">
+                <img class="logo--wide" src="assets/img/logos/sunley.png" alt="Sunley Engineering &amp; Construction Co., Ltd." width="599" height="70" loading="lazy" decoding="async">
+              </figure>
+            </div>
+          </div>
+        </div>
+        <div class="logo-carousel__foot">
+          <button class="logo-carousel__toggle" type="button" data-logo-toggle aria-label="Pause client logo carousel" hidden>
+            <svg class="logo-carousel__icon logo-carousel__icon--pause" width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="0.5"/><rect x="9.5" y="2" width="3.5" height="12" rx="0.5"/></svg>
+            <svg class="logo-carousel__icon logo-carousel__icon--play" width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.2v11.6a.5.5 0 0 0 .76.43l9.4-5.8a.5.5 0 0 0 0-.86l-9.4-5.8A.5.5 0 0 0 4 2.2z"/></svg>
+            <span data-logo-toggle-label>Pause</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ STATS ============ -->
   <section class="stats" id="stats" aria-label="Proficiency at a glance">
     <div class="container stats__grid">
@@ -4222,45 +4393,6 @@ h3 {
           </div>
           <p class="figcaption-rule" data-svc-caption>Kai Tak Sports Park — custom hanging platform for maintenance under the walkway.</p>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ CLIENTS ============ -->
-  <section class="trust" aria-labelledby="trust-title">
-    <div class="container">
-      <div class="trust__head">
-        <div class="trust__title">
-          <p class="section-head__aside">Clients</p>
-          <h2 id="trust-title">Trusted by Hong Kong's construction leaders</h2>
-        </div>
-        <p class="trust__intro">Main contractors and developers we have worked alongside on some of the city's largest projects.</p>
-      </div>
-      <div class="logo-wall">
-        <figure class="logo-wall__cell">
-          <img class="logo--wide" src="assets/img/logos/leighton.png" alt="Leighton" width="1096" height="180" loading="lazy" decoding="async">
-        </figure>
-        <figure class="logo-wall__cell">
-          <img src="assets/img/logos/build-king.png" alt="Build King" width="307" height="105" loading="lazy" decoding="async">
-        </figure>
-        <figure class="logo-wall__cell">
-          <img class="logo--tall" src="assets/img/logos/dragages.png" alt="Dragages Hong Kong" width="356" height="180" loading="lazy" decoding="async">
-        </figure>
-        <figure class="logo-wall__cell">
-          <img src="assets/img/logos/hip-hing.png" alt="Hip Hing" width="525" height="200" loading="lazy" decoding="async">
-        </figure>
-        <figure class="logo-wall__cell">
-          <img src="assets/img/logos/new-world-construction.png" alt="New World Construction Company Limited" width="985" height="180" loading="lazy" decoding="async">
-        </figure>
-        <figure class="logo-wall__cell">
-          <img src="assets/img/logos/sun-hung-kai-properties.png" alt="Sun Hung Kai Properties" width="758" height="150" loading="lazy" decoding="async">
-        </figure>
-        <figure class="logo-wall__cell">
-          <img src="assets/img/logos/paul-y.png" alt="Paul Y. Engineering" width="370" height="102" loading="lazy" decoding="async">
-        </figure>
-        <figure class="logo-wall__cell">
-          <img class="logo--wide" src="assets/img/logos/sunley.png" alt="Sunley Engineering &amp; Construction Co., Ltd." width="599" height="70" loading="lazy" decoding="async">
-        </figure>
       </div>
     </div>
   </section>
