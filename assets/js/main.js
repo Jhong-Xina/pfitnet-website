@@ -228,8 +228,8 @@
 
   /* ---------- Client logo carousel (home) ----------
      Duplicates the logo set for a seamless loop and starts the marquee.
-     Hover (fine pointers), off-screen state and the toggle button pause it;
-     reduced motion or no JS leaves the static grid of all eight logos. */
+     Hover (fine pointers) and off-screen state pause it; reduced motion or
+     no JS leaves the static grid of all eight logos. */
   $$("[data-logo-carousel]").forEach(function (carousel) {
     if (reduceMotion) return;
     var track = $(".logo-carousel__track", carousel);
@@ -241,21 +241,6 @@
     $$("img", clone).forEach(function (img) { img.alt = ""; });
     track.appendChild(clone);
     carousel.classList.add("is-active");
-
-    var toggle = $("[data-logo-toggle]", carousel);
-    if (toggle) {
-      var toggleLabel = $("[data-logo-toggle-label]", toggle);
-      var setPaused = function (paused) {
-        carousel.classList.toggle("is-paused", paused);
-        toggle.setAttribute("aria-label", paused ? "Play client logo carousel" : "Pause client logo carousel");
-        if (toggleLabel) toggleLabel.textContent = paused ? "Play" : "Pause";
-      };
-      toggle.hidden = false;
-      toggle.addEventListener("click", function () {
-        setPaused(!carousel.classList.contains("is-paused"));
-      });
-      setPaused(false);
-    }
 
     if ("IntersectionObserver" in window) {
       var carouselObs = new IntersectionObserver(function (entries) {

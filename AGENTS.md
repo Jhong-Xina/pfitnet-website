@@ -69,16 +69,26 @@
   progressive: visible without JS, disabled under `prefers-reduced-motion`, and
   covered by a debounced scroll fallback (no global timer, so every section
   still animates whenever it is reached).
-- Clients carousel (home, `section.trust` / `.logo-carousel`): sits **directly
-  under the hero**, before the stats strip. Eight client logos are greyscale at
-  rest (`filter: grayscale(1); opacity: 0.62`); hovering a logo (fine pointers
-  only) pauses the strip, restores full colour and scales it 1.1× over 280 ms.
-  JS clones the `.logo-carousel__set` for a seamless 44 s marquee (2 identical
-  sets, `translate3d(-50%, 0, 0)`), pauses on viewport hover, off-screen
-  (`IntersectionObserver`) and the Pause/Play toggle. Without JS or under
-  `prefers-reduced-motion` the clone/toggle are not created and the logos show
-  as a borderless static 4×2 grid (2 columns ≤ 980 px). Do not reintroduce the
-  old `.logo-wall` / full-colour-by-default grid.
+- Clients carousel (home, `section.trust` / `.trust__inner` / `.logo-carousel`):
+  sits **directly under the hero**, before the stats strip, as a **compact
+  horizontal band**: `.trust__inner` is a 5fr/9fr grid with `.trust__title`
+  (eyebrow "Clients" + "Trusted by Hong Kong's construction leaders") on the
+  **left of the carousel** and the logo strip on the right. There is **no
+  description/intro copy** and **no Pause/Play button** (explicit client
+  request). Keep trust padding tight (`padding-top: clamp(20px, 2.2vw, 32px)`,
+  `padding-bottom: clamp(26px, 3vw, 44px)`; ~198 px tall at 1440) and borderless.
+  The title stacks above the carousel at ≤ 720 px. H2 size
+  `clamp(1.35rem, 2.2vw, 2.05rem)` desktop, `clamp(1.2rem, 2.2vw, 1.65rem)`
+  ≤ 980 px, `clamp(1.45rem, 5vw, 1.9rem)` when stacked. Eight client logos are
+  greyscale at rest (`filter: grayscale(1); opacity: 0.62`); hovering a logo
+  (fine pointers only) pauses the strip, restores full colour and scales it
+  1.1× over 280 ms. JS clones the `.logo-carousel__set` for a seamless 44 s
+  marquee (2 identical sets, `translate3d(-50%, 0, 0)`), pausing only on
+  viewport hover (fine pointers) and off-screen (`IntersectionObserver`).
+  Without JS or under `prefers-reduced-motion` the clone is not created and the
+  logos show as a borderless static 4×2 grid (2 columns ≤ 980 px). Do not
+  reintroduce the old `.logo-wall` / full-colour-by-default grid, the right-hand
+  intro paragraph, a pause button, or the title above the carousel on desktop.
 - No sticky positioning anywhere: header, sub-nav, services photo panel,
   Why-Proficiency image and legal sidebar all scroll normally. The home hero
   is exactly the screen below the fixed navbar (`height: calc(100svh -
@@ -100,32 +110,33 @@
   identical 4-column × 3-row grid:
   `grid-template-rows: var(--hero-caption-h) minmax(0, 1fr) var(--hero-caption-h)`,
   `column-gap: var(--hero-gap)`, `row-gap: clamp(14px, 2.2vh, 24px)`, with
-  `--hero-caption-size: clamp(2.5rem, 6.1vw, 6.25rem)`,
+  `--hero-caption-size: clamp(2rem, 5vw, 5rem)`,
   `--hero-caption-lh: 0.86`,
   `--hero-caption-h: calc(var(--hero-caption-size) * var(--hero-caption-lh) * 2)`
-  (87.8 px type / 151 px caption row at 1440; 100 px max at 1920).
+  (72 px type / 124 px caption row at 1440; 80 px max at 1920 — deliberately
+  larger than round 17's 54.7 px but smaller than the 87.8 px first pass).
   Scaffolding photos (`--scaf1`, `--scaf2`) occupy columns 1–2 and span rows
   2–3 (starting **below** the left caption); crane photos (`--crane1`,
   `--crane2`) occupy columns 3–4 and span rows 1–2 (starting at the top of
   the frame, **above** the right caption). All four photos end up the same
-  height (inner height − caption row − row gap: 541 px at 1440×900), with
+  height (inner height − caption row − row gap: ≈ 568 px at 1440×900), with
   the left pair offset down by one caption row + gap. `.hero__h1`
   (`pointer-events: none`, `z-index: 5`) shows only **Metal / Scaffolding**
   above the two left photos (row 1, columns 1–2, `text-align: left`, flush
-  left to the frame) and **Crane / Dealer** below the two right photos (row
-  3, columns 3–4, `text-align: right`, flush right to the frame), each
-  stacked on **two lines** with `<br>` (`Metal <br>Scaffolding`, `Crane
+  left to the frame) and **Tower Crane / Dealer** below the two right photos
+  (row 3, columns 3–4, `text-align: right`, flush right to the frame), each
+  stacked on **two lines** with `<br>` (`Metal <br>Scaffolding`, `Tower Crane
   <br>Dealer` — keep the space before `<br>` so `textContent` still reads
-  "Metal Scaffolding" / "Crane Dealer") — ink `--ink` on white, weight 800,
-  `font-stretch: 122%`, `letter-spacing: -0.035em`; phones (≤ 600 px)
-  override `--hero-caption-size: clamp(1.25rem, 7vw, 2.25rem)`,
+  "Metal Scaffolding" / "Tower Crane Dealer") — ink `--ink` on white, weight
+  800, `font-stretch: 122%`, `letter-spacing: -0.035em`; phones (≤ 600 px)
+  override `--hero-caption-size: clamp(1.18rem, 6.2vw, 2rem)`,
   `--hero-caption-lh: 0.9`, `font-stretch: 106%`,
-  `letter-spacing: -0.04em` (27.3 px at 390) so "Scaffolding" always fits
-  its half; no text-shadow, panel, glow or gradient. Keep the full
-  client-specified H1 text: `<span class="sr-only">Professional </span>` and
+  `letter-spacing: -0.04em` (24.2 px at 390) so "Scaffolding" and "Tower
+  Crane" always fit their halves; no text-shadow, panel, glow or gradient.
+  Keep the full H1 text: `<span class="sr-only">Professional </span>` and
   `<span class="sr-only"> Sale &amp; Rental and </span>` flank the two
   strongs so `textContent` stays "Professional Metal Scaffolding Sale &
-  Rental and Crane Dealer".
+  Rental and Tower Crane Dealer".
   **Hovering a photo pops it up gently** (`.hero__shot:hover`:
   `scale(var(--pop-s))` = **1.03**, `filter: brightness(1.05)`, inset
   highlight + a **much more subtle soft shadow** (`0 12px 28px -8px

@@ -950,7 +950,7 @@ h3 {
   --hero-gap: clamp(8px, 1.4vw, 22px);
   --hero-row-gap: clamp(14px, 2.2vh, 24px);
   --hero-pad: clamp(28px, 4vw, 56px);
-  --hero-caption-size: clamp(2.5rem, 6.1vw, 6.25rem);
+  --hero-caption-size: clamp(2rem, 5vw, 5rem);
   --hero-caption-lh: 0.86;
   --hero-caption-h: calc(var(--hero-caption-size) * var(--hero-caption-lh) * 2);
   --pop-s: 1.03;
@@ -1116,7 +1116,7 @@ h3 {
 }
 @media (max-width: 600px) {
   .hero {
-    --hero-caption-size: clamp(1.25rem, 7vw, 2.25rem);
+    --hero-caption-size: clamp(1.18rem, 6.2vw, 2rem);
     --hero-caption-lh: 0.9;
   }
   .hero__word {
@@ -1190,46 +1190,38 @@ h3 {
 
 /* ---------- Clients carousel & agencies ---------- */
 .trust {
-  padding-top: clamp(40px, 4.8vw, 72px);
-  padding-bottom: clamp(34px, 4.2vw, 60px);
+  padding-top: clamp(20px, 2.2vw, 32px);
+  padding-bottom: clamp(26px, 3vw, 44px);
 }
-.trust__head {
+.trust__inner {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--gutter);
-  row-gap: 16px;
-  align-items: end;
-  margin-bottom: clamp(26px, 3vw, 40px);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 9fr);
+  column-gap: clamp(26px, 3.4vw, 52px);
+  align-items: center;
 }
 .trust__title {
-  grid-column: 1 / 9;
+  min-width: 0;
 }
 .trust__title .section-head__aside {
-  margin-bottom: 16px;
+  margin-bottom: 10px;
 }
 .trust__title h2 {
-  font-size: clamp(1.75rem, 3.2vw, 2.7rem);
-  line-height: 1.05;
-  letter-spacing: -0.028em;
-}
-.trust__intro {
-  grid-column: 9 / 13;
-  font-size: 15px;
-  line-height: 1.55;
-  color: var(--muted);
-  padding-bottom: 0.2em;
+  font-size: clamp(1.35rem, 2.2vw, 2.05rem);
+  line-height: 1.08;
+  letter-spacing: -0.026em;
 }
 
 /* Client logo carousel.
    Static 4×2 grid by default and under reduced motion / no JS; once JS adds
-   .is-active, the duplicated track scrolls continuously and pauses on hover,
-   off-screen, or via the Pause/Play button. Logos stay greyscale until hover. */
+   .is-active, the duplicated track scrolls continuously and pauses on hover
+   or off-screen. Logos stay greyscale until hover. */
 .logo-carousel {
-  --logo-cell-w: clamp(220px, 22vw, 300px);
-  --logo-cell-h: 98px;
-  --logo-cell-gap: clamp(16px, 1.8vw, 24px);
+  --logo-cell-w: clamp(200px, 19vw, 260px);
+  --logo-cell-h: 96px;
+  --logo-cell-gap: clamp(14px, 1.8vw, 22px);
   --logo-marquee-duration: 44s;
   position: relative;
+  min-width: 0;
 }
 .logo-carousel__set {
   display: grid;
@@ -1241,7 +1233,7 @@ h3 {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 104px;
+  min-height: 96px;
   padding: 8px 10px;
 }
 .logo-carousel__cell img {
@@ -1280,7 +1272,7 @@ h3 {
 }
 .logo-carousel.is-active .logo-carousel__viewport {
   overflow: hidden;
-  padding-block: 14px;
+  padding-block: 12px;
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 3.5%, #000 96.5%, transparent 100%);
   mask-image: linear-gradient(90deg, transparent 0, #000 3.5%, #000 96.5%, transparent 100%);
 }
@@ -1301,7 +1293,6 @@ h3 {
   min-height: var(--logo-cell-h);
   padding: 8px var(--logo-cell-gap);
 }
-.logo-carousel.is-active.is-paused .logo-carousel__track,
 .logo-carousel.is-active.is-offscreen .logo-carousel__track {
   animation-play-state: paused;
 }
@@ -1312,61 +1303,6 @@ h3 {
   to {
     transform: translate3d(-50%, 0, 0);
   }
-}
-.logo-carousel__foot {
-  display: none;
-  justify-content: flex-end;
-  margin-top: 4px;
-}
-.logo-carousel.is-active .logo-carousel__foot {
-  display: flex;
-}
-.logo-carousel__toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  min-height: 36px;
-  padding: 7px 12px;
-  font: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: 0.02em;
-  color: var(--muted);
-  background: transparent;
-  border: 1px solid var(--line-2);
-  border-radius: 2px;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  transition: color 0.2s var(--ease), border-color 0.2s var(--ease),
-    background-color 0.2s var(--ease), transform 160ms var(--ease-out);
-}
-.logo-carousel__toggle[hidden] {
-  display: none;
-}
-.logo-carousel__toggle:hover {
-  color: var(--ink);
-  border-color: var(--ink);
-}
-.logo-carousel__toggle:active {
-  transform: scale(0.97);
-}
-.logo-carousel__toggle:focus-visible {
-  outline: 2px solid var(--accent-ink);
-  outline-offset: 2px;
-}
-.logo-carousel__toggle svg {
-  flex: none;
-}
-.logo-carousel__icon--play {
-  display: none;
-}
-.logo-carousel.is-paused .logo-carousel__toggle .logo-carousel__icon--pause {
-  display: none;
-}
-.logo-carousel.is-paused .logo-carousel__toggle .logo-carousel__icon--play {
-  display: block;
 }
 
 /* Agencies — manufacturers represented by Proficiency in Hong Kong */
@@ -3768,24 +3704,23 @@ h3 {
     grid-column: 1 / 13;
     grid-row: auto;
   }
-  .trust__title,
-  .trust__intro {
-    grid-column: 1 / 13;
+  .trust__inner {
+    column-gap: clamp(22px, 3vw, 34px);
   }
-  .trust__intro {
-    max-width: 56ch;
+  .trust__title h2 {
+    font-size: clamp(1.2rem, 2.2vw, 1.65rem);
   }
   .logo-carousel {
-    --logo-cell-w: clamp(190px, 27vw, 260px);
-    --logo-cell-h: 90px;
-    --logo-cell-gap: clamp(14px, 2.4vw, 22px);
+    --logo-cell-w: clamp(160px, 21vw, 200px);
+    --logo-cell-h: 86px;
+    --logo-cell-gap: clamp(12px, 2vw, 18px);
   }
   .logo-carousel__set {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
   }
   .logo-carousel__cell {
-    min-height: 92px;
+    min-height: 86px;
     padding: 6px 8px;
   }
   .logo-carousel__cell img {
@@ -3950,6 +3885,18 @@ h3 {
     transform: translate(0, -50%);
     right: 6px;
   }
+  .trust__inner {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 16px;
+  }
+  .trust__title h2 {
+    font-size: clamp(1.45rem, 5vw, 1.9rem);
+  }
+  .logo-carousel {
+    --logo-cell-w: clamp(160px, 44vw, 200px);
+    --logo-cell-h: 80px;
+    --logo-cell-gap: 14px;
+  }
 }
 
 @media (max-width: 560px) {
@@ -3983,11 +3930,6 @@ h3 {
   }
   .quote-form {
     padding: 22px 18px;
-  }
-  .logo-carousel {
-    --logo-cell-w: clamp(168px, 46vw, 200px);
-    --logo-cell-h: 80px;
-    --logo-cell-gap: 14px;
   }
   .logo-carousel__cell {
     min-height: 76px;
