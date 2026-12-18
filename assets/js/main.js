@@ -367,8 +367,9 @@
   }
 
   /* ---------- Top navigation bar: slides up slowly after 30px of downward scroll ----------
-     - scrolling down by 30px (beyond the first 30px of the page) tucks it up out of view
-     - scrolling back up by 30px, or returning to within 30px of the top, brings it back */
+     - stays pinned until the page has scrolled 600px
+     - scrolling down by 30px beyond that tucks it up out of view
+     - scrolling back up by 30px, or returning to within 600px of the top, brings it back */
   var siteHeader = $(".site-header");
   if (siteHeader) {
     var hdLastY = Math.max(window.scrollY, 0);
@@ -376,10 +377,11 @@
     var hdUp = 0;
     var hdTicking = false;
     var hdThreshold = 30;
+    var hdHideAfter = 600;
     var updateHeader = function () {
       var y = Math.max(window.scrollY, 0);
       var dy = y - hdLastY;
-      if (y <= hdThreshold) {
+      if (y <= hdHideAfter) {
         siteHeader.classList.remove("is-away");
         hdDown = 0;
         hdUp = 0;
