@@ -50,34 +50,38 @@
   fills the first viewport (`calc(100svh - header)`) and carries the
   `.hero__scroll` cue to `#stats`. It is an **editorial cover** designed for
   first-sight clarity (research: `docs/HERO-RESEARCH.md`; tested by
-  `test_round12.js`): copy left (client-specified H1, one-sentence lede, two
-  CTAs, one quiet `.hero__note` line with the 24-hour / 1-day promise) and two
-  bare **captioned photographic plates** right (2-up under the copy on
-  ≤980 px): `Metal Scaffolding` · "Sale & rental" · `scaffolders-sky.jpg` ·
-  SCAFOM-RUX logo → `services.html#scaffolding`, and `Crane Dealer` · "Only
-  agent in Hong Kong" · `city-of-dreams-tall.jpg` · Wolffkran logo →
-  `services.html#cranes`. Keep those titles, photographs, caption lines and
-  partner marks — they are what make the two business lines readable at a
-  glance. Do not bring back boxed cards, numbered kickers, arrow chips, bullet
-  dashes or a looping scroll button (they read as AI template tells). The hero
-  title is client-specified: "Professional Metal Scaffolding Sale & Rental and
-  Crane Dealer", with "Metal Scaffolding" and "Crane Dealer" in
-  `<strong class="xbold">` (weight 800) and "Sale & Rental" in `.hero__keep`
-  (nowrap); `.xbold` is nowrap from 340 px, so the title wraps as 4 clean lines
-  on desktop/phones and 2 lines on tablets. On the home page, Our Services
-  (`#services-title`, "Our Services") is the second content section, right
-  after the hero + stats strip.
+  `test_round12.js`): a **photo wall** of four tall photographs in two pairs
+  (client sketch concept) — left pair `scaffolders-sky.jpg` +
+  `tsing-yi-data-centre.jpg` → `services.html#scaffolding`, right pair
+  `city-of-dreams-tall.jpg` + `hero-city-of-dreams.jpg` →
+  `services.html#cranes` — with the client-specified H1 set large in a **white
+  radial glow ellipse** over each pair (`.hero__h1` overlay, `pointer-events:
+  none`, spans `.hero__side`: *Professional / Metal Scaffolding / Sale &
+  Rental* | *and / Crane Dealer*; keep the exact `textContent`). **Hovering a
+  photo pops it up** (`.hero__shot:hover`: `translateY(var(--pop-y))
+  scale(var(--pop-s))`, two-layer shadow, `z-index: 4`, 450 ms `--ease-out`,
+  gated behind `@media (hover: hover) and (pointer: fine)`; `:active` drops to
+  0.99; `:focus-visible` lifts + outline; reduced motion resets it; keep the
+  meta/foot clearance so a lifted photo never covers text). Under the wall the
+  two-row `.hero__foot` holds the lede + CTAs, the quiet `.hero__note` line
+  (24 hours / 1 day) and `.hero__marks` (SCAFOM-RUX, Wolffkran logos). Do not
+  bring back boxed cards, numbered kickers, arrow chips, bullet dashes or a
+  looping scroll button (they read as AI template tells). "Sale & Rental" is
+  `.hero__keep` (nowrap) and `.xbold` is nowrap, so both bold phrases stay on
+  one line at every size. On the home page, Our Services (`#services-title`,
+  "Our Services") is the second content section, right after the hero + stats
+  strip.
 - Design taste (Emil Kowalski — `emil-design-eng` + `choreograph`, installed at
   `~/.config/opencode/skills/`, source `github.com/emilkowalski/skills`, MIT):
-  one entrance per container (`.hero__copy` and `.hero__plates` rise once,
-  600 ms `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)`, plates 70 ms behind —
-  never per-child stagger); UI interactions stay crisp (≤ 300 ms; press
-  feedback `:active { transform: scale(0.97) }` on `.btn` and the scroll cue;
-  `.plate:active` 0.985); hover motion is gated behind
-  `@media (hover: hover) and (pointer: fine)`; no infinite decorative loops;
-  never animate from `scale(0)`; specify exact transition properties (no
-  `transition: all`). Start new components from these rules before inventing a
-  card or badge.
+  one entrance per container (the whole `.hero__layout` rises once, 600 ms
+  `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)` — never per-child stagger); UI
+  interactions stay crisp (≤ 300 ms; press feedback `:active { transform:
+  scale(0.97) }` on `.btn` and the scroll cue; `.hero__shot:active` 0.99);
+  motion that moves (the photo hover pop, 450 ms, and scroll-cue hover) is
+  gated behind `@media (hover: hover) and (pointer: fine)`; no infinite
+  decorative loops; never animate from `scale(0)`; specify exact transition
+  properties (no `transition: all`). Start new components from these rules
+  before inventing a card or badge.
 - Layout rule: no block should leave an obviously empty right side — three-item
   grids span three columns (`.process-grid--3`), and text inside agency cards,
   leader rows, FAQ answers and the About team note fills its column (no `ch`
