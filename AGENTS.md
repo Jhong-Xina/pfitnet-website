@@ -47,41 +47,46 @@
   still animates whenever it is reached).
 - No sticky positioning anywhere: header, sub-nav, services photo panel,
   Why-Proficiency image and legal sidebar all scroll normally. The home hero
-  fills the first viewport (`calc(100svh - header)`) and carries the
-  `.hero__scroll` cue to `#stats`. It is an **editorial cover** designed for
-  first-sight clarity (research: `docs/HERO-RESEARCH.md`; tested by
-  `test_round12.js`): a **photo wall** of four tall photographs in two pairs
-  (client sketch concept) — left pair `scaffolders-sky.jpg` +
-  `tsing-yi-data-centre.jpg` → `services.html#scaffolding`, right pair
+  is exactly the screen below the fixed navbar (`height: calc(100svh -
+  var(--header-h))`, overflow hidden) and is a **full-bleed four-photo wall**
+  (client sketch concept, round 15; tested by `test_round12.js`): four equal
+  vertical photos edge to edge in one 4-column grid with the **same gap
+  between every photo** (`--hero-gap: clamp(4px, 0.42vw, 6px)`), no container
+  margins, no pairs: photos 1–2 `scaffolders-sky.jpg` +
+  `tsing-yi-data-centre.jpg` → `services.html#scaffolding`; photos 3–4
   `city-of-dreams-tall.jpg` + `hero-city-of-dreams.jpg` →
-  `services.html#cranes` — with the client-specified H1 set large in a **white
-  radial glow ellipse** over each pair (`.hero__h1` overlay, `pointer-events:
-  none`, spans `.hero__side`: *Professional / Metal Scaffolding / Sale &
-  Rental* | *and / Crane Dealer*; keep the exact `textContent`). **Hovering a
-  photo pops it up** (`.hero__shot:hover`: `translateY(var(--pop-y))
-  scale(var(--pop-s))`, two-layer shadow, `z-index: 4`, 450 ms `--ease-out`,
-  gated behind `@media (hover: hover) and (pointer: fine)`; `:active` drops to
-  0.99; `:focus-visible` lifts + outline; reduced motion resets it; keep the
-  meta/foot clearance so a lifted photo never covers text). Under the wall the
-  two-row `.hero__foot` holds the lede + CTAs, the quiet `.hero__note` line
-  (24 hours / 1 day) and `.hero__marks` (SCAFOM-RUX, Wolffkran logos). Do not
-  bring back boxed cards, numbered kickers, arrow chips, bullet dashes or a
-  looping scroll button (they read as AI template tells). "Sale & Rental" is
-  `.hero__keep` (nowrap) and `.xbold` is nowrap, so both bold phrases stay on
-  one line at every size. On the home page, Our Services (`#services-title`,
-  "Our Services") is the second content section, right after the hero + stats
-  strip.
+  `services.html#cranes`. The hero contains **nothing else** except the H1
+  overlay (no CTA, lede, proof line, partner marks, meta or scroll cue — the
+  client asked for only the photos and the two words). The overlay
+  (`.hero__h1`, `position: absolute; inset: 0; pointer-events: none`) shows
+  only **Metal Scaffolding** (left half, grid columns 1–3) and **Crane
+  Dealer** (right half, 3–5) — white, weight 800, `clamp(1.9rem, 5.2vw,
+  5.75rem)`, heavy multi-layer dark drop shadows, no glow/gradient; on
+  phones each word wraps to two lines inside its half. Keep the full
+  client-specified H1 text: `<span class="sr-only">Professional </span>` and
+  `<span class="sr-only"> Sale &amp; Rental and </span>` flank the two strongs
+  so `textContent` stays "Professional Metal Scaffolding Sale & Rental and
+  Crane Dealer". **Hovering a photo pops it up** (`.hero__shot:hover`:
+  `scale(var(--pop-s))` = 1.06, `filter: brightness(1.05)`, inset highlight +
+  deep two-layer shadow, `z-index: 4`, 450 ms `--ease-out`, gated behind
+  `@media (hover: hover) and (pointer: fine)`; `:active` scale 0.995;
+  `:focus-visible` pop + white outline; the reduced-motion block resets
+  z-index/transform/filter/shadow). The H1 rises once (`heroRise` 600 ms
+  `--ease-out`). Do not bring back boxed cards, numbered kickers, arrow
+  chips, bullet dashes, glow ellipses or a looping scroll button (AI template
+  tells the client rejected). On the home page, Our Services
+  (`#services-title`, "Our Services") is the second content section, right
+  after the hero + stats strip.
 - Design taste (Emil Kowalski — `emil-design-eng` + `choreograph`, installed at
   `~/.config/opencode/skills/`, source `github.com/emilkowalski/skills`, MIT):
-  one entrance per container (the whole `.hero__layout` rises once, 600 ms
-  `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)` — never per-child stagger); UI
-  interactions stay crisp (≤ 300 ms; press feedback `:active { transform:
-  scale(0.97) }` on `.btn` and the scroll cue; `.hero__shot:active` 0.99);
-  motion that moves (the photo hover pop, 450 ms, and scroll-cue hover) is
-  gated behind `@media (hover: hover) and (pointer: fine)`; no infinite
-  decorative loops; never animate from `scale(0)`; specify exact transition
-  properties (no `transition: all`). Start new components from these rules
-  before inventing a card or badge.
+  one entrance per container (the hero H1 rises once, 600 ms `--ease-out:
+  cubic-bezier(0.23, 1, 0.32, 1)` — never per-child stagger); UI interactions
+  stay crisp (≤ 300 ms; press feedback `:active { transform: scale(0.97) }`
+  on `.btn`; `.hero__shot:active` 0.995); motion that moves (the photo hover
+  pop, 450 ms) is gated behind `@media (hover: hover) and (pointer: fine)`;
+  no infinite decorative loops; never animate from `scale(0)`; specify exact
+  transition properties (no `transition: all`). Start new components from
+  these rules before inventing a card or badge.
 - Layout rule: no block should leave an obviously empty right side — three-item
   grids span three columns (`.process-grid--3`), and text inside agency cards,
   leader rows, FAQ answers and the About team note fills its column (no `ch`

@@ -54,6 +54,32 @@ def build_photos():
         print(f"photo {dst:40s} {im.size} {os.path.getsize(os.path.join(OUT, dst)) // 1024} KB")
 
 
+RESPONSIVE_WIDTHS = (480, 800, 1200)
+
+
+def build_responsive():
+    """Generate responsive width variants for the JPEG photographs.
+
+    Each variant is only written when it is narrower than the original (never
+    upscaled). The original file stays the fallback `src`; HTML `srcset` lists
+    the variants + original. Keeps mobile transfer sizes small (Core Web Vitals).
+    """
+    import glob
+    for path in sorted(glob.glob(os.path.join(OUT, "*.jpg"))):
+        name = os.path.basename(path)
+        if name == "og-image.jpg":
+            continue
+        stem = name[:-4]
+        im = Image.open(path).convert("RGB")
+        for w in RESPONSIVE_WIDTHS:
+            if w >= im.width:
+                continue
+            h = round(im.height * w / im.width)
+            out = os.path.join(OUT, f"{stem}-{w}w.jpg")
+            im.resize((w, h), Image.LANCZOS).save(out, "JPEG", quality=78, optimize=True, progressive=True)
+            print(f"resp  {os.path.basename(out):44s} {w}x{h} {os.path.getsize(out) // 1024} KB")
+
+
 def trim(im, bg=None, tol=18):
     """Trim uniform borders (top/bottom/left/right)."""
     rgb = im.convert("RGB")
@@ -167,7 +193,8 @@ def build_brand():
     mark.save(os.path.join(OUT, "logo-mark.png"), "PNG", optimize=True)
 
     # Favicons: white tile + icon (reads well on any browser chrome)
-    for size, name in ((32, "favicon-32.png"), (180, "apple-touch-icon.png"), (192, "icon-192.png"), (512, "icon-512.png")):
+    # Google Search favicons must be a multiple of 48px square (48, 96, 192, 512).
+    for size, name in ((32, "favicon-32.png"), (48, "favicon-48.png"), (96, "favicon-96.png"), (180, "apple-touch-icon.png"), (192, "icon-192.png"), (512, "icon-512.png")):
         ic = icon_on_circle(size, bg=(255, 255, 255, 0), pad=0.10, circle=(255, 255, 255, 255))
         ic.save(os.path.join(OUT, name), "PNG", optimize=True)
 
@@ -192,7 +219,7 @@ def build_brand():
     d.rectangle((72, 388, 132, 396), fill=(228, 80, 26, 255))
     d.text((72, 416), "PROFICIENCY (HK) LIMITED", font=f_big, fill=(255, 255, 255, 255))
     d.text((72, 508), "Scaffolding · Crane sales & rental · Site safety", font=f_mid, fill=(236, 234, 229, 255))
-    d.text((72, 560), "Sole Hong Kong agent for SCAFOM-RUX, Wolffkran and Kroll", font=f_small, fill=(228, 80, 26, 255))
+    d.text((72, 560), "Sole Hong Kong agent for SCAFOM-RUX · Only agent for Wolffkran", font=f_small, fill=(228, 80, 26, 255))
     base.convert("RGB").save(os.path.join(OUT, "og-image.jpg"), "JPEG", quality=84, optimize=True, progressive=True)
     print("brand assets written")
 
@@ -207,6 +234,7 @@ def build_docs():
 
 if __name__ == "__main__":
     build_photos()
+    build_responsive()
     build_logos()
     build_brand()
     build_docs()

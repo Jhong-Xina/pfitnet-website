@@ -222,10 +222,13 @@
       var cap = svcItems[idx] && svcItems[idx].getAttribute("data-caption");
       if (svcCaption && cap) svcCaption.textContent = cap;
       if (svcCaptionText && cap) svcCaptionText.textContent = cap;
-      // ensure the active image has a source (lazy -> eager when needed)
+      // load the active panel photograph on demand (inactive ones stay unloaded)
       var activeImg = svcImgs[idx];
-      if (activeImg && activeImg.dataset.src && !activeImg.getAttribute("src")) {
+      if (activeImg && activeImg.dataset.src) {
         activeImg.setAttribute("src", activeImg.dataset.src);
+        if (activeImg.dataset.srcset) activeImg.setAttribute("srcset", activeImg.dataset.srcset);
+        activeImg.removeAttribute("data-src");
+        activeImg.removeAttribute("data-srcset");
       }
     };
     svcItems.forEach(function (item, i) {
@@ -369,6 +372,8 @@
         var btn = $(".g-item__btn", item);
         var img = $("img", btn);
         lbImg.src = btn.getAttribute("data-full") || img.currentSrc || img.src;
+        if (img.getAttribute("width")) lbImg.setAttribute("width", img.getAttribute("width"));
+        if (img.getAttribute("height")) lbImg.setAttribute("height", img.getAttribute("height"));
         lbImg.alt = img.alt || "";
         lbTitle.textContent = btn.getAttribute("data-title") || img.alt || "";
         lbCap.textContent = btn.getAttribute("data-caption") || "";
@@ -669,6 +674,25 @@
       });
     }
   }
+
+  /* ---------- Click-to-load Google Maps (contact page) ----------
+     Keeping the Maps iframe out of the initial page load avoids ~3.9 MB of
+     third-party requests and improves INP / page experience. The visitor can
+     also open the location directly in Google Maps from the placeholder. */
+  $$("[data-map-load]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var frame = btn.closest(".map-card__frame");
+      if (!frame) return;
+      var iframe = document.createElement("iframe");
+      iframe.src = btn.getAttribute("data-src") || "";
+      iframe.title = btn.getAttribute("data-title") || "Map";
+      iframe.loading = "lazy";
+      iframe.setAttribute("referrerpolicy", "no-referrer-when-downgrade");
+      iframe.setAttribute("allowfullscreen", "");
+      frame.innerHTML = "";
+      frame.appendChild(iframe);
+    });
+  });
 
   /* ---------- Section load-in on scroll (progressive enhancement) ----------
      Every <section> in <main> (except the hero, which has its own entrance)

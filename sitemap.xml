@@ -1,8 +1,148 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.pfitnet.com/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://www.pfitnet.com/about.html</loc><changefreq>yearly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.pfitnet.com/services.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://www.pfitnet.com/projects.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.pfitnet.com/contact.html</loc><changefreq>yearly</changefreq><priority>0.9</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.16">
+  <url>
+    <loc>https://www.pfitnet.com/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <image:image>
+      <image:loc>https://www.pfitnet.com/assets/img/scaffolders-sky.jpg</image:loc>
+      <image:title>Scaffolders erecting a modular metal access scaffold on a Hong Kong building site</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pfitnet.com/assets/img/tsing-yi-data-centre.jpg</image:loc>
+      <image:title>Metal scaffolding around a building under construction in Tsing Yi</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pfitnet.com/assets/img/city-of-dreams-tall.jpg</image:loc>
+      <image:title>Red tower cranes rising beside the City of Dreams resort under construction in Cotai, Macau</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pfitnet.com/assets/img/hero-city-of-dreams.jpg</image:loc>
+      <image:title>Red tower cranes above the City of Dreams building under construction in Macau</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pfitnet.com/assets/img/parisian-macau-wolffkran.jpg</image:loc>
+      <image:title>Red and white Wolffkran tower crane beside a high-rise building under construction at The Parisian Macao</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pfitnet.com/assets/img/kai-tak-aerial.jpg</image:loc>
+      <image:title>Aerial view of Kai Tak Sports Park under construction, with the stadium bowl, tower cranes and Kowloon skyline behind</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pfitnet.com/assets/img/city-of-dreams-kroll.jpg</image:loc>
+      <image:title>Red Kroll tower cranes on the City of Dreams construction site in Macau</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.pfitnet.com/about.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <image:image>
+      <image:loc>https://www.pfitnet.com/assets/img/central-kowloon-bypass-gantry.jpg</image:loc>
+      <image:title>Yellow gantry crane and blue lifting platform at work inside a tunnel on the Central Kowloon Bypass project</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pfitnet.com/assets/img/team-safety-briefing.jpg</image:loc>
+      <image:title>Proficiency site team in orange high-visibility clothing and hard hats listening to a safety briefing</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.pfitnet.com/services.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <image:image>
+      <image:loc>https://www.pfitnet.com/assets/img/hanging-platform-service.jpg</image:loc>
+      <image:title>Custom steel hanging platform suspended beside scaffold tubes on a building site</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pfitnet.com/assets/img/city-of-dreams-cranes.jpg</image:loc>
+      <image:title>Red Kroll tower cranes rising beside the City of Dreams resort under construction in Macau</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pfitnet.com/assets/img/liebherr-200ech-2013.jpg</image:loc>
+      <image:title>Liebherr 200 EC-H 10 Litronic tower crane with a white ship in the background at the harbour</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pfitnet.com/assets/img/liebherr-200ech-2012.jpg</image:loc>
+      <image:title>Yellow Liebherr tower crane against a blue sky with clouds</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pfitnet.com/assets/img/ai-lifting-hook.jpg</image:loc>
+      <image:title>AI lifting hook monitoring device with camera detail views on a light background</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pfitnet.com/assets/img/team-safety-briefing.jpg</image:loc>
+      <image:title>Site team in orange high-visibility clothing and hard hats in a briefing on site</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pfitnet.com/assets/img/kai-tak-truss-c-scaffold.jpg</image:loc>
+      <image:title>Access scaffolding erected around large white tubular steel trusses at Kai Tak Sports Park</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.pfitnet.com/projects.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <image:image>
+      <image:loc>https://www.pfitnet.com/assets/img/kai-tak-truss-jacking-tower.jpg</image:loc>
+      <image:title>Steel scaffolding tower built around a temporary jacking structure for roof trusses</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pfitnet.com/assets/img/parisian-macau-wolffkran.jpg</image:loc>
+      <image:title>Red and white Wolffkran tower crane beside a high-rise building under construction</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pfitnet.com/assets/img/kai-tak-hanging-platform.jpg</image:loc>
+      <image:title>Scaffolding and hanging platform installed beneath a steel walkway structure</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pfitnet.com/assets/img/city-of-dreams-kroll.jpg</image:loc>
+      <image:title>Red Kroll tower cranes on the City of Dreams construction site in Macau</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pfitnet.com/assets/img/kai-tak-aerial.jpg</image:loc>
+      <image:title>Aerial view of the Kai Tak Sports Park stadium bowl under construction with tower cranes and Kowloon behind</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pfitnet.com/assets/img/city-of-dreams-tall.jpg</image:loc>
+      <image:title>Tall red Kroll tower cranes against a blue sky beside the City of Dreams tower</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pfitnet.com/assets/img/gantry-subcontractor.jpg</image:loc>
+      <image:title>Aerial view of a large yellow gantry crane spanning a construction site with workers below</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pfitnet.com/assets/img/tsing-yi-data-centre.jpg</image:loc>
+      <image:title>Multi-level metal scaffolding with green safety netting covering the facade of a building</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pfitnet.com/assets/img/kai-tak-portal-gantry.jpg</image:loc>
+      <image:title>Long yellow-edged access platform suspended beneath roof trusses at Kai Tak Sports Park</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pfitnet.com/assets/img/reproping.jpg</image:loc>
+      <image:title>Worker in yellow hard hat beside heavy-duty red and grey shoring props and formwork</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pfitnet.com/assets/img/central-kowloon-bypass-gantry.jpg</image:loc>
+      <image:title>Yellow gantry crane with a blue mechanical arm working inside a tunnel on the Central Kowloon Bypass</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pfitnet.com/assets/img/kai-tak-truss-c-scaffold.jpg</image:loc>
+      <image:title>Dense steel access scaffolding built around large white tubular trusses during assembly</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pfitnet.com/assets/img/mtr-tung-chung-noise-barrier.jpg</image:loc>
+      <image:title>Long steel walkway access scaffold with stairs and a blue sheet along a site hoarding in Tung Chung</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pfitnet.com/assets/img/suspended-staircase.jpg</image:loc>
+      <image:title>Suspended access platform and staircase scaffold fixed to the side of a building</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pfitnet.com/assets/img/tmclk-north-venture-shaft.jpg</image:loc>
+      <image:title>Aerial view of a large reinforced-concrete foundation and shaft construction site</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.pfitnet.com/contact.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
 </urlset>

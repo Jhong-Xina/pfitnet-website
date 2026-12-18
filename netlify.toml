@@ -8,6 +8,50 @@
   ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)README.md' ':(exclude)AGENTS.md' ':(exclude)docs' ':(exclude)tools' ':(exclude).gitignore'"
 
 # ---------------------------------------------------------------------------
+# Canonical host: apex → www (HTTPS is enforced in Netlify domain settings)
+# ---------------------------------------------------------------------------
+[[redirects]]
+  from = "https://pfitnet.com/*"
+  to = "https://www.pfitnet.com/:splat"
+  status = 301
+  force = true
+
+# ---------------------------------------------------------------------------
+# Netlify Pretty URLs can serve /about as well as /about.html. Redirect the
+# extensionless duplicates to the canonical .html URLs used in canonicals,
+# internal links and sitemap.xml.
+# ---------------------------------------------------------------------------
+[[redirects]]
+  from = "/about"
+  to = "/about.html"
+  status = 301
+
+[[redirects]]
+  from = "/services"
+  to = "/services.html"
+  status = 301
+
+[[redirects]]
+  from = "/projects"
+  to = "/projects.html"
+  status = 301
+
+[[redirects]]
+  from = "/contact"
+  to = "/contact.html"
+  status = 301
+
+[[redirects]]
+  from = "/terms"
+  to = "/terms.html"
+  status = 301
+
+[[redirects]]
+  from = "/legal"
+  to = "/legal.html"
+  status = 301
+
+# ---------------------------------------------------------------------------
 # Legacy URLs from the former Google Sites website → new pages (permanent 301)
 # ---------------------------------------------------------------------------
 [[redirects]]

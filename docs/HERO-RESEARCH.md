@@ -128,55 +128,52 @@ A first-time visitor — a Hong Kong main contractor, a site agent or a develope
 
 1. **Metal Scaffolding** — and that Proficiency both sells and rents it;
 2. **Crane Dealer** — and that this is a dealership (Wolffkran, the only agent in Hong Kong);
-3. **What to do next** — request a quotation, with a 24-hour response promise.
+3. **What to do next** — *Request a quote* sits permanently in the fixed top bar.
 
-The client-specified H1 already carries the exact words; the design job is to make those words **visual, physical and proven** without the template tells ("feature cards", numbered kickers, arrow chips) that make a page read as machine-made. The final concept came from the client's own sketch (round 14, `IMG_0056.HEIC`, 18 Dec 2026): four tall photographs arranged as two pairs — scaffolding on the left, cranes on the right — with a **white radial glow** behind the text that sits across each pair's seam, and the photo under the pointer **popping up** when hovered.
-
-- **Photo wall, two pairs:** `scaffolders-sky.jpg` + `tsing-yi-data-centre.jpg` (left pair → Services › Scaffolding) and `city-of-dreams-tall.jpg` + `hero-city-of-dreams.jpg` (right pair → Services › Cranes). Each photo is its own link; hovering one lifts it out of the wall (scale 1.05, 8 px rise, soft shadow, above its neighbour) while the glow text sits above and lets pointer events through.
-- **Glow headline:** the sentence is split across the two pairs — left glow *Professional / **Metal Scaffolding** / Sale & Rental*, right glow *and / **Crane Dealer***. A soft white ellipse (radial gradient, solid white core fading to transparent) keeps the ink type perfectly legible over the photographs.
-- **Foot under the wall:** one-sentence lede left, primary + secondary CTA right; second row with the 24-hour / 1-day proof line left and small SCAFOM-RUX / Wolffkran marks right; a plain "Scroll ↓" text cue at the bottom centre.
+The final concept is the client's own sketch (`IMG_0056.HEIC`, 18 Dec 2026) taken to its simplest, most confident form (round 15): **four tall vertical photographs filling the entire screen below the navbar**, one uniform gap between every photo — no grouping into pairs, no cards, no copy, no buttons, no scroll cue — and just two words over them: **Metal Scaffolding** on the left half and **Crane Dealer** on the right half, set large in white with heavy drop shadows (round 14's white glow ellipse was removed in favour of the shadows). The photographs are the product proof, the words are the category label, and the shadow gives the type the weight it needs over busy imagery without any panel or glow behind it.
 
 ---
 
-## 6. The implemented hero (rounds 12–14: editorial cover → photo wall + glow)
+## 6. The implemented hero (rounds 12–15: editorial cover → photo wall + glow → full-bleed four-photo wall)
 
 ### Structure
 
 | Desktop (≥ 981 px) | Tablet (601–980 px) | Phone (≤ 600 px) |
 |---|---|---|
-| Container 1320: meta row, photo wall (two pairs side by side, 6 px seam inside each pair, 16–28 px gutter between pairs, each photo ≈ 320×522 at 1440), foot (two rows), text scroll cue | Copy foot stacked; pairs remain side by side (shots ≈ 177×340 at 820), glow headline on each pair; everything fits the first viewport | Pairs stack vertically (scaffolding poster above crane poster), each pair two photos side by side (≈ 173×179 at 390); glow text centred on each pair; foot below; fits 390×844 and 430×932 |
+| `height: calc(100svh − header)`; four equal columns edge to edge, gap `clamp(4px, 0.42vw, 6px)`; photos ≈ 356×824 at 1440 (ratio 0.43) | Same four-column wall, gap 4 px; photos ≈ 202×834 at 820 | Same four-column wall, gap 4 px; photos ≈ 95×778 at 390 — tall slivers; each word wraps to two lines inside its own half |
 
-**Copy / H1:** the client-specified sentence is set as one `<h1>` whose two `<span class="hero__side">` children are grid items of the overlay (centred on the two pairs). Left: kicker "Professional", `<strong class="xbold">Metal Scaffolding</strong>` (weight 800, 4.35 vw → 62.6 px at 1440, nowrap), "Sale & Rental" (`.hero__keep`, nowrap). Right: kicker "and", `<strong class="xbold">Crane Dealer</strong>` (nowrap). `textContent` stays exactly "Professional Metal Scaffolding Sale & Rental and Crane Dealer". `pointer-events: none` on the overlay lets hover/click pass through to the photo below.
+**Nothing in the hero except the wall and the words** (client request: "no need to show request a quotation or a description or anything yet … only the four vertical photos"). The meta line, lede, CTAs, proof line, partner marks, captions and scroll cue were all removed from the hero; the top bar's "Request a quote" remains.
 
-**Photographs (4 links):**
+**Photographs (4 links, one per column, equal gap between all four):**
 
-| Pair | Link | Photos | Crop (`object-position`) |
+| Column | Link | Photo | `object-position` |
 |---|---|---|---|
-| Left — scaffolding | `services.html#scaffolding` | `scaffolders-sky.jpg` (955×628), `tsing-yi-data-centre.jpg` (1265×1200) | `80% 45%`, `50% 50%` |
-| Right — cranes | `services.html#cranes` | `city-of-dreams-tall.jpg` (1200×1330), `hero-city-of-dreams.jpg` (2000×1500) | `50% 42%`, `52% 50%` |
+| 1 | `services.html#scaffolding` | `scaffolders-sky.jpg` (955×628) | `62% 45%` |
+| 2 | `services.html#scaffolding` | `tsing-yi-data-centre.jpg` (1265×1200) | `50% 50%` |
+| 3 | `services.html#cranes` | `city-of-dreams-tall.jpg` (1200×1330) | `50% 42%` |
+| 4 | `services.html#cranes` | `hero-city-of-dreams.jpg` (2000×1500) | `50% 50%` |
 
-**Glow:** each `.hero__side::before` is an ellipse (`width 108%`, `height clamp(140px, 44%, 250px)`, `border-radius: 50%`) filled with `radial-gradient(closest-side, #fff 0%, #fff 46%, rgba(255,255,255,.97) 60%, rgba(255,255,255,.82) 76%, rgba(255,255,255,.42) 90%, transparent 100%)`; the text block sits ~6% above the ellipse centre, matching the sketch's upper-middle placement.
+**Words:** one `<h1 id="hero-title">` overlay (`position: absolute; inset: 0; pointer-events: none; z-index: 5`), laid out on the same four-column grid with the same gap so each word centres on its half: `<span class="sr-only">Professional </span><strong class="xbold hero__word hero__word--left">Metal Scaffolding</strong><span class="sr-only"> Sale &amp; Rental and </span><strong class="xbold hero__word hero__word--right">Crane Dealer</strong>` — `textContent` stays exactly "Professional Metal Scaffolding Sale & Rental and Crane Dealer". The words are white (`#fff`), weight 800, `font-stretch: 106%`, `letter-spacing: −0.045em`, `font-size: clamp(1.9rem, 5.2vw, 5.75rem)` (74.9 px at 1440; 31.2 px → two balanced lines per half at 390), centred vertically in the hero, with a five-layer dark `text-shadow` (up to 90 px blur, alphas 0.55–0.8). No background, no gradient, no glow.
 
-**Hover pop (photos):** on hover-capable pointers (`.hero` custom properties `--pop-y: -8px; --pop-s: 1.05`), hovering a `.hero__shot` applies `transform: translateY(var(--pop-y)) scale(var(--pop-s))`, a two-layer semi-transparent shadow (`0 34px 64px -18px rgba(19,21,24,.5), 0 12px 24px -12px rgba(19,21,24,.28)`), `z-index: 4` above its neighbour, over 450 ms `--ease-out`. Clearances were tuned so a lifted photo never touches the meta line (≥ 3 px) or the foot (≥ 19 px). Keyboard `:focus-visible` gets the same lift plus an `accent-ink` outline. Pressing (`:active`) drops it to `translateY(-2px) scale(0.99)` in 120 ms. Under `prefers-reduced-motion: reduce` the transforms are removed.
+**Hover pop:** kept from round 14 and tuned for the full-height wall. On hover-capable fine pointers, hovering a `.hero__shot` applies `transform: scale(1.06)`, `filter: brightness(1.05)`, an inset 1 px white highlight and a deep two-layer shadow (`0 22px 54px 6px rgba(0,0,0,.62), 0 0 110px 26px rgba(0,0,0,.55)`), `z-index: 4` above its neighbours, over 450 ms `--ease-out`. The scaled photo overlaps each neighbour by ~8–10 px and darkens it with the shadow, so the popped photo reads as lifting off the wall. Clearances are inherent (the photo is clipped at the viewport edges by the hero's `overflow: hidden`). `:focus-visible` gets the same pop with a white outline; `:active` drops to `scale(0.995)` in 120 ms. The reduced-motion block resets `z-index`, `transform`, `filter` and `box-shadow` on hover/focus/active.
 
-**Foot & scroll cue:** `.hero__lede` (cols 1–7) and CTAs (cols 7–13, right-aligned) on row 1; `.hero__note` "Quotations and method statements within 24 hours · Work starting as soon as 1 day after confirmation." (cols 1–8) and `.hero__marks` (SCAFOM-RUX 13 px, Wolffkran 17 px; cols 8–13) on row 2. Plain "Scroll ↓" text cue, no pill/border, arrow nudges 2 px only on hover.
+**Entrance:** only the H1 overlay animates, once: `heroRise 600ms cubic-bezier(0.23, 1, 0.32, 1)` (fade + 12 px rise). The photos themselves are static until hovered.
 
 ### How the design answers §4
 
 | Research finding | Implementation |
 |---|---|
-| Name the category | Split H1 set large in two glows: **Metal Scaffolding** (with "Professional" / "Sale & Rental") and **Crane Dealer** (with "and") |
-| Show the product | Four real site photographs, two per trade, as the wall itself |
-| Two offerings need two doors | Left pair links to Services › Scaffolding, right pair to Services › Cranes |
-| Proof + partner brand above the fold | SCAFOM-RUX and Wolffkran marks beside the proof line; meta "Established 2004" |
-| Risk reducer + timeframe next to the CTA | Proof line directly under the CTA row |
-| One primary + one quieter CTA | Filled "Request a quotation" + underlined "Explore our services" |
-| Mobile first screen | Everything — meta, both pairs with their glow headline, foot and scroll cue — fits 390×844 and 430×932; 375×667 shows both pairs starting in the first screen |
+| Name the category | Only two visible words, huge: **Metal Scaffolding** (left half) and **Crane Dealer** (right half) |
+| Show the product | The product photographs *are* the entire hero — two scaffolding, two crane |
+| Two offerings need two doors | Columns 1–2 link to Services › Scaffolding; columns 3–4 to Services › Cranes |
+| First-sight proof | Machine-scale photography with real site work; the partner and proof details live below the fold in Our Partners / stats, and the top bar carries the quote CTA |
+| One primary CTA | "Request a quote" in the fixed top bar (the only CTA visible on the first screen) |
+| Mobile first screen | The same four-column wall fills the phone screen below the navbar; the two words stack to two lines inside their halves |
 
 ### Verification
 
-- `test_round12.js` (research harness, **72 checks**): first-viewport fit at 1920/1600/1440/1366/1280/1024 px; four photo links in two pairs and all images + marks loaded; tall portrait geometry, equal pairs, seam vs gutter; absolute H1 overlay with radial white glow on each half, centred on its pair, `pointer-events: none`; H1 text, weights, unbroken phrases and fit inside each half; foot rows, proof line, marks, plain scroll cue; one entrance for the whole block (`heroRise 600ms cubic-bezier(0.23, 1, 0.32, 1)`); tablet 820×900 & 768×1024; phones 430×932 / 390×844 / 375×667 (stacked pairs, glow centred on each); click-through to Services › Scaffolding and Services › Cranes; hover pop (scale 1.05, lift −8 px, shadow, z-index 4, neighbour untouched, no overlap with meta/foot), hover through the glow onto the next photo, reset on leave, press feedback 0.99, hover/focus/reduced-motion rules present, no horizontal overflow, reduced-motion static.
-- Existing suites remain green: layout 24/24 (8 pages × 3 widths), features 28/28, hero/spacing/animation 17/17, nav/sidebar 18/18, inlined CSS + terms 7/7, scroll-spy 8/8, tab enlarge 5/5, round-8 8/8, round-9 17/17, round-10 23/23, interactions 20/20.
+- `test_round12.js` (research harness, **67 checks**): hero is exactly the screen below the navbar at 1920/1600/1440/1366/1280/1024 px, 820×900, 768×1024, 430×932, 390×844, 375×667, 360×740; only the wall + headline exist in the hero (no buttons/meta/lede/note/marks/scroll cue); four equal full-height photos edge to edge with one uniform gap (3.5–6.5 px, max difference ≤ 1.2 px); four linked photos and images loaded with alt text; full H1 text preserved in sr-only spans, only "Metal Scaffolding" / "Crane Dealer" visible; words centred at 25% / 75% of the width, single line on desktop/tablet, two balanced lines inside each half on phones, white with ≥ 4 shadow layers up to 90 px blur and zero gradients; overlay `pointer-events: none`; hover pop (scale 1.06, z-index 4, shadow, brightness) through the word area with neighbour untouched, switching to the crane photo on the right, reset on leave; press feedback 0.995; click-through to Services › Scaffolding and Services › Cranes; hover/focus/reduced-motion rules present; reduced motion static; no overflow.
+- Existing suites remain green: layout 24/24 (8 pages × 3 widths), features 28/28, hero/spacing/animation 16/16 (full-screen hero, H1, no fold line, load-in, 1280×720 fit), nav/sidebar 18/18, inlined CSS + terms 7/7, scroll-spy 8/8, tab enlarge 5/5, round-8 8/8, round-9 17/17, round-10 23/23, interactions 20/20.
 
 ---
 
@@ -184,29 +181,29 @@ The client-specified H1 already carries the exact words; the design job is to ma
 
 **Skill downloaded:** [`emilkowalski/skills`](https://github.com/emilkowalski/skills) (MIT, commit `82d613b`, 17 Dec 2026). Installed for OpenCode at `~/.config/opencode/skills/` (`emil-design-eng` main skill + `choreograph`, `remove-animations`, `ui-cheatsheet.md`, `performance-cheatsheet.md`); clone kept at `../pfitnet-research/emil-skills`.
 
-The round-12 first-sight build (two bordered, numbered pillar cards with circular arrow chips and a two-item bullet list) scored well on clarity but read as generic AI output: duplicated boxed cards, "01 / 02" micro-kickers, arrow buttons, orange dash bullets, per-child entrance stagger and a looping bounce on a circular scroll button are template tells. The skill's review checklist was applied; the round-14 photo-wall concept keeps the restraint (no boxes, no kickers, no chips, quiet text cue, one entrance) while giving the photographs and the glow headline the whole stage, and adds the hover pop as the one tactile interaction.
+The round-12 first-sight build (two bordered, numbered pillar cards with circular arrow chips and a two-item bullet list) scored well on clarity but read as generic AI output: duplicated boxed cards, "01 / 02" micro-kickers, arrow buttons, orange dash bullets, per-child entrance stagger and a looping bounce on a circular scroll button are template tells. The skill's review checklist was applied and carried through the later client-driven iterations into the final four-photo wall.
 
-| Before (round-12 build) | After (round-14 photo wall) | Why |
+| Before (round-12 build) | After (round-15 photo wall) | Why |
 |---|---|---|
-| Two bordered equal cards (`border`, white fill) with `01 SALE & RENTAL` / `02 ONLY AGENT` kickers and circular arrow chips | Four tall photographs in two pairs; split H1 in a white radial glow over each pair; whole photos are the links | Boxes + numbers + chips are the SaaS feature-card template; the client sketch turns the photographs and the two trade names into the hero itself |
-| Bullet-dash proof list | One quiet proof line under the CTAs + small partner marks | Same 24-hour / 1-day facts and agency proof with less chrome |
-| Circular bordered scroll button with infinite `scrollNudge` animation | Plain "Scroll ↓" text cue; arrow nudges 2 px only while hovered | Infinite loops are decoration that fails the skill's animation gate |
-| Per-child stagger on 5 copy children + 2 cards + image scale-in | One entrance for the whole hero block: `.hero__layout` rises 12 px + fades once, 600 ms `cubic-bezier(0.23, 1, 0.32, 1)`; nothing staggered inside | Choreograph rule: one entrance per container; strong custom ease-out |
-| No press feedback; static photos | Hovered photo pops: `translateY(-8px) scale(1.05)` + soft two-layer shadow + `z-index: 4`, 450 ms `--ease-out`, gated behind `@media (hover: hover) and (pointer: fine)`; pressing drops it to 0.99; `:focus-visible` gets the same lift + outline | Tactile, physical response tied to the pointer; touch devices do not inherit sticky hover; clearances tuned so it never covers meta or foot text |
-| `.btn` press had no feedback; hover on all pointers | `.btn:active` / `.hero__scroll:active` scale 0.97 (160 ms); scroll-cue hover gated; reduced-motion resets all transforms | Buttons must feel responsive on pointer-down; motion collapses under reduced motion |
+| Two bordered equal cards (`border`, white fill) with `01 SALE & RENTAL` / `02 ONLY AGENT` kickers and circular arrow chips | Four equal full-height photos edge to edge with one gap; whole photos are the links | No card chrome at all — the work itself is the hero |
+| Two-item proof list with orange dash bullets; lede; CTAs; partner marks; scroll cue | Removed from the hero at client request (the navbar carries "Request a quote"); only the two words remain over the photos | The brief is the category, readable in one second; nothing competes with the photographs |
+| Circular bordered scroll button with infinite `scrollNudge` animation | Removed — no idle motion in the hero | Infinite loops are decoration that fails the skill's animation gate |
+| Per-child stagger on 5 copy children + 2 cards + image scale-in | One entrance: the H1 overlay rises 12 px + fades once, 600 ms `cubic-bezier(0.23, 1, 0.32, 1)`; photos are static | Choreograph rule: one entrance per container; strong custom ease-out |
+| Photos static, no press feedback | Hovering a photo pops it off the wall: `scale(1.06)` + `brightness(1.05)` + inset highlight + deep two-layer shadow + `z-index: 4`, 450 ms `--ease-out`, gated behind `@media (hover: hover) and (pointer: fine)`; `:active` 0.995; `:focus-visible` same pop + white outline; reduced motion resets everything | Tactile, physical feedback tied to the pointer; touch devices do not inherit sticky hover; the words sit above (`z-index: 5`) and ignore pointers so hover works through them |
+| White glow ellipse behind the words (round 14) | Removed; white words with a five-layer dark drop shadow (up to 90 px blur) instead | Client direction; shadow gives weight and separation without a panel or glow |
+| `.btn` press had no feedback | `.btn:active` scale 0.97 (160 ms) | Buttons must feel responsive on pointer-down |
 | Global `--ease` only | Added `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)` token | Built-in easings lack punch; matches the skill's UI easing guidance |
 
-**Choreograph timeline (hero entrance):**
+**Choreograph timeline (hero):**
 
 | Element | Role | Starts | Duration | Motion | Relationship |
 |---|---|---|---|---|---|
-| `.hero__layout` (meta, photo wall + glow headline, foot) | Lead | 0 ms | 600 ms | fade + 12 px rise, `--ease-out` | — |
-| `.hero__scroll` | Static | — | — | — | — |
-| `.hero__shot` (on hover) | Feedback | on pointer enter | 450 ms | lift −8 px + scale 1.05 + shadow, `--ease-out` | Only while hovered; press drops to 0.99 in 120 ms |
+| `.hero__h1` (the two words) | Lead | 0 ms | 600 ms | fade + 12 px rise, `--ease-out` | — |
+| `.hero__shot` (on hover) | Feedback | on pointer enter | 450 ms | scale 1.06 + brightness + shadow, `--ease-out` | Only while hovered; press drops to 0.995 in 120 ms |
 
-**What does not move, and why:** everything inside the hero block (no per-child stagger — the container carries it, as one entrance per container); the glow ellipse and photos at rest; the scroll cue arrow until hovered; the partner marks and proof line.
+**What does not move, and why:** the four photographs at rest (they are the page; motion is reserved for the hovered photo); the sr-only spans; the words after their single rise.
 
-**Reduced motion:** `.hero__layout` has no animation; hover/focus/active transforms on `.hero__shot` are reset to none; the site-wide reduced-motion rule collapses transitions.
+**Reduced motion:** the H1 has no animation at all; hover/focus/active on `.hero__shot` are reset to `z-index: 1`, `transform: none`, `filter: none`, `box-shadow: none`; the site-wide reduced-motion rule collapses all transitions.
 
 ---
 

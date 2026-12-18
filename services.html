@@ -3,17 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Our Services — Proficiency (HK) Limited</title>
-  <meta name="description" content="Metal scaffolding, tower crane sales and rental, AI construction equipment for 4S compliance, site consultations and custom works in Hong Kong — from Proficiency (HK) Limited. Quotations within 24 hours.">
+  <title>Scaffolding, Cranes &amp; Site Services in Hong Kong | Proficiency</title>
+  <meta name="description" content="Metal scaffolding, tower crane sales and rental, 4S-ready AI equipment, site consultations and custom works in Hong Kong. Quotations within 24 hours.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://www.pfitnet.com/services.html">
   <meta name="theme-color" content="#ffffff">
-  <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/img/favicon-48.png" sizes="48x48" type="image/png">
+  <link rel="icon" href="assets/img/favicon-96.png" sizes="96x96" type="image/png">
+  <link rel="icon" href="assets/img/icon-192.png" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta property="og:locale" content="en_HK">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Proficiency (HK) Limited">
-  <meta property="og:title" content="Our Services — Proficiency (HK) Limited">
-  <meta property="og:description" content="Scaffolding, cranes, AI construction equipment, site consultations and custom works — supplied and supported by one team.">
+  <meta property="og:title" content="Scaffolding, Cranes &amp; Site Services in Hong Kong | Proficiency">
+  <meta property="og:description" content="Metal scaffolding, tower crane sales and rental, 4S-ready AI equipment, site consultations and custom works in Hong Kong. Quotations within 24 hours.">
   <meta property="og:image" content="https://www.pfitnet.com/assets/img/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kai Tak Sports Park under construction with tower cranes above the stadium bowl — Proficiency (HK) Limited">
   <meta property="og:url" content="https://www.pfitnet.com/services.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Scaffolding, Cranes &amp; Site Services in Hong Kong | Proficiency">
+  <meta name="twitter:description" content="Metal scaffolding, tower crane sales and rental, 4S-ready AI equipment, site consultations and custom works in Hong Kong. Quotations within 24 hours.">
+  <meta name="twitter:image" content="https://www.pfitnet.com/assets/img/og-image.jpg">
+  <meta name="twitter:image:alt" content="Kai Tak Sports Park under construction with tower cranes above the stadium bowl — Proficiency (HK) Limited">
   <link rel="preload" href="assets/fonts/archivo-normal.woff2" as="font" type="font/woff2" crossorigin>
   <style data-inline-css="assets/css/main.css">
 /* ==========================================================================
@@ -98,6 +113,18 @@ body {
 }
 body.no-scroll {
   overflow: hidden;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 img,
 svg,
@@ -730,91 +757,20 @@ h3 {
   align-self: start;
 }
 
-/* ---------- Hero ---------- */
+/* ---------- Hero: full-bleed four-photo wall ---------- */
 .hero {
-  --pair-gap: clamp(16px, 2vw, 28px);
-  --seam-gap: 6px;
-  --pop-y: -8px;
-  --pop-s: 1.05;
+  --hero-gap: clamp(4px, 0.42vw, 6px);
+  --pop-s: 1.06;
   position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: calc(100vh - var(--header-h));
-  min-height: calc(100svh - var(--header-h));
-  padding-top: clamp(18px, 2.6vh, 30px);
-  padding-bottom: clamp(72px, 8vw, 104px);
+  height: calc(100vh - var(--header-h));
+  height: calc(100svh - var(--header-h));
+  min-height: 420px;
   overflow: hidden;
 }
-.hero__scroll {
-  position: absolute;
-  z-index: 6;
-  left: 50%;
-  bottom: clamp(12px, 1.8vw, 20px);
-  transform: translateX(-50%);
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 10px 12px;
-  color: var(--muted);
-  font-size: 12.5px;
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: 0.01em;
-  text-decoration: none;
-  transition: color 150ms var(--ease-out), transform 160ms var(--ease-out);
-}
-.hero__scroll svg {
-  flex: none;
-  transition: transform 200ms var(--ease-out);
-}
-@media (hover: hover) and (pointer: fine) {
-  .hero__scroll:hover {
-    color: var(--ink);
-  }
-  .hero__scroll:hover svg {
-    transform: translateY(2px);
-  }
-}
-.hero__scroll:active {
-  transform: translateX(-50%) scale(0.97);
-}
-.hero__layout {
+.hero__wall {
   display: grid;
-  row-gap: clamp(16px, 2vw, 24px);
-}
-.hero__meta {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 0;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--muted);
-}
-.hero__meta::before {
-  content: "";
-  width: 28px;
-  height: 2px;
-  background: var(--accent);
-  flex: none;
-}
-
-/* Photo wall: four tall photographs in two pairs — scaffolding (left) and cranes (right). */
-.hero__stage {
-  position: relative;
-  height: clamp(380px, 58vh, 620px);
-}
-.hero__pairs {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: var(--pair-gap);
-  height: 100%;
-}
-.hero__pair {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: var(--seam-gap);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--hero-gap);
   height: 100%;
 }
 .hero__shot {
@@ -833,7 +789,7 @@ h3 {
   object-fit: cover;
 }
 .hero__shot--scaf1 img {
-  object-position: 80% 45%;
+  object-position: 62% 45%;
 }
 .hero__shot--scaf2 img {
   object-position: 50% 50%;
@@ -842,32 +798,39 @@ h3 {
   object-position: 50% 42%;
 }
 .hero__shot--crane2 img {
-  object-position: 52% 50%;
+  object-position: 50% 50%;
 }
-/* Hovering a photo lifts it out of the wall: scale, rise, soft shadow, above its neighbour. */
+/* Hovering a photo pops it up out of the wall: it scales, sits above its neighbours and casts a soft shadow. */
 @media (hover: hover) and (pointer: fine) {
   .hero__shot {
-    transition: transform 450ms var(--ease-out), box-shadow 450ms var(--ease-out);
+    transition: transform 450ms var(--ease-out), box-shadow 450ms var(--ease-out), filter 450ms var(--ease-out);
   }
   .hero__shot:hover {
     z-index: 4;
-    transform: translateY(var(--pop-y)) scale(var(--pop-s));
-    box-shadow: 0 34px 64px -18px rgba(19, 21, 24, 0.5), 0 12px 24px -12px rgba(19, 21, 24, 0.28);
+    transform: scale(var(--pop-s));
+    filter: brightness(1.05);
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.22),
+      0 22px 54px 6px rgba(0, 0, 0, 0.62),
+      0 0 110px 26px rgba(0, 0, 0, 0.55);
   }
 }
 .hero__shot:focus-visible {
   z-index: 4;
-  outline: 2px solid var(--accent-ink);
-  outline-offset: 4px;
-  transform: translateY(var(--pop-y)) scale(var(--pop-s));
-  box-shadow: 0 34px 64px -18px rgba(19, 21, 24, 0.5), 0 12px 24px -12px rgba(19, 21, 24, 0.28);
+  outline: 2px solid #fff;
+  outline-offset: -3px;
+  transform: scale(var(--pop-s));
+  filter: brightness(1.05);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.22),
+    0 22px 54px 6px rgba(0, 0, 0, 0.62),
+    0 0 110px 26px rgba(0, 0, 0, 0.55);
 }
 .hero__shot:active {
-  transform: translateY(-2px) scale(0.99);
+  transform: scale(0.995);
   transition-duration: 120ms;
 }
-
-/* White glow ellipse behind the two halves of the headline (one per photo pair). */
+/* Two words over the wall: "Metal Scaffolding" on the left, "Crane Dealer" on the right, white with heavy shadows. */
 .hero__h1 {
   position: absolute;
   inset: 0;
@@ -875,118 +838,37 @@ h3 {
   margin: 0;
   pointer-events: none;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: var(--pair-gap);
-  font-size: inherit;
-  line-height: inherit;
-}
-.hero__side {
-  position: relative;
-  display: flex;
-  flex-direction: column;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--hero-gap);
   align-items: center;
-  justify-content: center;
-  padding: 0 3%;
-  text-align: center;
-  transform: translateY(-6%);
+  font-weight: 600;
 }
-.hero__side::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  left: 50%;
-  top: 50%;
-  width: 108%;
-  height: clamp(140px, 44%, 250px);
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  background: radial-gradient(closest-side, #fff 0%, #fff 46%, rgba(255, 255, 255, 0.97) 60%, rgba(255, 255, 255, 0.82) 76%, rgba(255, 255, 255, 0.42) 90%, rgba(255, 255, 255, 0) 100%);
-}
-.hero__kicker {
+.hero__word {
   display: block;
-  margin-bottom: clamp(8px, 1vw, 12px);
-  font-size: clamp(13px, 1.05vw, 15px);
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: 0.01em;
-  color: var(--muted);
-}
-.hero__side strong.xbold {
-  display: block;
-  font-size: clamp(2.4rem, 4.35vw, 4rem);
+  padding: 0 2%;
+  font-size: clamp(1.9rem, 5.2vw, 5.75rem);
   font-weight: 800;
   font-stretch: 106%;
-  line-height: 0.94;
+  line-height: 0.95;
   letter-spacing: -0.045em;
-  color: var(--ink);
+  color: #fff;
+  text-align: center;
   white-space: nowrap;
+  text-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.55),
+    0 3px 4px rgba(0, 0, 0, 0.8),
+    0 8px 18px rgba(0, 0, 0, 0.72),
+    0 18px 44px rgba(0, 0, 0, 0.7),
+    0 34px 90px rgba(0, 0, 0, 0.72);
 }
-.hero__keep {
-  display: block;
-  margin-top: clamp(8px, 1vw, 12px);
-  font-size: clamp(1.25rem, 2vw, 1.75rem);
-  font-weight: 600;
-  font-stretch: 104%;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-  white-space: nowrap;
+.hero__word--left {
+  grid-column: 1 / 3;
 }
-
-/* Foot: lede + CTAs, then the proof line and partner marks. */
-.hero__foot {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--gutter);
-  row-gap: 10px;
-  align-items: center;
+.hero__word--right {
+  grid-column: 3 / 5;
 }
-.hero__lede {
-  grid-column: 1 / 7;
-  margin: 0;
-  max-width: none;
-  font-size: clamp(1rem, 1.2vw, 1.125rem);
-  line-height: 1.55;
-}
-.hero__actions {
-  grid-column: 7 / 13;
-  justify-self: end;
-}
-.hero__actions .btn-row {
-  margin: 0;
-  gap: 14px 26px;
-}
-.hero__note {
-  grid-column: 1 / 8;
-  margin: 0;
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--muted);
-}
-.hero__marks {
-  grid-column: 8 / 13;
-  grid-row: 2;
-  justify-self: end;
-  display: flex;
-  align-items: center;
-  gap: clamp(14px, 1.6vw, 22px);
-}
-.hero__marks img {
-  display: block;
-  width: auto;
-  height: auto;
-  max-width: 100%;
-  object-fit: contain;
-}
-.hero__marks .mark--scafom {
-  max-height: 13px;
-}
-.hero__marks .mark--wolffkran {
-  max-height: 17px;
-}
-/* One entrance for the whole hero block. */
 @media (prefers-reduced-motion: no-preference) {
-  .hero__layout {
+  .hero__h1 {
     animation: heroRise 600ms var(--ease-out) both;
   }
 }
@@ -1004,7 +886,19 @@ h3 {
   .hero__shot:hover,
   .hero__shot:focus-visible,
   .hero__shot:active {
+    z-index: 1;
     transform: none;
+    filter: none;
+    box-shadow: none;
+  }
+}
+@media (max-width: 600px) {
+  .hero__word {
+    padding: 0 1%;
+    font-size: clamp(1.6rem, 8vw, 2.3rem);
+    line-height: 0.94;
+    white-space: normal;
+    text-wrap: balance;
   }
 }
 .figcaption-rule {
@@ -2589,6 +2483,7 @@ h3 {
 .g-item {
   break-inside: avoid;
   margin-bottom: clamp(26px, 3.2vw, 42px);
+  scroll-margin-top: 96px;
 }
 .g-item__btn {
   display: block;
@@ -3098,6 +2993,57 @@ h3 {
   color: var(--muted);
   line-height: 1.55;
 }
+/* Click-to-load map placeholder — the Google Maps iframe is only created on
+   request, so the contact page makes no third-party requests on first load. */
+.map-card__placeholder {
+  min-height: 340px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 28px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255, 126, 41, 0.1), transparent 58%),
+    var(--surface);
+}
+.map-card__placeholder svg {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  color: var(--accent-ink);
+}
+.map-card__address {
+  margin: 0;
+  max-width: 38ch;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--body);
+}
+.map-card__address strong {
+  display: block;
+  color: var(--ink);
+  font-weight: 600;
+}
+.map-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 18px;
+}
+.map-card__link {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.map-card__link:hover {
+  text-decoration-thickness: 2px;
+}
 
 /* ---------- Legal / Terms pages ---------- */
 .legal-layout {
@@ -3361,55 +3307,6 @@ h3 {
 /* ==========================================================================
    Responsive
    ========================================================================== */
-@media (min-width: 981px) and (max-height: 800px) {
-  .hero {
-    padding-top: 16px;
-    padding-bottom: 56px;
-  }
-  .hero__layout {
-    row-gap: 22px;
-  }
-  .hero__stage {
-    height: clamp(330px, 54vh, 470px);
-  }
-  .hero__side strong.xbold {
-    font-size: clamp(2rem, 3.65vw, 3rem);
-  }
-  .hero__keep {
-    margin-top: 8px;
-    font-size: clamp(1.1rem, 1.6vw, 1.4rem);
-  }
-  .hero__kicker {
-    margin-bottom: 7px;
-    font-size: 12.5px;
-  }
-  .hero__side::before {
-    height: clamp(130px, 46%, 220px);
-  }
-  .hero__foot {
-    row-gap: 8px;
-  }
-  .hero__lede {
-    font-size: clamp(0.95rem, 1.15vw, 1.05rem);
-  }
-  .hero__actions .btn-row {
-    gap: 12px 20px;
-  }
-  .hero .btn--lg {
-    padding: 14px 24px;
-    font-size: 15px;
-  }
-  .hero__note {
-    font-size: 12.5px;
-  }
-  .hero__marks .mark--scafom {
-    max-height: 12px;
-  }
-  .hero__marks .mark--wolffkran {
-    max-height: 15px;
-  }
-}
-
 @media (max-width: 1180px) {
   .site-nav {
     gap: 22px;
@@ -3481,106 +3378,6 @@ h3 {
   }
   .brand__name {
     font-size: 17px;
-  }
-
-  .hero {
-    --pop-y: -6px;
-    --pop-s: 1.04;
-    padding-top: 16px;
-    padding-bottom: 52px;
-  }
-  .hero__layout {
-    row-gap: 16px;
-  }
-  .hero__stage {
-    height: clamp(250px, 38vh, 340px);
-  }
-  .hero__side strong.xbold {
-    font-size: clamp(1.6rem, 4.3vw, 2.5rem);
-  }
-  .hero__keep {
-    margin-top: 6px;
-    font-size: clamp(1rem, 1.9vw, 1.25rem);
-  }
-  .hero__kicker {
-    margin-bottom: 6px;
-    font-size: 12.5px;
-  }
-  .hero__side::before {
-    height: clamp(120px, 46%, 200px);
-  }
-  .hero__foot {
-    grid-template-columns: 1fr;
-    row-gap: 11px;
-  }
-  .hero__lede,
-  .hero__actions,
-  .hero__note,
-  .hero__marks {
-    grid-column: 1 / -1;
-    grid-row: auto;
-    justify-self: start;
-  }
-  .hero__lede {
-    max-width: 58ch;
-    font-size: 16px;
-  }
-  .hero__actions .btn-row {
-    gap: 12px 24px;
-  }
-  .hero__note {
-    max-width: 62ch;
-    font-size: 13px;
-  }
-  .hero__marks {
-    gap: 18px;
-  }
-  .hero__marks .mark--scafom {
-    max-height: 12px;
-  }
-  .hero__marks .mark--wolffkran {
-    max-height: 15px;
-  }
-  @media (max-width: 600px) {
-    .hero__foot {
-      row-gap: 9px;
-    }
-    .hero__pairs {
-      grid-template-columns: 1fr;
-      row-gap: 10px;
-      height: auto;
-    }
-    .hero__pair {
-      column-gap: 5px;
-      height: clamp(150px, 46vw, 216px);
-    }
-    .hero__stage {
-      height: auto;
-    }
-    .hero__h1 {
-      grid-template-columns: 1fr;
-      grid-template-rows: 1fr 1fr;
-      row-gap: 10px;
-    }
-    .hero__side {
-      padding: 0 2%;
-      transform: translateY(-4%);
-    }
-    .hero__side::before {
-      width: 108%;
-      height: 118px;
-    }
-    .hero__side strong.xbold {
-      font-size: clamp(1.5rem, 7.4vw, 2.05rem);
-    }
-    .hero__keep {
-      margin-top: 4px;
-      font-size: 1rem;
-    }
-    .hero__kicker {
-      margin-bottom: 4px;
-      font-size: 12px;
-    }
   }
 
   .stats__grid {
@@ -3866,6 +3663,338 @@ h3 {
   }
 }
 </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "LocalBusiness",
+        "HomeAndConstructionBusiness"
+      ],
+      "@id": "https://www.pfitnet.com/#organization",
+      "name": "Proficiency (HK) Limited",
+      "legalName": "Proficiency (HK) Limited",
+      "alternateName": [
+        "Proficiency (HK) Ltd.",
+        "Proficiency HK"
+      ],
+      "description": "Hong Kong scaffolding and crane company providing metal scaffolding sale, rental and design, tower crane sales and rental, AI construction equipment and site consultation services.",
+      "url": "https://www.pfitnet.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.pfitnet.com/assets/img/icon-512.png",
+        "width": 512,
+        "height": 512,
+        "caption": "Proficiency (HK) Limited"
+      },
+      "image": [
+        "https://www.pfitnet.com/assets/img/og-image.jpg",
+        "https://www.pfitnet.com/assets/img/kai-tak-aerial.jpg"
+      ],
+      "telephone": "+85226606547",
+      "email": "rk123@pfitnet.com",
+      "foundingDate": "2004",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Unit B, 17/F, Seabright Plaza, 9–23 Shell Street",
+        "addressLocality": "Causeway Bay",
+        "addressRegion": "Hong Kong Island",
+        "addressCountry": "HK"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 22.286735,
+        "longitude": 114.192099
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "opens": "10:00",
+          "closes": "13:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "opens": "14:00",
+          "closes": "18:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Saturday",
+          "opens": "10:00",
+          "closes": "13:00"
+        }
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/company/pfitnet",
+        "https://www.facebook.com/ProficiencyHK/"
+      ],
+      "areaServed": {
+        "@type": "AdministrativeArea",
+        "name": "Hong Kong"
+      },
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "sales",
+          "telephone": "+85226606547",
+          "email": "rk123@pfitnet.com",
+          "availableLanguage": "en"
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.pfitnet.com/#website",
+      "url": "https://www.pfitnet.com/",
+      "name": "Proficiency (HK) Limited",
+      "alternateName": "Proficiency HK",
+      "inLanguage": "en-HK",
+      "publisher": {
+        "@id": "https://www.pfitnet.com/#organization"
+      },
+      "description": "Proficiency (HK) Limited — metal scaffolding sale and rental and crane dealer in Hong Kong."
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.pfitnet.com/services.html#webpage",
+      "url": "https://www.pfitnet.com/services.html",
+      "name": "Scaffolding, Cranes & Site Services in Hong Kong | Proficiency",
+      "description": "Metal scaffolding, tower crane sales and rental, 4S-ready AI equipment, site consultations and custom works in Hong Kong. Quotations within 24 hours.",
+      "isPartOf": {
+        "@id": "https://www.pfitnet.com/#website"
+      },
+      "about": {
+        "@id": "https://www.pfitnet.com/#organization"
+      },
+      "inLanguage": "en-HK",
+      "dateModified": "2026-12-18",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://www.pfitnet.com/assets/img/hanging-platform-service.jpg"
+      },
+      "breadcrumb": {
+        "@id": "https://www.pfitnet.com/services.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.pfitnet.com/services.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.pfitnet.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Services",
+          "item": "https://www.pfitnet.com/services.html"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.pfitnet.com/services.html#scaffolding",
+      "name": "Metal scaffolding sale, rental and design",
+      "serviceType": "Metal scaffolding",
+      "description": "Sale, rental and design of SCAFOM-RUX metal falsework, formwork, access platforms, noise-barrier and item-propping scaffolding in Hong Kong.",
+      "provider": {
+        "@id": "https://www.pfitnet.com/#organization"
+      },
+      "areaServed": {
+        "@type": "AdministrativeArea",
+        "name": "Hong Kong"
+      },
+      "url": "https://www.pfitnet.com/services.html#scaffolding",
+      "brand": {
+        "@type": "Brand",
+        "name": "SCAFOM-RUX"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.pfitnet.com/services.html#cranes",
+      "name": "Tower crane sales, rental and services",
+      "serviceType": "Tower crane sales and rental",
+      "description": "Sales and rental of flat-top and A-top tower cranes, luffing jib cranes, crawler and mobile cranes and gantry cranes in Hong Kong, including Wolffkran cranes.",
+      "provider": {
+        "@id": "https://www.pfitnet.com/#organization"
+      },
+      "areaServed": {
+        "@type": "AdministrativeArea",
+        "name": "Hong Kong"
+      },
+      "url": "https://www.pfitnet.com/services.html#cranes",
+      "brand": {
+        "@type": "Brand",
+        "name": "Wolffkran"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.pfitnet.com/services.html#ai-equipment",
+      "name": "AI construction equipment for 4S compliance",
+      "serviceType": "Construction equipment supply",
+      "description": "AI construction equipment for sale or rental to help Hong Kong construction sites comply with 4S safety requirements, including tower-crane monitor systems, pedestrian detection and site energy systems.",
+      "provider": {
+        "@id": "https://www.pfitnet.com/#organization"
+      },
+      "areaServed": {
+        "@type": "AdministrativeArea",
+        "name": "Hong Kong"
+      },
+      "url": "https://www.pfitnet.com/services.html#ai-equipment"
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.pfitnet.com/services.html#consultations",
+      "name": "Site consultation services",
+      "serviceType": "Construction site consultation",
+      "description": "Reports and practical advice on crane and scaffolding planning, erection, dismantling and positioning for Hong Kong construction projects.",
+      "provider": {
+        "@id": "https://www.pfitnet.com/#organization"
+      },
+      "areaServed": {
+        "@type": "AdministrativeArea",
+        "name": "Hong Kong"
+      },
+      "url": "https://www.pfitnet.com/services.html#consultations"
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.pfitnet.com/services.html#custom-works",
+      "name": "Custom works and construction enquiries",
+      "serviceType": "Custom construction works",
+      "description": "Custom construction works including steel structure manufacturing, bespoke access and hanging platforms, and other construction requests assessed on enquiry.",
+      "provider": {
+        "@id": "https://www.pfitnet.com/#organization"
+      },
+      "areaServed": {
+        "@type": "AdministrativeArea",
+        "name": "Hong Kong"
+      },
+      "url": "https://www.pfitnet.com/services.html#custom-works"
+    },
+    {
+      "@type": "Product",
+      "@id": "https://www.pfitnet.com/services.html#product-liebherr-200-ech-2013",
+      "name": "Liebherr 200 EC-H 10 Litronic tower crane (2013)",
+      "description": "Used 2013 Liebherr 200 EC-H 10 Litronic tower crane in stock at Proficiency (HK) Limited's Shek Kong yard. Maximum height 60 m, maximum boom length 60 m, maximum load 2650 kg at 60 m. Price on enquiry.",
+      "brand": {
+        "@type": "Brand",
+        "name": "Liebherr"
+      },
+      "manufacturer": {
+        "@type": "Organization",
+        "name": "Liebherr"
+      },
+      "model": "200 EC-H 10 Litronic",
+      "image": [
+        "https://www.pfitnet.com/assets/img/liebherr-200ech-2013.jpg"
+      ],
+      "url": "https://www.pfitnet.com/services.html#cranes-on-sale",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Year of manufacture",
+          "value": "2013"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Maximum height",
+          "value": "60 m"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Maximum boom length",
+          "value": "60 m"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Maximum load at 60 m",
+          "value": "2650 kg"
+        }
+      ],
+      "offers": {
+        "@type": "Offer",
+        "availability": "https://schema.org/InStock",
+        "itemCondition": "https://schema.org/UsedCondition",
+        "seller": {
+          "@id": "https://www.pfitnet.com/#organization"
+        },
+        "url": "https://www.pfitnet.com/services.html#cranes-on-sale"
+      }
+    },
+    {
+      "@type": "Product",
+      "@id": "https://www.pfitnet.com/services.html#product-liebherr-200-ech-2012",
+      "name": "Liebherr 200 EC-H 10 Litronic tower crane (2012)",
+      "description": "Used 2012 Liebherr 200 EC-H 10 Litronic tower crane in stock at Proficiency (HK) Limited's Shek Kong yard. Maximum height 60 m, maximum boom length 60 m, maximum load 2650 kg at 60 m. Price on enquiry.",
+      "brand": {
+        "@type": "Brand",
+        "name": "Liebherr"
+      },
+      "manufacturer": {
+        "@type": "Organization",
+        "name": "Liebherr"
+      },
+      "model": "200 EC-H 10 Litronic",
+      "image": [
+        "https://www.pfitnet.com/assets/img/liebherr-200ech-2012.jpg"
+      ],
+      "url": "https://www.pfitnet.com/services.html#cranes-on-sale",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Year of manufacture",
+          "value": "2012"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Maximum height",
+          "value": "60 m"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Maximum boom length",
+          "value": "60 m"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Maximum load at 60 m",
+          "value": "2650 kg"
+        }
+      ],
+      "offers": {
+        "@type": "Offer",
+        "availability": "https://schema.org/InStock",
+        "itemCondition": "https://schema.org/UsedCondition",
+        "seller": {
+          "@id": "https://www.pfitnet.com/#organization"
+        },
+        "url": "https://www.pfitnet.com/services.html#cranes-on-sale"
+      }
+    }
+  ]
+}
+  </script>
   <script src="assets/js/main.js" defer></script>
 </head>
 <body data-page="services">
@@ -3875,7 +4004,7 @@ h3 {
 <header class="site-header">
   <div class="container site-header__inner">
     <a class="brand" href="index.html" aria-label="Proficiency (HK) Limited — home">
-      <img class="brand__mark" src="assets/img/logo-mark.png" alt="" width="97" height="96">
+      <img class="brand__mark" src="assets/img/logo-mark.png" alt="" width="97" height="96" decoding="async">
       <span class="brand__type">
         <span class="brand__name">PROFICIENCY</span>
         <span class="brand__sub"><span>(HK)</span> LIMITED</span>
@@ -3949,7 +4078,7 @@ h3 {
         <a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Services</span>
       </nav>
       <div class="page-head__grid">
-        <h1 id="page-title">Our services</h1>
+        <h1 id="page-title">Scaffolding, crane and construction services in Hong Kong</h1>
         <p class="lede page-head__lede">Scaffolding, cranes, site safety technology and consultancy — specified, supplied and supported by one team.</p>
         <p class="page-head__meta"><strong>Quotations</strong> within 24 hours<br><strong>Drawings &amp; method statements</strong> included<br><strong>Mobilisation</strong> from 1 day after confirmation*</p>
       </div>
@@ -3975,7 +4104,7 @@ h3 {
   <section class="service-detail" id="scaffolding" aria-labelledby="svc-scaffolding">
     <figure class="service-detail__media reveal">
       <div class="frame">
-        <img src="assets/img/hanging-platform-service.jpg" alt="Custom steel hanging platform suspended beside scaffold tubes on a building site" width="768" height="774" loading="lazy" decoding="async">
+        <img src="assets/img/hanging-platform-service.jpg" alt="Custom steel hanging platform suspended beside scaffold tubes on a building site" width="768" height="774" decoding="async" srcset="assets/img/hanging-platform-service-480w.jpg 480w, assets/img/hanging-platform-service.jpg 768w" sizes="(max-width: 980px) 92vw, 48vw" fetchpriority="high">
       </div>
       <figcaption class="figcaption-rule">A custom hanging platform, designed and supplied for access beneath a walkway.</figcaption>
     </figure>
@@ -4012,7 +4141,7 @@ h3 {
       <div class="service-detail service-detail--flip">
         <figure class="service-detail__media">
           <div class="frame">
-            <img src="assets/img/city-of-dreams-cranes.jpg" alt="Red Kroll tower cranes rising beside the City of Dreams resort under construction in Macau" width="1280" height="1290" loading="lazy" decoding="async">
+            <img src="assets/img/city-of-dreams-cranes.jpg" alt="Red Kroll tower cranes rising beside the City of Dreams resort under construction in Macau" width="1280" height="1290" loading="lazy" decoding="async" srcset="assets/img/city-of-dreams-cranes-480w.jpg 480w, assets/img/city-of-dreams-cranes-800w.jpg 800w, assets/img/city-of-dreams-cranes-1200w.jpg 1200w, assets/img/city-of-dreams-cranes.jpg 1280w" sizes="(max-width: 980px) 92vw, 48vw">
           </div>
           <figcaption class="figcaption-rule">The construction of City of Dreams, Macau, using Kroll cranes provided by Proficiency.</figcaption>
         </figure>
@@ -4050,7 +4179,7 @@ h3 {
         <article class="crane-row" aria-labelledby="crane-2013">
         <figure class="crane-row__media reveal">
           <div class="frame">
-            <img src="assets/img/liebherr-200ech-2013.jpg" alt="Liebherr 200 EC-H 10 Litronic tower crane with a white ship in the background at the harbour" width="640" height="438" loading="lazy" decoding="async">
+            <img src="assets/img/liebherr-200ech-2013.jpg" alt="Liebherr 200 EC-H 10 Litronic tower crane with a white ship in the background at the harbour" width="640" height="438" loading="lazy" decoding="async" srcset="assets/img/liebherr-200ech-2013-480w.jpg 480w, assets/img/liebherr-200ech-2013.jpg 640w" sizes="(max-width: 980px) 92vw, 48vw">
           </div>
           <figcaption class="figcaption-rule">Liebherr 200 EC-H 10 Litronic — 2013 unit, in stock at our yard.</figcaption>
         </figure>
@@ -4078,7 +4207,7 @@ h3 {
         <article class="crane-row" aria-labelledby="crane-2012">
         <figure class="crane-row__media reveal">
           <div class="frame">
-            <img src="assets/img/liebherr-200ech-2012.jpg" alt="Yellow Liebherr tower crane against a blue sky with clouds" width="1280" height="964" loading="lazy" decoding="async">
+            <img src="assets/img/liebherr-200ech-2012.jpg" alt="Yellow Liebherr tower crane against a blue sky with clouds" width="1280" height="964" loading="lazy" decoding="async" srcset="assets/img/liebherr-200ech-2012-480w.jpg 480w, assets/img/liebherr-200ech-2012-800w.jpg 800w, assets/img/liebherr-200ech-2012-1200w.jpg 1200w, assets/img/liebherr-200ech-2012.jpg 1280w" sizes="(max-width: 980px) 92vw, 48vw">
           </div>
           <figcaption class="figcaption-rule">Liebherr 200 EC-H 10 Litronic — 2012 unit, in stock at our yard.</figcaption>
         </figure>
@@ -4136,7 +4265,7 @@ h3 {
   <section class="service-detail" id="ai-equipment" aria-labelledby="svc-ai">
     <figure class="service-detail__media reveal">
       <div class="frame">
-        <img src="assets/img/ai-lifting-hook.jpg" alt="AI lifting hook monitoring device with camera detail views on a light background" width="873" height="846" loading="lazy" decoding="async">
+        <img src="assets/img/ai-lifting-hook.jpg" alt="AI lifting hook monitoring device with camera detail views on a light background" width="873" height="846" loading="lazy" decoding="async" srcset="assets/img/ai-lifting-hook-480w.jpg 480w, assets/img/ai-lifting-hook-800w.jpg 800w, assets/img/ai-lifting-hook.jpg 873w" sizes="(max-width: 980px) 92vw, 48vw">
       </div>
       <figcaption class="figcaption-rule">AI-assisted lifting technology for tower crane operations.</figcaption>
     </figure>
@@ -4164,7 +4293,7 @@ h3 {
   <section class="service-detail service-detail--flip" id="consultations" aria-labelledby="svc-consult">
     <figure class="service-detail__media reveal">
       <div class="frame">
-        <img src="assets/img/team-safety-briefing.jpg" alt="Site team in orange high-visibility clothing and hard hats in a briefing on site" width="512" height="288" loading="lazy" decoding="async">
+        <img src="assets/img/team-safety-briefing.jpg" alt="Site team in orange high-visibility clothing and hard hats in a briefing on site" width="512" height="288" loading="lazy" decoding="async" srcset="assets/img/team-safety-briefing-480w.jpg 480w, assets/img/team-safety-briefing.jpg 512w" sizes="(max-width: 980px) 92vw, 48vw">
       </div>
       <figcaption class="figcaption-rule">Safety briefings and method statements before work starts on site.</figcaption>
     </figure>
@@ -4193,7 +4322,7 @@ h3 {
   <section class="service-detail" id="custom-works" aria-labelledby="svc-custom">
     <figure class="service-detail__media reveal">
       <div class="frame">
-        <img src="assets/img/kai-tak-truss-c-scaffold.jpg" alt="Access scaffolding erected around large white tubular steel trusses at Kai Tak Sports Park" width="950" height="578" loading="lazy" decoding="async">
+        <img src="assets/img/kai-tak-truss-c-scaffold.jpg" alt="Access scaffolding erected around large white tubular steel trusses at Kai Tak Sports Park" width="950" height="578" loading="lazy" decoding="async" srcset="assets/img/kai-tak-truss-c-scaffold-480w.jpg 480w, assets/img/kai-tak-truss-c-scaffold-800w.jpg 800w, assets/img/kai-tak-truss-c-scaffold.jpg 950w" sizes="(max-width: 980px) 92vw, 48vw">
       </div>
       <figcaption class="figcaption-rule">Access scaffolding provided for the assembly of Truss C, Kai Tak Sports Park.</figcaption>
     </figure>
