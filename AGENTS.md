@@ -123,8 +123,12 @@
   20 px at 1440). Photos 1–2 `hero-tall-scaffold-1.jpg` +
   `hero-tall-scaffold-2.jpg` → `services.html#scaffolding`; photos 3–4
   `hero-tall-crane-1.jpg` + `hero-tall-crane-2.jpg` → `services.html#cranes`
-  — native 2:3 portrait stock photographs (1000×1500 + 480w/800w `srcset`
-  variants, Pexels License; credits and source URLs in
+  — tall portrait photographs (photos 3–4 are 1000×1500 stock with
+  480w/800w/1000w `srcset` variants, Pexels License; **photos 1–2 are
+  client-supplied replacements** — photo 1 `hero-tall-scaffold-1.jpg` is
+  736×1309 with 480w/736w variants and `object-position: 46% 50%`; photo 2
+  `hero-tall-scaffold-2.jpg` is 864×1152 with 480w/800w/864w variants and
+  `object-position: 58% 50%` — credits and source URLs in
   `docs/CONTENT-INVENTORY.md` §4.1b). The hero contains **nothing else**
   except the wall and the H1 (no CTA, lede, proof line, partner marks, meta,
   image caption or scroll cue). Layout: `.hero__wall` and `.hero__h1` are

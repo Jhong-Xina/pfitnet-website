@@ -199,16 +199,16 @@ Captions were lightly copy-edited for grammar; one-sentence descriptors were add
 | `tsing-yi-data-centre.jpg` | e18a4301b94c | 1265×1200 | Projects (retired from home hero in round 16) |
 | `mtr-tung-chung-noise-barrier.jpg` | 788d0114ad07 | 826×784 | Projects |
 
-### 4.1b Hero wall stock photography (round 16 — Pexels License, free for commercial use, no attribution required; credited here)
+### 4.1b Hero wall photography (photos 3–4 Pexels License; photos 1–2 client-supplied replacements)
 
-| Optimised file(s) in `assets/img/` | Pexels photo | Photographer | Source page | Original size | Position |
+| Optimised file(s) in `assets/img/` | Source | Photographer / licence | Source page | Original size | Position |
 |---|---|---|---|---|---|
-| `hero-tall-scaffold-1.jpg` (+ `-480w`, `-800w`) | 12335028 | TonyNojmanSK | https://www.pexels.com/photo/12335028/ | 3264×4896 | Hero column 1 — scaffolding, Shenzhen |
-| `hero-tall-scaffold-2.jpg` (+ `-480w`, `-800w`) | 33998579 | pooliwattano P | https://www.pexels.com/photo/scaffolding-at-urban-construction-site-33998579/ | 3456×5184 | Hero column 2 — scaffolding grid |
-| `hero-tall-crane-1.jpg` (+ `-480w`, `-800w`) | 30396647 | gottapics | https://www.pexels.com/photo/red-tower-cranes-at-a-construction-site-30396647/ | 1400×2099 (source photo) | Hero column 3 — cranes |
-| `hero-tall-crane-2.jpg` (+ `-480w`, `-800w`) | 15178434 | Dylann Hendricks | https://www.pexels.com/photo/a-tall-tower-crane-15178434/ | 3648×5472 | Hero column 4 — crane |
+| `hero-tall-scaffold-1.jpg` (+ `-480w`) | **Client-supplied replacement** (18 Dec 2026) | Client-provided image (pasted inline in chat) | — | 736×1309 | Hero column 1 — workers in hard hats fixing steel scaffolding on a concrete building under a dark cloudy sky (`object-position: 46% 50%`; replaces the earlier Pexels 12335028 scaffold-tower photo; old `-800w` variant removed) |
+| `hero-tall-scaffold-2.jpg` (+ `-480w`, `-800w`) | **Client-supplied replacement** (18 Dec 2026) | Client-provided image (`Gemini_Generated_Image_268b81af25005640.jpeg` in Downloads) | — | 864×1152 (3:4) | Hero column 2 — high-rise facade with green-netted scaffolding under a dramatic cloudy sky (`object-position: 58% 50%`; replaces the earlier Pexels 33998579 scaffold-grid photo) |
+| `hero-tall-crane-1.jpg` (+ `-480w`, `-800w`) | Pexels 30396647 | gottapics / Pexels License | https://www.pexels.com/photo/red-tower-cranes-at-a-construction-site-30396647/ | 1400×2099 (source photo) | Hero column 3 — cranes |
+| `hero-tall-crane-2.jpg` (+ `-480w`, `-800w`) | Pexels 15178434 | Dylann Hendricks / Pexels License | https://www.pexels.com/photo/a-tall-tower-crane-15178434/ | 3648×5472 | Hero column 4 — crane |
 
-Each file is a 1000×1500 (2:3) JPEG (quality 72–82, progressive) with 480w and 800w variants for the `srcset`. Image generation was attempted first for bespoke vertical frames but the configured image model's OpenCode API balance was empty, so free-licence vertical stock was used instead (client: "need not be ours"). The four earlier hero photographs (`scaffolders-sky.jpg`, `tsing-yi-data-centre.jpg`, `city-of-dreams-tall.jpg`, `hero-city-of-dreams.jpg`) remain in the repo for Projects / reuse.
+Photos 3 and 4 are 1000×1500 (2:3) JPEGs with 480w and 800w variants for the `srcset`. Photo 1 is the client-supplied 736×1309 JPEG (quality 86, progressive) with a `-480w` (480×854) variant; `srcset` is 480w / 736w and `<img width="736" height="1309">` (the earlier 800w variant of the retired photo was deleted). Photo 2 is the client-supplied 864×1152 (3:4) JPEG (quality 86, progressive) with `-480w` (480×640) and `-800w` (800×1067) variants and `srcset` 480w / 800w / 864w; `<img width="864" height="1152">`. `object-position: 46% 50%` (photo 1) and `58% 50%` (photo 2) keep the workers and the green-netted scaffold columns in view in the narrow hero frames. The previous Pexels 12335028 and 33998579 stock photos were retired from hero columns 1–2 on 18 Dec 2026. The four earlier hero photographs (`scaffolders-sky.jpg`, `tsing-yi-data-centre.jpg`, `city-of-dreams-tall.jpg`, `hero-city-of-dreams.jpg`) remain in the repo for Projects / reuse.
 
 ### 4.2 Logos and brand marks
 | New file | Source | Notes |

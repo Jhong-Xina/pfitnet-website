@@ -148,8 +148,8 @@ The final concept is the client's own sketch (`IMG_0056.HEIC`, 18 Dec 2026) take
 
 | Column | Link | Photo | `object-position` |
 |---|---|---|---|
-| 1 | `services.html#scaffolding` | `hero-tall-scaffold-1.jpg` (1000×1500; Pexels 12335028) | `46% 50%` |
-| 2 | `services.html#scaffolding` | `hero-tall-scaffold-2.jpg` (1000×1500; Pexels 33998579) | `50% 50%` |
+| 1 | `services.html#scaffolding` | `hero-tall-scaffold-1.jpg` (736×1309; client-supplied replacement — workers fixing steel scaffolding against a concrete building) | `46% 50%` |
+| 2 | `services.html#scaffolding` | `hero-tall-scaffold-2.jpg` (864×1152, 3:4; client-supplied replacement — green-netted facade scaffold) | `58% 50%` |
 | 3 | `services.html#cranes` | `hero-tall-crane-1.jpg` (1000×1500; Pexels 30396647) | `42% 50%` (phones `30% 50%`) |
 | 4 | `services.html#cranes` | `hero-tall-crane-2.jpg` (1000×1500; Pexels 15178434) | `50% 45%` |
 
