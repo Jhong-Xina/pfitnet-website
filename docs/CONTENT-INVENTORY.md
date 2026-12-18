@@ -210,6 +210,20 @@ Captions were lightly copy-edited for grammar; one-sentence descriptors were add
 
 Photos 3 and 4 are 1000×1500 (2:3) JPEGs with 480w and 800w variants for the `srcset`. Photo 1 is the client-supplied 736×1309 JPEG (quality 86, progressive) with a `-480w` (480×854) variant; `srcset` is 480w / 736w and `<img width="736" height="1309">` (the earlier 800w variant of the retired photo was deleted). Photo 2 is the client-supplied 864×1152 (3:4) JPEG (quality 86, progressive) with `-480w` (480×640) and `-800w` (800×1067) variants and `srcset` 480w / 800w / 864w; `<img width="864" height="1152">`. `object-position: 46% 50%` (photo 1) and `58% 50%` (photo 2) keep the workers and the green-netted scaffold columns in view in the narrow hero frames. The previous Pexels 12335028 and 33998579 stock photos were retired from hero columns 1–2 on 18 Dec 2026. The four earlier hero photographs (`scaffolders-sky.jpg`, `tsing-yi-data-centre.jpg`, `city-of-dreams-tall.jpg`, `hero-city-of-dreams.jpg`) remain in the repo for Projects / reuse.
 
+### 4.1c Home Our Services placeholder photography (18 December 2026 — Pexels License, free for commercial use)
+
+The five photo plates in the home **Our Services** rail (`.services-board` / `.svc-rail`) use better-looking stock placeholders for four panels; panel 02 (**Crane sales & rental**, `city-of-dreams-cranes.jpg`) is kept unchanged at the client's request. The new files are used **only on the home rail** — the Services page, About and Projects keep the original contextual project photos (`hanging-platform-service.jpg`, `ai-lifting-hook.jpg`, `team-safety-briefing.jpg`, `kai-tak-truss-c-scaffold.jpg`) and their captions.
+
+| Home panel | New optimised files in `assets/img/` | Replaces on home | Pexels photo | Photographer | Source page |
+|---|---|---|---|---|---|
+| 01 Metal scaffolding works | `service-metal-scaffolding.jpg` (+ `-480w`, `-800w`, `-1200w`) | `hanging-platform-service.jpg` | 11788353 | Jimmy Liao | https://www.pexels.com/photo/photograph-of-people-working-on-a-scaffolding-11788353/ |
+| 02 Crane sales & rental | `city-of-dreams-cranes.jpg` (unchanged, + `-480w`, `-800w`, `-1200w`) | — | — | — | kept as-is |
+| 03 AI construction equipment | `service-ai-equipment.jpg` (+ `-480w`, `-800w`, `-1200w`) | `ai-lifting-hook.jpg` | 8961008 | Mikael Blomkvist | https://www.pexels.com/photo/8961008/ |
+| 04 Site consultations | `service-consultations.jpg` (+ `-480w`, `-800w`, `-1200w`) | `team-safety-briefing.jpg` | 8961146 | Mikael Blomkvist | https://www.pexels.com/photo/a-man-and-woman-wearing-safety-helmets-8961146/ |
+| 05 Custom works | `service-custom-works.jpg` (+ `-480w`, `-800w`, `-1200w`) | `kai-tak-truss-c-scaffold.jpg` | 2381463 | Pavel Chernonogov | https://www.pexels.com/photo/man-welding-metal-bars-2381463/ |
+
+Each placeholder is a 1800×1200 (3:2) JPEG (quality 78, progressive) with `-1200w` (1200×800), `-800w` (800×533) and `-480w` (480×320) variants; home `<img>` tags use `width="1800" height="1200"`, `srcset` 480w / 800w / 1200w / 1800w and `sizes="(max-width: 980px) 160px, 480px"`. All four are cropped with `object-fit: cover`; `.svc-panel--scaffolding .svc-panel__media img` uses `object-position: 56% 50%` to keep the scaffold tower in the narrow closed/open frames (the other three sit well at 50% 50%). Swap in real project photography here when available.
+
 ### 4.2 Logos and brand marks
 | New file | Source | Notes |
 |---|---|---|
