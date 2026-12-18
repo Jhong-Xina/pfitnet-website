@@ -28,7 +28,6 @@
   /* ---------- Dictionaries (English source text -> translation) ---------- */
   var DICT = {
   "zh-HK": {
-    "Loading Proficiency (HK) Ltd.": "正在載入 Proficiency (HK) Ltd.",
     "Skip to main content": "跳至主要內容",
     "Proficiency (HK) Limited — home": "Proficiency (HK) Limited — 主頁",
     "Primary": "主導覽",
@@ -157,7 +156,6 @@
     "Legal declaration": "法律聲明",
     "Terms & conditions": "條款及細則",
     "Replay the intro animation": "重播開場動畫",
-    "Replay intro": "重播開場",
     "Breadcrumb": "路徑",
     "Two decades of scaffolding and cranes in Hong Kong.": "在香港深耕棚架及起重機二十年。",
     "Proficiency (HK) Limited was established in 2004. Since then we have provided scaffolding and crane services across Hong Kong — and, as the market has changed, added AI construction equipment and site safety consultancy.": "Proficiency (HK) Limited 成立於 2004 年。此後，我們一直在香港提供棚架及起重機服務 — 隨著市場變化，更增設 AI 建築設備銷售及工地安全顧問服務。",
@@ -539,7 +537,6 @@
     "Crane enquiry — {crane}": "起重機查詢 — {crane}"
   },
   "zh-CN": {
-    "Loading Proficiency (HK) Ltd.": "正在加载 Proficiency (HK) Ltd.",
     "Skip to main content": "跳至主要内容",
     "Proficiency (HK) Limited — home": "Proficiency (HK) Limited — 主页",
     "Primary": "主导航",
@@ -668,7 +665,6 @@
     "Legal declaration": "法律声明",
     "Terms & conditions": "条款及细则",
     "Replay the intro animation": "重播开场动画",
-    "Replay intro": "重播开场",
     "Breadcrumb": "路径",
     "Two decades of scaffolding and cranes in Hong Kong.": "在香港深耕脚手架及起重机二十年。",
     "Proficiency (HK) Limited was established in 2004. Since then we have provided scaffolding and crane services across Hong Kong — and, as the market has changed, added AI construction equipment and site safety consultancy.": "Proficiency (HK) Limited 成立于 2004 年。此后，我们一直在香港提供脚手架及起重机服务 — 随着市场变化，更增设 AI 建筑设备销售及工地安全咨询服务。",

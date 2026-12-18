@@ -13,24 +13,6 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/archivo-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <script>
-    /* First-view intro loader: only the first page loaded in this tab/session. */
-    (function () {
-      var root = document.documentElement;
-      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      var seen = false;
-      try { seen = !!sessionStorage.getItem("pf-loader-seen"); } catch (e) {}
-      if (seen) return;
-      try { sessionStorage.setItem("pf-loader-seen", "1"); } catch (e) {}
-      root.classList.add("is-loading");
-      window.setTimeout(function () {
-        if (!window.__pfLoaderDone) {
-          window.__pfLoaderDone = true;
-          root.classList.remove("is-loading", "is-stamped");
-        }
-      }, 7000);
-    })();
-  </script>
     <script>
     /* Theme + language preference: applied before first paint to avoid a flash. */
     (function () {
@@ -232,7 +214,6 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-padding-top: 24px;
-  scrollbar-gutter: stable;
 }
 @media (prefers-reduced-motion: no-preference) {
   html {
@@ -1371,230 +1352,6 @@ html[data-lang="zh-CN"] .lang-switch__code {
   }
 }
 
-/* ---------- Intro loader (first page view per tab only) ----------
-   The inline head script adds html.is-loading on the first visit in a session;
-   main.js counts assets, lifts the ink curtain and, on the home page, flies the
-   wordmark into the hero, holds it carved out of the four photographs for a
-   few seconds, then fades it away. */
-html.is-loading {
-  background: var(--charcoal);
-  overflow: hidden;
-}
-.page-loader {
-  position: fixed;
-  inset: 0;
-  z-index: 400;
-  display: none;
-  overflow: hidden;
-  color: #fff;
-}
-html.is-loading .page-loader {
-  display: block;
-}
-.page-loader__bg {
-  position: absolute;
-  inset: 0;
-  background: var(--charcoal);
-  will-change: transform;
-}
-.page-loader__inner {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
-  width: 100%;
-  height: 100%;
-  padding: clamp(20px, 3vh, 32px) var(--gutter) clamp(20px, 3.4vh, 36px);
-  container-type: inline-size;
-}
-.page-loader__top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  font-size: clamp(10px, 0.8vw, 11.5px);
-  font-weight: 600;
-  line-height: 1.4;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.56);
-}
-.page-loader__stage {
-  display: flex;
-  align-items: center;
-  min-height: 0;
-}
-.page-loader__foot {
-  min-width: 0;
-}
-.page-loader__readout {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: clamp(12px, 1.6vh, 18px);
-}
-.page-loader__label {
-  padding-bottom: 0.28em;
-  font-size: clamp(10px, 0.8vw, 11.5px);
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.56);
-}
-.page-loader__count {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.1em;
-  font-size: clamp(1.5rem, 2.6vw, 2.35rem);
-  font-weight: 600;
-  font-stretch: 108%;
-  line-height: 0.86;
-  letter-spacing: -0.03em;
-  color: var(--accent-on-dark);
-  font-variant-numeric: tabular-nums;
-}
-.page-loader__pct {
-  font-size: 0.5em;
-  font-weight: 600;
-  letter-spacing: 0;
-  color: rgba(255, 255, 255, 0.56);
-}
-.page-loader__track {
-  position: relative;
-  height: 2px;
-  overflow: hidden;
-  background: rgba(255, 255, 255, 0.16);
-}
-.page-loader__bar {
-  position: absolute;
-  inset: 0;
-  background: var(--accent-btn);
-  transform: scaleX(0);
-  transform-origin: left center;
-  will-change: transform;
-}
-/* Shared brand lockup: the loader wordmark and the carved hero version use the
-   same type, line breaks and left/right split alignment. Line-height 0.95
-   leaves a clear gap between the descender of "y" and the caps of "(HK) Ltd."
-   On the loader the block spans the frame ("Proficiency" flush left,
-   "(HK) Ltd." flush right, 11cqw), so the two lines fly inward from opposite
-   sides when they stamp and retain that left/right split in the hero. */
-.wordmark {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  max-width: 100%;
-  font-weight: 800;
-  font-stretch: 122%;
-  line-height: 0.95;
-  letter-spacing: -0.035em;
-  white-space: nowrap;
-}
-.wordmark__line {
-  display: block;
-}
-.wordmark__line--right {
-  text-align: right;
-}
-.page-loader__word {
-  font-size: 11cqw;
-  color: #fff;
-  transform-origin: top left;
-  will-change: transform;
-}
-@media (prefers-reduced-motion: no-preference) {
-  html.is-loading .page-loader__word .wordmark__line {
-    animation: loaderLineIn 760ms var(--ease-out) both;
-  }
-  html.is-loading .page-loader__word .wordmark__line:nth-child(2) {
-    animation-delay: 80ms;
-  }
-  html.is-loading .page-loader__top,
-  html.is-loading .page-loader__foot {
-    animation: loaderChromeIn 620ms var(--ease-out) 160ms both;
-  }
-}
-@keyframes loaderLineIn {
-  from {
-    clip-path: inset(110% -0.1em -0.1em -0.1em);
-    transform: translateY(0.12em);
-  }
-  to {
-    clip-path: inset(-0.1em -0.1em -0.1em -0.1em);
-    transform: none;
-  }
-}
-@keyframes loaderChromeIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@media (max-width: 600px) {
-  .page-loader__top {
-    justify-content: flex-start;
-  }
-  .page-loader__top span:last-child {
-    display: none;
-  }
-}
-
-/* Debug-only control on the home page: replays the loader + stamp on demand.
-   Sits like a small dark tag at the bottom-left of the viewport (inside the
-   white frame band under the hero at common desktop sizes). */
-.intro-replay {
-  position: fixed;
-  left: clamp(12px, 2vw, 24px);
-  bottom: clamp(10px, 1.6vh, 18px);
-  z-index: 100;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  height: 32px;
-  padding: 0 12px;
-  border: 1px solid #131518;
-  border-radius: 2px;
-  background: #131518;
-  color: #fff;
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: 0.02em;
-  box-shadow: 0 8px 22px -10px rgba(19, 21, 24, 0.5);
-  opacity: 0.9;
-  transition: opacity 0.2s var(--ease), background-color 0.2s var(--ease),
-    border-color 0.2s var(--ease), transform 160ms var(--ease-out);
-}
-.intro-replay svg {
-  flex: none;
-  color: var(--accent-on-dark);
-  transition: transform 0.35s var(--ease-out);
-}
-.intro-replay:hover {
-  opacity: 1;
-  background: #1f2226;
-}
-.intro-replay:hover svg {
-  transform: rotate(-70deg);
-}
-.intro-replay:active {
-  transform: scale(0.97);
-}
-.intro-replay:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-.intro-replay[disabled] {
-  opacity: 0;
-  pointer-events: none;
-}
-
 /* ---------- Hero: staggered four-photo wall with top/bottom captions ----------
    White frame on all four sides. "Metal / Scaffolding" sits above the two left
    scaffolding photos; the two right crane photos sit above "Crane / Dealer".
@@ -1608,7 +1365,6 @@ html.is-loading .page-loader {
   --hero-caption-lh: 0.86;
   --hero-caption-h: calc(var(--hero-caption-size) * var(--hero-caption-lh) * 2);
   --pop-s: 1.03;
-  container-type: inline-size;
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -1629,10 +1385,6 @@ html.is-loading .page-loader {
   row-gap: var(--hero-row-gap);
   min-width: 0;
   min-height: 0;
-}
-.hero__wall {
-  position: relative;
-  z-index: 1;
 }
 .hero__shot--scaf1 {
   grid-column: 1;
@@ -1748,38 +1500,6 @@ html.is-loading .page-loader {
   align-self: start;
   text-align: right;
 }
-/* Brand lockup carved out of the photos. It exists only for the intro:
-   main.js stamps it in on a first home visit (html.is-stamped), lets it rest
-   briefly, then fades it out (or hides it immediately when the hero is left);
-   on later visits, without JS or with reduced motion it never appears. The
-   white letters sit above the photo wall's own stacking context, so a hovered
-   photo still pops underneath the cut-outs. It keeps the loader's left/right
-   split: line 1 ("Proficiency") sits flush left, line 2 ("(HK) Ltd.") flush
-   right, inside a centred block 84.8cqw wide. That width equals the second
-   line plus the prefix "Proficie", so horizontally only the final "ncy" of
-   line 1 overlaps the "(HK)" of line 2 (the ")" and "Ltd." sit just to the
-   right of it). 9.1cqw type is height-clamped between the two caption rows on
-   short screens. The subtle indent shadow comes from the inline SVG filter
-   #pf-carve-indent in index.html (darkening all inside edges of the glyphs —
-   no outer drop shadow). */
-.hero__carve {
-  grid-area: 1 / 1;
-  align-self: center;
-  justify-self: center;
-  width: 84.8cqw;
-  z-index: 3;
-  pointer-events: none;
-  opacity: 0;
-  visibility: hidden;
-  color: #fff;
-  filter: url(#pf-carve-indent);
-  font-size: min(9.1cqw, calc((max(100vh - var(--header-h), 420px) - 2 * var(--hero-pad) - 2 * var(--hero-caption-h) - 28px) / 1.9));
-  font-size: min(9.1cqw, calc((max(100svh - var(--header-h), 420px) - 2 * var(--hero-pad) - 2 * var(--hero-caption-h) - 28px) / 1.9));
-}
-html.is-stamped .hero__carve {
-  opacity: 1;
-  visibility: visible;
-}
 @media (prefers-reduced-motion: no-preference) {
   .hero__h1 {
     animation: heroRise 600ms var(--ease-out) both;
@@ -1813,10 +1533,6 @@ html.is-stamped .hero__carve {
   .hero__word {
     font-stretch: 106%;
     letter-spacing: -0.04em;
-  }
-  .hero__carve {
-    font-size: min(9.1cqw, calc((max(100vh - var(--header-h), 420px) - 2 * var(--hero-pad) - 2 * var(--hero-caption-h) - 24px) / 1.9));
-    font-size: min(9.1cqw, calc((max(100svh - var(--header-h), 420px) - 2 * var(--hero-pad) - 2 * var(--hero-caption-h) - 24px) / 1.9));
   }
 }
 .figcaption-rule {
@@ -4741,29 +4457,6 @@ html[data-theme="dark"] .pull-note {
   <script src="assets/js/main.js" defer></script>
 </head>
 <body data-page="404">
-
-<div class="page-loader" id="page-loader" role="status" aria-label="Loading Proficiency (HK) Ltd.">
-  <div class="page-loader__bg" aria-hidden="true"></div>
-  <div class="page-loader__inner" aria-hidden="true">
-    <div class="page-loader__top">
-      <span>Hong Kong · Since 2004</span>
-      <span>Scaffolding · Cranes</span>
-    </div>
-    <div class="page-loader__stage">
-      <div class="page-loader__word wordmark" data-loader-word>
-        <span class="wordmark__line">Proficiency</span>
-        <span class="wordmark__line wordmark__line--right">(HK) Ltd.</span>
-      </div>
-    </div>
-    <div class="page-loader__foot">
-      <div class="page-loader__readout">
-        <span class="page-loader__label">Loading</span>
-        <span class="page-loader__count"><span data-loader-count>000</span><span class="page-loader__pct">%</span></span>
-      </div>
-      <div class="page-loader__track"><span class="page-loader__bar" data-loader-bar></span></div>
-    </div>
-  </div>
-</div>
 
 <a class="skip-link" href="#main">Skip to main content</a>
 
