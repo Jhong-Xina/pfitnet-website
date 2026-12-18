@@ -48,23 +48,36 @@
 - No sticky positioning anywhere: header, sub-nav, services photo panel,
   Why-Proficiency image and legal sidebar all scroll normally. The home hero
   fills the first viewport (`calc(100svh - header)`) and carries the
-  `.hero__scroll` arrow to `#stats`. It is a split hero designed for
-  **first-sight clarity** (research: `docs/HERO-RESEARCH.md`; tested by
+  `.hero__scroll` cue to `#stats`. It is an **editorial cover** designed for
+  first-sight clarity (research: `docs/HERO-RESEARCH.md`; tested by
   `test_round12.js`): copy left (client-specified H1, one-sentence lede, two
-  CTAs, `.hero__proof` lines for the 24-hour quotation and 1-day start) and two
-  equal, clickable **pillar cards** right (2-up under the copy on ≤980 px):
-  `01 Metal Scaffolding` · Sale & Rental · `scaffolders-sky.jpg` ·
-  SCAFOM-RUX logo → `services.html#scaffolding`, and `02 Crane Dealer` · Only
-  HK agent · `city-of-dreams-tall.jpg` · Wolffkran logo →
-  `services.html#cranes`. Keep those titles, photos and partner logos — they
-  are what make the two business lines readable at a glance. The hero title is
-  client-specified: "Professional Metal Scaffolding Sale & Rental and Crane
-  Dealer", with "Metal Scaffolding" and "Crane Dealer" in
-  `<strong class="xbold">` (weight 800) and "Sale & Rental" in
-  `.hero__keep` (nowrap); `.xbold` is nowrap from 340 px, so the title wraps as
-  4 clean lines on desktop/phones and 2 lines on tablets. On the home page, Our
-  Services (`#services-title`, "Our Services") is the second content section,
-  right after the hero + stats strip.
+  CTAs, one quiet `.hero__note` line with the 24-hour / 1-day promise) and two
+  bare **captioned photographic plates** right (2-up under the copy on
+  ≤980 px): `Metal Scaffolding` · "Sale & rental" · `scaffolders-sky.jpg` ·
+  SCAFOM-RUX logo → `services.html#scaffolding`, and `Crane Dealer` · "Only
+  agent in Hong Kong" · `city-of-dreams-tall.jpg` · Wolffkran logo →
+  `services.html#cranes`. Keep those titles, photographs, caption lines and
+  partner marks — they are what make the two business lines readable at a
+  glance. Do not bring back boxed cards, numbered kickers, arrow chips, bullet
+  dashes or a looping scroll button (they read as AI template tells). The hero
+  title is client-specified: "Professional Metal Scaffolding Sale & Rental and
+  Crane Dealer", with "Metal Scaffolding" and "Crane Dealer" in
+  `<strong class="xbold">` (weight 800) and "Sale & Rental" in `.hero__keep`
+  (nowrap); `.xbold` is nowrap from 340 px, so the title wraps as 4 clean lines
+  on desktop/phones and 2 lines on tablets. On the home page, Our Services
+  (`#services-title`, "Our Services") is the second content section, right
+  after the hero + stats strip.
+- Design taste (Emil Kowalski — `emil-design-eng` + `choreograph`, installed at
+  `~/.config/opencode/skills/`, source `github.com/emilkowalski/skills`, MIT):
+  one entrance per container (`.hero__copy` and `.hero__plates` rise once,
+  600 ms `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)`, plates 70 ms behind —
+  never per-child stagger); UI interactions stay crisp (≤ 300 ms; press
+  feedback `:active { transform: scale(0.97) }` on `.btn` and the scroll cue;
+  `.plate:active` 0.985); hover motion is gated behind
+  `@media (hover: hover) and (pointer: fine)`; no infinite decorative loops;
+  never animate from `scale(0)`; specify exact transition properties (no
+  `transition: all`). Start new components from these rules before inventing a
+  card or badge.
 - Layout rule: no block should leave an obviously empty right side — three-item
   grids span three columns (`.process-grid--3`), and text inside agency cards,
   leader rows, FAQ answers and the About team note fills its column (no `ch`

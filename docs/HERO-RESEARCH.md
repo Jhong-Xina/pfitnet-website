@@ -130,59 +130,87 @@ A first-time visitor — a Hong Kong main contractor, a site agent or a develope
 2. **Crane Dealer** — and that this is a dealership (Wolffkran, the only agent in Hong Kong);
 3. **What to do next** — request a quotation, with a 24-hour response promise.
 
-The client-specified H1 already carries the exact words; the design job is to make those words **visual, labelled and proven**:
+The client-specified H1 already carries the exact words; the design job is to make those words **visual, captioned and proven** without resorting to the template-like boxes ("feature cards" with numbered kickers and arrow chips) that make a page read as machine-made:
 
-- **Two pillar cards** beside the headline, each with a real photograph, a numbered kicker, a large title that repeats the category in plain words, a one-line descriptor, the partner's official logo and an arrow into the matching Services section.
-- **Partner logos** (SCAFOM-RUX, Wolffkran) inside the cards — social proof and differentiation in the same glance.
-- **Trust row under the CTAs** — "Quotations and method statements within 24 hours" and "Work starting as soon as 1 day after confirmation" — the risk reducer and timeframe the research says are rarest and most valuable.
-- **Left copy / right pillars split**, keeping the site's Archivo-only, white, grey + orange editorial language.
+- **Two captioned photographic plates** beside the headline: a portrait photograph of scaffolders on a metal scaffold and one of tower cranes on a live site, each with a short editorial caption set against the site's 2 px orange rule — **Metal Scaffolding** / Sale & rental / SCAFOM-RUX mark, and **Crane Dealer** / Only agent in Hong Kong / Wolffkran mark. Each plate links into the matching Services section.
+- **Partner marks** (SCAFOM-RUX, Wolffkran) inside the captions — social proof and differentiation in the same glance, kept small so the photographs and words lead.
+- **Quiet proof line under the CTAs** — "Quotations and method statements within 24 hours · Work starting as soon as 1 day after confirmation." — the risk reducer and timeframe the research says are rarest and most valuable, stated once rather than as bullet decoration.
+- **Left copy / right diptych split**, keeping the site's Archivo-only, white, grey + orange editorial language.
 
 ---
 
-## 6. The implemented hero (round 12)
+## 6. The implemented hero (rounds 12–13)
 
 ### Structure
 
 | Desktop (≥ 981 px) | Tablet (≤ 980 px) | Phone (≤ 600 px) |
 |---|---|---|
-| 12-column grid: copy on columns 1–6, two pillar cards on columns 7–12 (632 px at 1440) | Copy full width; two-line headline; pillar cards 2-up beneath the copy | Copy full width; four-line headline; pillar cards 2-up beneath the copy, descriptor hidden, logos + arrow kept |
+| 12-column grid: copy on columns 1–6, two captioned plates side by side on columns 7–12 (632 px at 1440; each plate 305 px wide with 4:5 portrait media) | Copy full width; two-line headline; plates 2-up beneath the copy (4:3 media) | Copy full width; four-line headline; plates 2-up beneath the copy (4:3 media) |
 
-**Copy column:** meta rule "Hong Kong · Established 2004" → H1 (client wording, 4 lines on desktop and phones, 2 lines on tablets; "Metal Scaffolding", "Sale & Rental" and "Crane Dealer" are kept on a single line each) → 18-word lede → primary button "Request a quotation" + secondary link "Explore our services" → two-line proof list (24 hours · 1 day).
+**Copy column:** meta rule "Hong Kong · Established 2004" → H1 (client wording, 4 lines on desktop and phones, 2 lines on tablets; "Metal Scaffolding", "Sale & Rental" and "Crane Dealer" kept on a single line each) → 18-word lede → primary button "Request a quotation" + secondary link "Explore our services" → quiet proof line (24 hours · 1 day).
 
-**Pillar cards (whole card is a link):**
+**Plates (photograph + caption, whole plate is a link; no boxes, borders, numbered kickers or arrow chips):**
 
-| | 01 — Metal Scaffolding | 02 — Crane Dealer |
+| | Plate 1 | Plate 2 |
 |---|---|---|
 | Link | `services.html#scaffolding` | `services.html#cranes` |
 | Photo | `scaffolders-sky.jpg` — scaffolders erecting a modular metal scaffold | `city-of-dreams-tall.jpg` — red tower cranes beside City of Dreams, Cotai |
-| Kicker | 01 · Sale & Rental | 02 · Only HK agent |
 | Title | **Metal Scaffolding** | **Crane Dealer** |
-| Line | "SCAFOM-RUX modular systems — designed, supplied and rented for Hong Kong sites." | "Wolffkran tower cranes for sale and rent — from the only Wolffkran agent in Hong Kong." |
+| Caption line | Sale & rental | Only agent in Hong Kong |
 | Partner mark | SCAFOM-RUX logo | Wolffkran logo |
 
-The cards are equal size (height `clamp(224px, 20vw, 292px)` on desktop, stacked as 40% photo / 60% text), show a hover state (border darkens, arrow chip turns orange, photo zooms 3.5%), and animate in with the rest of the hero (no scroll trigger — the hero uses its own entrance, unaffected by the 3/4-viewport reveal line).
+The caption block reuses the site's existing figure-caption device (14 px inset, 2 px `--accent` left rule). Hover (mouse only) eases the photograph in to `scale(1.025)` over 600 ms and turns the title to accent ink; pressing scales the plate to 0.985. The hero uses its own single-container entrance and is unaffected by the 3/4-viewport scroll-reveal line.
 
 ### How the design answers §4
 
 | Research finding | Implementation |
 |---|---|
-| Name the category | H1 verbatim + pillar titles "Metal Scaffolding" and "Crane Dealer" in 30–32 px bold |
-| Show the product | Real site photographs in both pillars; partner marks |
-| Two offerings need two doors | Two equal, clickable pillar cards leading to Services › Scaffolding and Services › Cranes |
-| Proof + partner brand above the fold | SCAFOM-RUX and Wolffkran logos inside the cards; meta "Established 2004" |
-| Risk reducer + timeframe next to the CTA | Two proof lines directly under the buttons |
+| Name the category | H1 verbatim + plate titles "Metal Scaffolding" and "Crane Dealer" in 17 px bold beneath each photograph |
+| Show the product | Real site photographs in both plates; partner marks in the captions |
+| Two offerings need two doors | Both plates are links to Services › Scaffolding and Services › Cranes |
+| Proof + partner brand above the fold | SCAFOM-RUX and Wolffkran marks in the captions; meta "Established 2004" |
+| Risk reducer + timeframe next to the CTA | Quiet proof line directly under the buttons |
 | One primary + one quieter CTA | Filled "Request a quotation" + underlined "Explore our services" |
-| Left split layout | Copy left, pillars right on desktop; stacked on tablet/phone |
-| Mobile first screen | Everything — headline, copy, CTAs, proof and both pillars — fits 390×844 and 430×932; 375×667 shows the pillars starting in the first screen |
+| Left split layout | Copy left, diptych right on desktop; plates 2-up beneath the copy on tablet/phone |
+| Mobile first screen | Everything — headline, copy, CTAs, proof line and both plates — fits 390×844 and 430×932; 375×667 shows the plates starting in the first screen |
 
 ### Verification
 
-- `test_round12.js` (research harness, **49 checks**): first-viewport fit at 1920/1600/1440/1366/1280/1024 px; pillar content, links, kickers, photos and logos loaded; equal pillar sizes and aligned titles; 4-line headline on desktop/phone, 2-line on tablet; "Sale & Rental" unbroken; proof lines below the CTAs; arrow below the pillars and inside the first viewport (including 820×900, 768×1024, 430×932, 390×844); pillar clicks open Services › Scaffolding and Services › Cranes with the right tab active; hover state; reduced motion.
+- `test_round12.js` (research harness, **63 checks**): first-viewport fit at 1920/1600/1440/1366/1280/1024 px; two plates with titles, caption lines, links, photographs and partner logos loaded; bare editorial plates (no card border/background, 2 px orange caption rule, no chips); side-by-side 4:5 media fully above the fold; 4-line headline on desktop/phone, 2-line on tablet; "Sale & Rental" unbroken; proof line below the CTAs; plain-text scroll cue (no pill, no infinite animation) inside the first viewport; tablet sizes 820×900 and 768×1024 and phone sizes incl. 430×932, 390×844, 375×667; plate clicks open Services › Scaffolding and Services › Cranes with the right tab active; hover-gated rules present; button press scale 0.97; plate hover zoom + title colour and reset; reduced motion shows everything with no animation.
 - Existing suites remain green: layout 24/24 (8 pages × 3 widths), features 28/28, hero/spacing/animation 17/17, nav/sidebar 18/18, inlined CSS + terms 7/7, scroll-spy 8/8, tab enlarge 5/5, round-8 8/8, round-9 17/17, round-10 23/23, interactions 20/20.
 
 ---
 
-## 7. Sources
+## 7. Taste pass — Emil Kowalski's design-engineering skill
+
+**Skill downloaded:** [`emilkowalski/skills`](https://github.com/emilkowalski/skills) (MIT, commit `82d613b`, 17 Dec 2026). Installed for OpenCode at `~/.config/opencode/skills/` (`emil-design-eng` main skill + `choreograph`, `remove-animations`, `ui-cheatsheet.md`, `performance-cheatsheet.md`); clone kept at `../pfitnet-research/emil-skills`.
+
+The first first-sight build (two bordered, numbered pillar cards with circular arrow chips and a two-item bullet list) scored well on clarity but read as generic AI output: duplicated boxed cards, "01 / 02" micro-kickers, arrow buttons, orange dash bullets, per-child entrance stagger and a looping bounce on a circular scroll button are all template tells. The skill's review checklist was applied and the hero reworked:
+
+| Before (first build) | After (editorial cover) | Why |
+|---|---|---|
+| Two bordered equal cards (`border`, white fill, 288 px tall) with `01 SALE & RENTAL` / `02 ONLY HK AGENT` kickers | Two bare photographs (4:5) with captions under a 2 px orange rule — title, caption line, small partner logo | Boxes + numbers + kickers are the SaaS feature-card template; photographs and editorial captions carry the same information as a real publication would |
+| Circular arrow chips inside each card | Whole plate is the link; hover eases the photo 1.025 and turns the title accent ink | Removes a decorative control that duplicated the link; the affordance lives in the photograph and title |
+| Two-item proof list with orange dash bullets | One quiet muted line under the CTAs | Same 24-hour / 1-day facts with less chrome; decoration doesn't compete with the headline |
+| Circular bordered scroll button with infinite `scrollNudge` animation | Plain "Scroll ↓" text cue; arrow nudges 2 px only while hovered | Infinite loops are decoration that fails the skill's animation gate; hover-gated motion, no idle motion |
+| Five copy children + two cards + image scale-in, each with its own delay (0.02–0.24 s, `--ease`) | One entrance per container: `.hero__copy` and `.hero__plates` each rise 12 px + fade once, 600 ms `cubic-bezier(0.23, 1, 0.32, 1)`, plates 70 ms behind | Choreograph rule: one entrance per container, nothing staggered inside; strong custom ease-out gives immediate, confident feedback |
+| No press feedback; hover transforms on cards for all pointers | `.btn:active` / `.hero__scroll:active` scale 0.97 (160 ms); `.plate:active` 0.985; photo/title hover gated behind `@media (hover: hover) and (pointer: fine)` | Buttons must feel responsive on pointer-down; touch devices must not inherit sticky hover states |
+| Global `--ease` only | Added `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)` token for hero interactions | Custom curve; built-in easings lack punch; matches the skill's UI easing guidance |
+
+**Choreograph timeline (hero entrance):**
+
+| Element | Role | Starts | Duration | Motion | Relationship |
+|---|---|---|---|---|---|
+| `.hero__copy` (meta, H1, lede, CTAs, note) | Lead | 0 ms | 600 ms | fade + 12 px rise, `--ease-out` | — |
+| `.hero__plates` (both plates together) | Support | 70 ms | 600 ms | fade + 12 px rise, `--ease-out` | Overlaps the copy, one container move |
+
+**What does not move, and why:** everything inside the copy block and the plates (no per-child stagger — the containers carry them, as one entrance per container); both photographs (already present as the plates rise — no inner scale or fade); scroll cue arrow (rests until hovered — no idle loop); proof line and caption rules (decoration stays still).
+
+**Reduced motion:** `.hero__copy` and `.hero__plates` have no animation at all and appear at full opacity/position; hover zoom and title-colour transitions collapse under the site-wide reduced-motion rule.
+
+---
+
+## 8. Sources
 
 - WebAnatomy — *Best Hero Section Design* (432 scored examples, updated Nov 2026): https://www.webanatomy.ai/best-landing-pages/sections/hero
 - Save Design — *Hero section design examples* (2,864 heroes, updated Dec 2026): https://save.design/elements/hero-section
