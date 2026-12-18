@@ -1489,16 +1489,16 @@ html.is-loading .page-loader {
   will-change: transform;
 }
 /* Shared brand lockup: the loader wordmark and the carved hero version use the
-   same type, line breaks and left/right alignment, set as a centred block
-   only as wide as its longest line ("Proficiency"). Line-height 0.95 leaves a
-   clear gap between the descender of "y" and the caps of "(HK) Ltd." The loader
-   sets the words at 11cqw; the hero carve is smaller (9.1cqw, spanning just
-   beyond the two middle photos), so the flight scales the word down as it
-   stamps onto the photos. */
+   same type, line breaks and left/right alignment. Line-height 0.95 leaves a
+   clear gap between the descender of "y" and the caps of "(HK) Ltd."
+   On the loader the block spans the frame ("Proficiency" flush left,
+   "(HK) Ltd." flush right, 11cqw), so the two lines fly inward from opposite
+   sides when they stamp. The hero carve is a smaller centred block only as
+   wide as "Proficiency" (9.1cqw, spanning just beyond the two middle photos). */
 .wordmark {
   display: flex;
   flex-direction: column;
-  width: max-content;
+  width: 100%;
   max-width: 100%;
   font-weight: 800;
   font-stretch: 122%;
@@ -1513,7 +1513,6 @@ html.is-loading .page-loader {
   text-align: right;
 }
 .page-loader__word {
-  margin-inline: auto;
   font-size: 11cqw;
   color: #fff;
   transform-origin: top left;
@@ -1775,6 +1774,7 @@ html.is-loading .page-loader {
   grid-area: 1 / 1;
   align-self: center;
   justify-self: center;
+  width: max-content;
   z-index: 3;
   pointer-events: none;
   opacity: 0;
@@ -1786,6 +1786,30 @@ html.is-loading .page-loader {
 html.is-stamped .hero__carve {
   opacity: 1;
   visibility: visible;
+}
+/* Indent shadow: each line duplicates its text through data-text and clips a
+   dark top-down gradient to the glyphs, so the white cut-outs read as pressed
+   into the photographs. It presses in over 320 ms when the stamp lands; there
+   is no outer drop shadow. */
+.hero__carve .wordmark__line {
+  position: relative;
+}
+.hero__carve .wordmark__line::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  display: block;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  background-image: linear-gradient(180deg, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.36) 10%, rgba(0, 0, 0, 0.1) 28%, rgba(0, 0, 0, 0) 48%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  opacity: 0;
+  pointer-events: none;
+}
+html.is-stamped .hero__carve .wordmark__line::after {
+  opacity: 1;
+  transition: opacity 320ms var(--ease-out);
 }
 @media (prefers-reduced-motion: no-preference) {
   .hero__h1 {

@@ -285,8 +285,23 @@
           root.classList.add("is-stamped");
           word.style.visibility = "hidden";
           try { flights.forEach(function (a) { a.cancel(); }); } catch (err) {}
-          // No shadow, bounce, scale or nudge: the carved words appear exactly
-          // where the flying clone landed and stay still until they fade.
+
+          // A brief, small screen shake sells the impact: the hero (wall,
+          // captions and carve together) jolts a few pixels and settles back to
+          // 0,0, so the carved words keep the exact position where the flying
+          // clone landed. No bounce/scale on the letters themselves.
+          var hero = $(".hero");
+          if (hero && typeof hero.animate === "function") {
+            hero.animate([
+              { transform: "translate(0px, 0px)", offset: 0 },
+              { transform: "translate(-4px, 2px)", offset: 0.14 },
+              { transform: "translate(3px, -2px)", offset: 0.3 },
+              { transform: "translate(-2px, 1px)", offset: 0.46 },
+              { transform: "translate(2px, -1px)", offset: 0.62 },
+              { transform: "translate(-1px, 0px)", offset: 0.78 },
+              { transform: "translate(0px, 0px)", offset: 1 }
+            ], { duration: 300, easing: "ease-out" });
+          }
         }
 
         // Swap on the exact frame the flight finishes (the fallback timer covers
