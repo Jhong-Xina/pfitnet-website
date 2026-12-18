@@ -5027,12 +5027,12 @@ html[data-theme="dark"] .pull-note {
 <svg class="svg-filters" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden">
   <defs>
     <filter id="pf-carve-indent" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
-      <feGaussianBlur in="SourceAlpha" stdDeviation="3.6" result="blur"/>
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.1" result="blur"/>
       <feComponentTransfer in="blur" result="inverted">
         <feFuncA type="table" tableValues="1 0"/>
       </feComponentTransfer>
       <feComposite in="inverted" in2="SourceAlpha" operator="in" result="inner"/>
-      <feFlood flood-color="#000000" flood-opacity="0.5" result="ink"/>
+      <feFlood flood-color="#000000" flood-opacity="0.3" result="ink"/>
       <feComposite in="ink" in2="inner" operator="in" result="indent"/>
       <feMerge>
         <feMergeNode in="SourceGraphic"/>

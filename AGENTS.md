@@ -92,18 +92,21 @@
   2 right) inward to the real smaller `.hero__carve` line boxes and swap on
   `Animation.finished` so the swap is position-identical. On landing `land()`
   adds a brief **300 ms hero screen shake** (`.hero` keyframes ±4 px / ±2 px,
-  settling back to 0,0 — carve stays fixed relative to the hero) and the
-  **indent shadow** presses in over 320 ms; the letters themselves have no
-  bounce, scale or nudge, and there is no outer drop shadow. `.hero__carve`
-  (`.wordmark`, `width: max-content`, **9.1cqw**, centred on the wall so it
-  spans only a little beyond the two middle photos, columns 2–3;
-  height-clamped between the caption rows) is `opacity: 0; visibility: hidden`
-  by default and shown only while `html.is-stamped`. Its indent shadow is the
-  `.wordmark__line::after` duplicate of `data-text` with transparent glyphs
-  over a dark top-down gradient clipped to the text (`background-clip: text`),
-  opacity 0 → 1 while stamped — keep the `data-text` attributes in sync with
-  the line text. It rests for **2.0 s** (`CARVE_HOLD`) after the loader clears,
-  fades out over **0.9 s** (`CARVE_FADE`), then loses `is-stamped`. Leaving the
+  settling back to 0,0 — carve stays fixed relative to the hero); the letters
+  themselves have no bounce, scale or nudge, and there is no outer drop shadow.
+  `.hero__carve` (`.wordmark`, `width: 66cqw` — centred and ≈1.34× the two
+  middle photos, with line 1 "Proficiency" flush left and line 2 "(HK) Ltd."
+  flush right so the stamped words **keep the loader's left/right split** —
+  type **9.1cqw**, height-clamped between the caption rows) is `opacity: 0;
+  visibility: hidden` by default and shown only while `html.is-stamped`. Its
+  subtle **indent shadow from all edges** is the inline SVG filter
+  `#pf-carve-indent` in `index.html` (`filter: url(#pf-carve-indent)` on
+  `.hero__carve`): blur SourceAlpha (stdDeviation 1.1), invert it, clip to
+  SourceAlpha, tint black at 0.30 opacity and merge over the white glyphs.
+  Keep it subtle and narrow — no outer drop shadow or heavy/thick edge
+  darkening. It rests for
+  **2.0 s** (`CARVE_HOLD`) after the loader clears, fades out over **0.9 s**
+  (`CARVE_FADE`), then loses `is-stamped`. Leaving the
   hero also hides the words immediately: a scroll/resize check calls
   `resetCarveHold()` once less than 50% of `.hero` remains in view (cancelling
   hold/fade), and `pagehide` + persisted `pageshow` reset the carved state so
