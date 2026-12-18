@@ -759,12 +759,14 @@ h3 {
 
 /* ---------- Hero: full-bleed four-photo wall ---------- */
 .hero {
-  --hero-gap: clamp(4px, 0.42vw, 6px);
-  --pop-s: 1.06;
+  --hero-gap: clamp(8px, 1.4vw, 22px);
+  --hero-pad: clamp(28px, 4vw, 56px);
+  --pop-s: 1.03;
   position: relative;
   height: calc(100vh - var(--header-h));
   height: calc(100svh - var(--header-h));
   min-height: 420px;
+  padding-bottom: var(--hero-pad);
   overflow: hidden;
 }
 .hero__wall {
@@ -789,16 +791,24 @@ h3 {
   object-fit: cover;
 }
 .hero__shot--scaf1 img {
-  object-position: 62% 45%;
+  object-position: 46% 50%;
 }
 .hero__shot--scaf2 img {
   object-position: 50% 50%;
 }
 .hero__shot--crane1 img {
-  object-position: 50% 42%;
+  object-position: 42% 50%;
 }
 .hero__shot--crane2 img {
-  object-position: 50% 50%;
+  object-position: 50% 45%;
+}
+@media (max-width: 600px) {
+  .hero__shot--crane1 img {
+    object-position: 30% 50%;
+  }
+  .hero__shot--crane2 img {
+    object-position: 52% 50%;
+  }
 }
 /* Hovering a photo pops it up out of the wall: it scales, sits above its neighbours and casts a soft shadow. */
 @media (hover: hover) and (pointer: fine) {
@@ -833,7 +843,7 @@ h3 {
 /* Two words over the wall: "Metal Scaffolding" on the left, "Crane Dealer" on the right, white with heavy shadows. */
 .hero__h1 {
   position: absolute;
-  inset: 0;
+  inset: 0 0 var(--hero-pad) 0;
   z-index: 5;
   margin: 0;
   pointer-events: none;
@@ -3869,16 +3879,16 @@ h3 {
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero__wall">
       <a class="hero__shot hero__shot--scaf1" href="services.html#scaffolding" aria-label="Metal scaffolding — sale and rental">
-        <img src="assets/img/scaffolders-sky.jpg" alt="Scaffolders erecting a modular metal access scaffold on a Hong Kong building site" width="955" height="628" fetchpriority="high" decoding="async" srcset="assets/img/scaffolders-sky-480w.jpg 480w, assets/img/scaffolders-sky-800w.jpg 800w, assets/img/scaffolders-sky.jpg 955w" sizes="25vw">
+        <img src="assets/img/hero-tall-scaffold-1.jpg" alt="Workers assembling a tall steel scaffold tower on a construction site against a clear blue sky" width="1000" height="1500" fetchpriority="high" decoding="async" srcset="assets/img/hero-tall-scaffold-1-480w.jpg 480w, assets/img/hero-tall-scaffold-1-800w.jpg 800w, assets/img/hero-tall-scaffold-1.jpg 1000w" sizes="25vw">
       </a>
       <a class="hero__shot hero__shot--scaf2" href="services.html#scaffolding" aria-label="Metal scaffolding — sale and rental">
-        <img src="assets/img/tsing-yi-data-centre.jpg" alt="Metal scaffolding around a building under construction in Tsing Yi" width="1265" height="1200" decoding="async" srcset="assets/img/tsing-yi-data-centre-480w.jpg 480w, assets/img/tsing-yi-data-centre-800w.jpg 800w, assets/img/tsing-yi-data-centre-1200w.jpg 1200w, assets/img/tsing-yi-data-centre.jpg 1265w" sizes="25vw">
+        <img src="assets/img/hero-tall-scaffold-2.jpg" alt="Dense steel scaffolding grid covering a building facade under renovation" width="1000" height="1500" decoding="async" srcset="assets/img/hero-tall-scaffold-2-480w.jpg 480w, assets/img/hero-tall-scaffold-2-800w.jpg 800w, assets/img/hero-tall-scaffold-2.jpg 1000w" sizes="25vw">
       </a>
       <a class="hero__shot hero__shot--crane1" href="services.html#cranes" aria-label="Crane dealer — Wolffkran, only agent in Hong Kong">
-        <img src="assets/img/city-of-dreams-tall.jpg" alt="Red tower cranes rising beside the City of Dreams resort under construction in Cotai, Macau" width="1200" height="1330" fetchpriority="high" decoding="async" srcset="assets/img/city-of-dreams-tall-480w.jpg 480w, assets/img/city-of-dreams-tall-800w.jpg 800w, assets/img/city-of-dreams-tall.jpg 1200w" sizes="25vw">
+        <img src="assets/img/hero-tall-crane-1.jpg" alt="Two red tower cranes rising above a building under construction against a deep blue sky" width="1000" height="1500" fetchpriority="high" decoding="async" srcset="assets/img/hero-tall-crane-1-480w.jpg 480w, assets/img/hero-tall-crane-1-800w.jpg 800w, assets/img/hero-tall-crane-1.jpg 1000w" sizes="25vw">
       </a>
       <a class="hero__shot hero__shot--crane2" href="services.html#cranes" aria-label="Crane dealer — Wolffkran, only agent in Hong Kong">
-        <img src="assets/img/hero-city-of-dreams.jpg" alt="Red tower cranes above the City of Dreams building under construction in Macau" width="2000" height="1500" decoding="async" srcset="assets/img/hero-city-of-dreams-480w.jpg 480w, assets/img/hero-city-of-dreams-800w.jpg 800w, assets/img/hero-city-of-dreams-1200w.jpg 1200w, assets/img/hero-city-of-dreams.jpg 2000w" sizes="25vw">
+        <img src="assets/img/hero-tall-crane-2.jpg" alt="Luffing-jib tower crane reaching across a pale blue sky with clouds" width="1000" height="1500" decoding="async" srcset="assets/img/hero-tall-crane-2-480w.jpg 480w, assets/img/hero-tall-crane-2-800w.jpg 800w, assets/img/hero-tall-crane-2.jpg 1000w" sizes="25vw">
       </a>
     </div>
     <h1 id="hero-title" class="hero__h1"><span class="sr-only">Professional </span><strong class="xbold hero__word hero__word--left">Metal Scaffolding</strong><span class="sr-only"> Sale &amp; Rental and </span><strong class="xbold hero__word hero__word--right">Crane Dealer</strong></h1>

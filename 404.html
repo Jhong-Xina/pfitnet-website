@@ -742,12 +742,14 @@ h3 {
 
 /* ---------- Hero: full-bleed four-photo wall ---------- */
 .hero {
-  --hero-gap: clamp(4px, 0.42vw, 6px);
-  --pop-s: 1.06;
+  --hero-gap: clamp(8px, 1.4vw, 22px);
+  --hero-pad: clamp(28px, 4vw, 56px);
+  --pop-s: 1.03;
   position: relative;
   height: calc(100vh - var(--header-h));
   height: calc(100svh - var(--header-h));
   min-height: 420px;
+  padding-bottom: var(--hero-pad);
   overflow: hidden;
 }
 .hero__wall {
@@ -772,16 +774,24 @@ h3 {
   object-fit: cover;
 }
 .hero__shot--scaf1 img {
-  object-position: 62% 45%;
+  object-position: 46% 50%;
 }
 .hero__shot--scaf2 img {
   object-position: 50% 50%;
 }
 .hero__shot--crane1 img {
-  object-position: 50% 42%;
+  object-position: 42% 50%;
 }
 .hero__shot--crane2 img {
-  object-position: 50% 50%;
+  object-position: 50% 45%;
+}
+@media (max-width: 600px) {
+  .hero__shot--crane1 img {
+    object-position: 30% 50%;
+  }
+  .hero__shot--crane2 img {
+    object-position: 52% 50%;
+  }
 }
 /* Hovering a photo pops it up out of the wall: it scales, sits above its neighbours and casts a soft shadow. */
 @media (hover: hover) and (pointer: fine) {
@@ -816,7 +826,7 @@ h3 {
 /* Two words over the wall: "Metal Scaffolding" on the left, "Crane Dealer" on the right, white with heavy shadows. */
 .hero__h1 {
   position: absolute;
-  inset: 0;
+  inset: 0 0 var(--hero-pad) 0;
   z-index: 5;
   margin: 0;
   pointer-events: none;
