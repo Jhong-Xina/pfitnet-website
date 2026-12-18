@@ -94,10 +94,13 @@
   adds a brief **300 ms hero screen shake** (`.hero` keyframes ±4 px / ±2 px,
   settling back to 0,0 — carve stays fixed relative to the hero); the letters
   themselves have no bounce, scale or nudge, and there is no outer drop shadow.
-  `.hero__carve` (`.wordmark`, `width: 66cqw` — centred and ≈1.34× the two
-  middle photos, with line 1 "Proficiency" flush left and line 2 "(HK) Ltd."
-  flush right so the stamped words **keep the loader's left/right split** —
-  type **9.1cqw**, height-clamped between the caption rows) is `opacity: 0;
+  `.hero__carve` (`.wordmark`, `width: 84.8cqw` — centred; line 1 "Proficiency"
+  flush left and line 2 "(HK) Ltd." flush right so the stamped words **keep
+  the loader's left/right split** — type **9.1cqw**, height-clamped between
+  the caption rows). The width is set to the second line plus the prefix
+  "Proficie" so the horizontal overlap is only the final **"ncy" sitting over
+  "(HK)"** (with ")" and "Ltd." just beyond line 1's right edge) — keep that
+  split if type/line breaks change. `.hero__carve` is `opacity: 0;
   visibility: hidden` by default and shown only while `html.is-stamped`. Its
   subtle **indent shadow from all edges** is the inline SVG filter
   `#pf-carve-indent` in `index.html` (`filter: url(#pf-carve-indent)` on

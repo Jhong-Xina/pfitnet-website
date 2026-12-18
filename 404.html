@@ -1755,16 +1755,18 @@ html.is-loading .page-loader {
    white letters sit above the photo wall's own stacking context, so a hovered
    photo still pops underneath the cut-outs. It keeps the loader's left/right
    split: line 1 ("Proficiency") sits flush left, line 2 ("(HK) Ltd.") flush
-   right, inside a centred block 66cqw wide (≈1.34× the two middle photos), so
-   each line still lands over the middle pair; 9.1cqw type is height-clamped
-   between the two caption rows on short screens. The soft indent shadow comes
-   from the inline SVG filter #pf-carve-indent in index.html (darkening all
-   inside edges of the glyphs — no outer drop shadow). */
+   right, inside a centred block 84.8cqw wide. That width equals the second
+   line plus the prefix "Proficie", so horizontally only the final "ncy" of
+   line 1 overlaps the "(HK)" of line 2 (the ")" and "Ltd." sit just to the
+   right of it). 9.1cqw type is height-clamped between the two caption rows on
+   short screens. The subtle indent shadow comes from the inline SVG filter
+   #pf-carve-indent in index.html (darkening all inside edges of the glyphs —
+   no outer drop shadow). */
 .hero__carve {
   grid-area: 1 / 1;
   align-self: center;
   justify-self: center;
-  width: 66cqw;
+  width: 84.8cqw;
   z-index: 3;
   pointer-events: none;
   opacity: 0;
