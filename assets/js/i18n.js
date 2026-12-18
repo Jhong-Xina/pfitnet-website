@@ -1,9 +1,8 @@
 /* ==========================================================================
    Proficiency (HK) Limited — theme + language runtime
-   - Light / dark theme: persisted in localStorage("pf-theme"); the inline head
-     script sets <html data-theme> before first paint, this file wire up every
-     [data-theme-toggle] button and follow prefers-color-scheme until the
-     visitor makes an explicit choice.
+   - Light / dark theme: persisted in localStorage("pf-theme"), defaulting to
+     light; the inline head script sets <html data-theme> before first paint,
+     this file wires up every [data-theme-toggle] button.
    - Languages: English (source), Traditional Chinese (zh-HK), Simplified
      Chinese (zh-CN). Static English text in the HTML is the dictionary key;
      translated nodes/attributes remember their English original so switching
@@ -1242,17 +1241,6 @@
       setTheme(currentTheme === "dark" ? "light" : "dark", true);
     });
   });
-
-  var systemDark = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
-  if (systemDark) {
-    var onSystemTheme = function (e) {
-      var stored = null;
-      try { stored = localStorage.getItem(THEME_KEY); } catch (err) {}
-      if (stored !== "dark" && stored !== "light") setTheme(e.matches ? "dark" : "light", false);
-    };
-    if (systemDark.addEventListener) systemDark.addEventListener("change", onSystemTheme);
-    else if (systemDark.addListener) systemDark.addListener(onSystemTheme);
-  }
 
   /* ---------- Language UI ---------- */
   function syncLangControls() {

@@ -246,7 +246,7 @@
   / `[data-lang-option]` controls in `.mobile-controls`. Duplicated in every
   HTML file; keep desktop nav, mobile nav and `aria-current="page"` in sync.
 - Theme & localisation: inline head script sets `html[data-theme]` (stored
-  `pf-theme`, else `prefers-color-scheme`) and `html[data-lang]` (stored
+  `pf-theme`, defaulting to light) and `html[data-lang]` (stored
   `pf-lang`) before first paint; `assets/js/i18n.js` (loaded before `main.js`)
   holds the zh-HK / zh-CN dictionaries keyed by English source text, walks text
   nodes + `alt`/`aria-label`/`placeholder`/`title`/`data-title`/`data-caption`,
