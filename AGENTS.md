@@ -50,30 +50,38 @@
   is exactly the screen below the fixed navbar (`height: calc(100svh -
   var(--header-h))`, overflow hidden) and is a **four-photo vertical wall**
   (client sketch concept, rounds 15–16; tested by `test_round12.js`): four
-  equal tall portrait photographs in one 4-column grid, edge to edge, with a
-  **larger, identical gap between every photo** (`--hero-gap: clamp(8px, 1.4vw,
-  22px)` → 20 px at 1440) and **white space below** the wall before the fold
-  (`--hero-pad: clamp(28px, 4vw, 56px)` as the hero's padding-bottom; wall
-  height = hero height − pad). Photos 1–2 `hero-tall-scaffold-1.jpg` +
+  equal tall portrait photographs in one 4-column grid inside a **white
+  frame** on the left, right and bottom (`--hero-pad: clamp(28px, 4vw, 56px)`;
+  `padding: 0 var(--hero-pad) var(--hero-pad)` → 56 px sides/bottom at 1440,
+  28 px on phones; wall height = hero height − bottom band, width = viewport −
+  2 × side band) with the **same larger gap between every photo**
+  (`--hero-gap: clamp(8px, 1.4vw, 22px)` → 20 px at 1440). Photos 1–2
+  `hero-tall-scaffold-1.jpg` +
   `hero-tall-scaffold-2.jpg` → `services.html#scaffolding`; photos 3–4
   `hero-tall-crane-1.jpg` + `hero-tall-crane-2.jpg` → `services.html#cranes`
   — native 2:3 portrait stock photographs (1000×1500 + 480w/800w `srcset`
   variants, Pexels License; credits and source URLs in
-  `docs/CONTENT-INVENTORY.md` §4). The hero contains **nothing else** except
-  the H1 overlay (no CTA, lede, proof line, partner marks, meta, caption or
-  scroll cue). The overlay (`.hero__h1`, `position: absolute; inset: 0 0
-  var(--hero-pad) 0; pointer-events: none`, same 4-column grid + gap) shows
-  only **Metal Scaffolding** (left half, grid columns 1–3) and **Crane
-  Dealer** (right half, 3–5) — white, weight 800, `clamp(1.9rem, 5.2vw,
-  5.75rem)`, heavy multi-layer dark drop shadows, no glow/gradient; each word
-  is centred on its half of the wall; on phones each wraps to two lines
-  inside its half. Keep the full client-specified H1 text: `<span
+  `docs/CONTENT-INVENTORY.md` §4.1b). The hero contains **nothing else**
+  except the H1 overlay (no CTA, lede, proof line, partner marks, meta,
+  caption or scroll cue). The overlay (`.hero__h1`, `position: absolute;
+  inset: 0 var(--hero-pad) var(--hero-pad) var(--hero-pad); pointer-events:
+  none`, same 4-column grid + gap) shows only **Metal / Scaffolding** (left
+  half, grid columns 1–3) and **Crane / Dealer** (right half, 3–5), each
+  stacked on **two lines** with `<br>` (`Metal <br>Scaffolding`, `Crane
+  <br>Dealer` — keep the space before `<br>` so `textContent` still reads
+  "Metal Scaffolding" / "Crane Dealer") — white, weight 800,
+  `clamp(2.4rem, 6.6vw, 7rem)` desktop/tablet (95 px at 1440),
+  `clamp(1.35rem, 7vw, 2.1rem)` phones, heavy multi-layer dark drop shadows,
+  no glow/gradient; each word is centred on its half of the wall. Keep the
+  full client-specified H1 text: `<span
   class="sr-only">Professional </span>` and `<span class="sr-only"> Sale &amp;
   Rental and </span>` flank the two strongs so `textContent` stays
   "Professional Metal Scaffolding Sale & Rental and Crane Dealer".
   **Hovering a photo pops it up gently** (`.hero__shot:hover`:
   `scale(var(--pop-s))` = **1.03**, `filter: brightness(1.05)`, inset
-  highlight + deep two-layer shadow, `z-index: 4`, 450 ms `--ease-out`, gated
+  highlight + a **much more subtle soft shadow** (`0 12px 28px -8px
+  rgba(0, 0, 0, 0.28)`, `0 4px 12px -4px rgba(0, 0, 0, 0.16)`), `z-index: 4`,
+  450 ms `--ease-out`, gated
   behind `@media (hover: hover) and (pointer: fine)`; `:active` scale 0.995;
   `:focus-visible` pop + white outline; the reduced-motion block resets
   z-index/transform/filter/shadow). Keep the expansion subtle — the client

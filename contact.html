@@ -643,122 +643,339 @@ h3 {
 }
 .nav-toggle {
   display: none;
-  width: 46px;
-  height: 46px;
+  position: relative;
+  z-index: 120;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border: 1px solid var(--line-2);
   border-radius: 2px;
   background: var(--paper);
-  position: relative;
-  z-index: 120;
+  transition: background-color 0.18s var(--ease), border-color 0.18s var(--ease), transform 160ms var(--ease-out);
 }
 .nav-toggle span {
   position: absolute;
-  left: 13px;
-  right: 13px;
-  height: 1.8px;
+  left: 12px;
+  right: 12px;
+  height: 2px;
   background: var(--ink);
-  transition: transform 0.25s var(--ease), opacity 0.2s var(--ease);
+  transition: transform 0.24s var(--ease-out), background-color 0.18s var(--ease);
 }
 .nav-toggle span:nth-child(1) {
-  top: 17px;
+  top: 15px;
 }
 .nav-toggle span:nth-child(2) {
-  top: 26px;
+  top: 27px;
 }
-.nav-toggle[aria-expanded="true"] span:nth-child(1) {
-  transform: translateY(4.5px) rotate(45deg);
-}
-.nav-toggle[aria-expanded="true"] span:nth-child(2) {
-  transform: translateY(-4.5px) rotate(-45deg);
+@media (hover: hover) and (pointer: fine) {
+  .nav-toggle:hover {
+    border-color: var(--ink);
+  }
 }
 .nav-toggle[aria-expanded="true"] {
   position: fixed;
-  top: 12px;
+  top: 11px;
   right: var(--gutter);
   z-index: 130;
-  background: var(--paper);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.nav-toggle[aria-expanded="true"] span {
+  background: #fff;
+}
+.nav-toggle[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+.nav-toggle[aria-expanded="true"] span:nth-child(2) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+.nav-toggle:active,
+.nav-toggle[aria-expanded="true"]:active {
+  transform: scale(0.96);
 }
 .mobile-nav {
   position: fixed;
   inset: 0;
   z-index: 110;
-  background: var(--paper);
-  padding: calc(var(--header-h) + 24px) var(--gutter) 40px;
-  overflow-y: auto;
   display: flex;
   flex-direction: column;
+  padding-top: var(--header-h);
+  background: var(--paper);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   opacity: 0;
   visibility: hidden;
-  transform: translateY(-8px);
-  transition: opacity 0.25s var(--ease), transform 0.25s var(--ease), visibility 0s linear 0.25s;
+  transform: translateY(-10px);
+  transition: opacity 0.18s var(--ease-out), transform 0.18s var(--ease-out), visibility 0s linear 0.18s;
 }
 .mobile-nav.is-open {
   opacity: 1;
   visibility: visible;
   transform: none;
-  transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
+  transition: opacity 0.28s var(--ease-out), transform 0.28s var(--ease-out);
+}
+.mobile-nav__inner {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+}
+.mobile-nav__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  flex: 1 0 auto;
+  padding: 14px var(--gutter) 22px;
+}
+.mobile-nav__nav {
+  min-width: 0;
 }
 .mobile-nav__list {
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--ink);
 }
-.mobile-nav__list a {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  padding: 20px 0;
+.mobile-nav__list > li > a {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 10px;
+  padding: 12px 0;
   border-bottom: 1px solid var(--line);
-  font-size: clamp(1.6rem, 6vw, 2.2rem);
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  line-height: 1.1;
+  color: var(--ink);
+  transition: color 0.18s var(--ease);
 }
-.mobile-nav__list a span {
-  font-size: 0.8rem;
+.mobile-nav__num {
+  grid-column: 1;
+  grid-row: 1;
+  font-size: 11px;
   font-weight: 600;
-  color: var(--accent-ink);
-  letter-spacing: 0.06em;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  color: var(--muted);
   font-variant-numeric: tabular-nums;
+  transition: color 0.18s var(--ease);
 }
-.mobile-nav__list a[aria-current="page"] {
+.mobile-nav__label {
+  grid-column: 2;
+  grid-row: 1;
+  font-size: clamp(2rem, 7.8vw, 2.6rem);
+  font-weight: 600;
+  font-stretch: 104%;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+.mobile-nav__arrow {
+  grid-column: 3;
+  grid-row: 1;
+  color: var(--ink);
+  opacity: 0.28;
+  transition: transform 0.22s var(--ease-out), opacity 0.22s var(--ease), color 0.18s var(--ease);
+}
+.mobile-nav__list > li > a[aria-current="page"] .mobile-nav__label,
+.mobile-nav__list > li > a[aria-current="page"] .mobile-nav__num,
+.mobile-nav__list > li > a[aria-current="page"] .mobile-nav__arrow {
   color: var(--accent-ink);
+}
+.mobile-nav__list > li > a[aria-current="page"] .mobile-nav__arrow {
+  opacity: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+  .mobile-nav__list > li > a:hover .mobile-nav__label,
+  .mobile-nav__list > li > a:hover .mobile-nav__num {
+    color: var(--accent-ink);
+  }
+  .mobile-nav__list > li > a:hover .mobile-nav__arrow {
+    color: var(--accent-ink);
+    opacity: 1;
+    transform: translateX(4px);
+  }
+}
+.mobile-nav__list > li > a:focus-visible .mobile-nav__label,
+.mobile-nav__list > li > a:focus-visible .mobile-nav__num,
+.mobile-nav__list > li > a:focus-visible .mobile-nav__arrow {
+  color: var(--accent-ink);
+}
+.mobile-nav__list > li > a:focus-visible .mobile-nav__arrow {
+  opacity: 1;
 }
 .mobile-nav__group > a {
   border-bottom: 0;
-  padding-bottom: 8px;
+  padding-bottom: 6px;
 }
 .mobile-nav__sub {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 16px;
+  padding: 0 0 6px 40px;
+}
+.mobile-nav__sub li {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px 18px;
-  padding: 0 0 20px;
-  border-bottom: 1px solid var(--line);
 }
 .mobile-nav__sub a {
-  display: inline;
-  padding: 0;
-  border: 0;
-  font-size: 14.5px;
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13.5px;
   font-weight: 500;
-  letter-spacing: 0;
-  line-height: 1.5;
-  color: var(--muted);
+  line-height: 1.3;
+  color: var(--body);
+  transition: color 0.18s var(--ease);
 }
-.mobile-nav__sub a:hover,
+@media (hover: hover) and (pointer: fine) {
+  .mobile-nav__sub a:hover {
+    color: var(--accent-ink);
+  }
+}
+.mobile-nav__sub a:active,
 .mobile-nav__sub a:focus-visible {
   color: var(--accent-ink);
 }
+.mobile-nav__feature {
+  display: none;
+}
 .mobile-nav__foot {
   margin-top: auto;
-  padding-top: 36px;
   display: grid;
-  gap: 10px;
-  color: var(--body);
-  font-size: 15px;
+  gap: 18px;
+  padding: 22px var(--gutter) 24px;
+  background: var(--charcoal);
+  color: #e7e8ea;
 }
-.mobile-nav__foot .btn {
-  margin-top: 14px;
-  align-self: start;
+.mobile-nav__contact {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 18px;
+}
+.mobile-nav__contact-item {
+  display: grid;
+  gap: 3px;
+  padding: 4px 0;
+}
+.mobile-nav__contact-item span {
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #9aa0a8;
+  transition: color 0.18s var(--ease);
+}
+.mobile-nav__contact-item strong {
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.005em;
+  color: #fff;
+  transition: color 0.18s var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .mobile-nav__contact-item:hover strong {
+    color: var(--accent-on-dark);
+  }
+  .mobile-nav__contact-item:hover span {
+    color: #c9cdd2;
+  }
+}
+.mobile-nav__foot :focus-visible {
+  outline-color: #fff;
+}
+.mobile-nav__cta {
+  width: 100%;
+  padding: 15px 20px;
+}
+.mobile-nav__note {
+  padding-top: 13px;
+  border-top: 1px solid rgba(255, 255, 255, 0.13);
+  font-size: 11.5px;
+  line-height: 1.5;
+  letter-spacing: 0.015em;
+  color: #9aa0a8;
+}
+@media (min-width: 640px) {
+  .mobile-nav__foot {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: clamp(20px, 3vw, 36px);
+    row-gap: 14px;
+    padding-top: 18px;
+    padding-bottom: 16px;
+  }
+  .mobile-nav__contact {
+    max-width: 380px;
+    gap: 8px 24px;
+  }
+  .mobile-nav__cta {
+    width: auto;
+    min-width: 230px;
+  }
+  .mobile-nav__note {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 700px) and (min-height: 540px) {
+  .mobile-nav__body {
+    grid-template-columns: minmax(0, 1.08fr) minmax(220px, 0.92fr);
+    column-gap: clamp(24px, 3.6vw, 44px);
+    padding-top: 18px;
+    padding-bottom: 24px;
+  }
+  .mobile-nav__feature {
+    position: relative;
+    display: block;
+    min-height: 300px;
+    overflow: hidden;
+    background: var(--charcoal);
+  }
+  .mobile-nav__feature img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 40% 50%;
+  }
+  .mobile-nav__feature::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(10, 12, 14, 0) 36%, rgba(10, 12, 14, 0.52) 66%, rgba(10, 12, 14, 0.9) 100%);
+  }
+  .mobile-nav__feature-copy {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    padding: 22px 22px 24px;
+    color: #fff;
+  }
+  .mobile-nav__feature-copy::before {
+    content: "";
+    display: block;
+    width: 26px;
+    height: 2px;
+    margin-bottom: 12px;
+    background: var(--accent);
+  }
+  .mobile-nav__feature-kicker {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-on-dark);
+  }
+  .mobile-nav__feature-copy p {
+    max-width: 22ch;
+    font-size: clamp(1rem, 2vw, 1.22rem);
+    font-weight: 600;
+    font-stretch: 104%;
+    line-height: 1.22;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
 }
 
 /* ---------- Hero: full-bleed four-photo wall ---------- */
@@ -770,7 +987,7 @@ h3 {
   height: calc(100vh - var(--header-h));
   height: calc(100svh - var(--header-h));
   min-height: 420px;
-  padding-bottom: var(--hero-pad);
+  padding: 0 var(--hero-pad) var(--hero-pad);
   overflow: hidden;
 }
 .hero__wall {
@@ -824,9 +1041,9 @@ h3 {
     transform: scale(var(--pop-s));
     filter: brightness(1.05);
     box-shadow:
-      inset 0 0 0 1px rgba(255, 255, 255, 0.22),
-      0 22px 54px 6px rgba(0, 0, 0, 0.62),
-      0 0 110px 26px rgba(0, 0, 0, 0.55);
+      inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+      0 12px 28px -8px rgba(0, 0, 0, 0.28),
+      0 4px 12px -4px rgba(0, 0, 0, 0.16);
   }
 }
 .hero__shot:focus-visible {
@@ -836,9 +1053,9 @@ h3 {
   transform: scale(var(--pop-s));
   filter: brightness(1.05);
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.22),
-    0 22px 54px 6px rgba(0, 0, 0, 0.62),
-    0 0 110px 26px rgba(0, 0, 0, 0.55);
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+    0 12px 28px -8px rgba(0, 0, 0, 0.28),
+    0 4px 12px -4px rgba(0, 0, 0, 0.16);
 }
 .hero__shot:active {
   transform: scale(0.995);
@@ -847,7 +1064,7 @@ h3 {
 /* Two words over the wall: "Metal Scaffolding" on the left, "Crane Dealer" on the right, white with heavy shadows. */
 .hero__h1 {
   position: absolute;
-  inset: 0 0 var(--hero-pad) 0;
+  inset: 0 var(--hero-pad) var(--hero-pad) var(--hero-pad);
   z-index: 5;
   margin: 0;
   pointer-events: none;
@@ -860,10 +1077,10 @@ h3 {
 .hero__word {
   display: block;
   padding: 0 2%;
-  font-size: clamp(1.9rem, 5.2vw, 5.75rem);
+  font-size: clamp(2.4rem, 6.6vw, 7rem);
   font-weight: 800;
   font-stretch: 106%;
-  line-height: 0.95;
+  line-height: 0.92;
   letter-spacing: -0.045em;
   color: #fff;
   text-align: center;
@@ -909,10 +1126,8 @@ h3 {
 @media (max-width: 600px) {
   .hero__word {
     padding: 0 1%;
-    font-size: clamp(1.6rem, 8vw, 2.3rem);
-    line-height: 0.94;
-    white-space: normal;
-    text-wrap: balance;
+    font-size: clamp(1.35rem, 7vw, 2.1rem);
+    line-height: 0.92;
   }
 }
 .figcaption-rule {
@@ -3309,6 +3524,10 @@ h3 {
     transform: none;
     transition: none;
   }
+  .mobile-nav,
+  .mobile-nav.is-open {
+    transition: none;
+  }
   *,
   *::before,
   *::after {
@@ -3893,31 +4112,45 @@ h3 {
   </div>
 </header>
 <div class="mobile-nav" id="mobile-nav">
-  <nav aria-label="Mobile">
-    <ul class="mobile-nav__list">
-      <li><a href="index.html">Home <span>01</span></a></li>
-      <li><a href="about.html">About <span>02</span></a></li>
-      <li class="mobile-nav__group">
-        <a href="services.html">Services <span>03</span></a>
-        <ul class="mobile-nav__sub" aria-label="Services">
-          <li><a href="services.html#scaffolding">Metal scaffolding</a></li>
-          <li><a href="services.html#cranes">Crane sales &amp; rental</a></li>
-          <li><a href="services.html#cranes-on-sale">Cranes on sale</a></li>
-          <li><a href="services.html#ai-equipment">AI construction equipment</a></li>
-          <li><a href="services.html#consultations">Site consultations</a></li>
-          <li><a href="services.html#custom-works">Custom works</a></li>
+  <div class="mobile-nav__inner">
+    <div class="mobile-nav__body">
+      <nav class="mobile-nav__nav" aria-label="Mobile">
+        <ul class="mobile-nav__list">
+          <li><a href="index.html"><span class="mobile-nav__label">Home</span><span class="mobile-nav__num" aria-hidden="true">01</span><svg class="mobile-nav__arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li><a href="about.html"><span class="mobile-nav__label">About</span><span class="mobile-nav__num" aria-hidden="true">02</span><svg class="mobile-nav__arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li class="mobile-nav__group">
+            <a href="services.html"><span class="mobile-nav__label">Services</span><span class="mobile-nav__num" aria-hidden="true">03</span><svg class="mobile-nav__arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <ul class="mobile-nav__sub" aria-label="Services">
+              <li><a href="services.html#scaffolding">Metal scaffolding</a></li>
+              <li><a href="services.html#cranes">Crane sales &amp; rental</a></li>
+              <li><a href="services.html#cranes-on-sale">Cranes on sale</a></li>
+              <li><a href="services.html#ai-equipment">AI construction equipment</a></li>
+              <li><a href="services.html#consultations">Site consultations</a></li>
+              <li><a href="services.html#custom-works">Custom works</a></li>
+            </ul>
+          </li>
+          <li><a href="projects.html"><span class="mobile-nav__label">Projects</span><span class="mobile-nav__num" aria-hidden="true">04</span><svg class="mobile-nav__arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li><a href="contact.html" aria-current="page"><span class="mobile-nav__label">Contact</span><span class="mobile-nav__num" aria-hidden="true">05</span><svg class="mobile-nav__arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
         </ul>
-      </li>
-      <li><a href="projects.html">Projects <span>04</span></a></li>
-      <li><a href="contact.html" aria-current="page">Contact <span>05</span></a></li>
-    </ul>
-  </nav>
-  <div class="mobile-nav__foot">
-    <a href="tel:+85226606547">Office +852 2660 6547</a>
-    <a href="mailto:rk123@pfitnet.com">rk123@pfitnet.com</a>
-    <a class="btn btn--primary" href="#quote-form">Request a quotation
-      <svg class="icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-    </a>
+      </nav>
+      <aside class="mobile-nav__feature" aria-hidden="true">
+        <img src="assets/img/hero-tall-crane-1.jpg" srcset="assets/img/hero-tall-crane-1-480w.jpg 480w, assets/img/hero-tall-crane-1-800w.jpg 800w, assets/img/hero-tall-crane-1.jpg 1000w" sizes="(max-width: 980px) 42vw, 420px" alt="" width="1000" height="1500" loading="lazy" decoding="async">
+        <div class="mobile-nav__feature-copy">
+          <span class="mobile-nav__feature-kicker">Hong Kong · Since 2004</span>
+          <p>Scaffolding, cranes and site safety technology.</p>
+        </div>
+      </aside>
+    </div>
+    <div class="mobile-nav__foot">
+      <div class="mobile-nav__contact">
+        <a class="mobile-nav__contact-item" href="tel:+85226606547"><span>Office</span><strong>+852 2660 6547</strong></a>
+        <a class="mobile-nav__contact-item" href="mailto:rk123@pfitnet.com"><span>Email</span><strong>rk123@pfitnet.com</strong></a>
+      </div>
+      <a class="btn btn--primary mobile-nav__cta" href="#quote-form">Request a quotation
+        <svg class="icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <p class="mobile-nav__note">Sole Hong Kong agent: SCAFOM-RUX · Wolffkran</p>
+    </div>
   </div>
 </div>
 
