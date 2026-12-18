@@ -252,33 +252,28 @@
     }
   });
 
-  /* ---------- Services interactive index (home) ---------- */
-  var svcList = $("[data-svc-list]");
-  if (svcList) {
-    var svcItems = $$(".svc-item", svcList);
-    var svcImgs = $$("[data-svc-img]");
-    var svcCaption = $("[data-svc-caption]");
-    var svcCaptionText = $("[data-svc-caption-text]");
-    var setSvc = function (idx) {
-      svcItems.forEach(function (item, i) { item.classList.toggle("is-active", i === idx); });
-      svcImgs.forEach(function (img, i) { img.classList.toggle("is-active", i === idx); });
-      var cap = svcItems[idx] && svcItems[idx].getAttribute("data-caption");
-      if (svcCaption && cap) svcCaption.textContent = cap;
-      if (svcCaptionText && cap) svcCaptionText.textContent = cap;
-      // load the active panel photograph on demand (inactive ones stay unloaded)
-      var activeImg = svcImgs[idx];
-      if (activeImg && activeImg.dataset.src) {
-        activeImg.setAttribute("src", activeImg.dataset.src);
-        if (activeImg.dataset.srcset) activeImg.setAttribute("srcset", activeImg.dataset.srcset);
-        activeImg.removeAttribute("data-src");
-        activeImg.removeAttribute("data-srcset");
-      }
+  /* ---------- Our Services rail (home) ----------
+     Desktop: the hovered/focused panel expands to show its summary; the
+     first panel starts open. Below 981 px (and without JS / reduced motion)
+     every panel shows its copy via CSS. */
+  var svcRail = $("[data-svc-rail]");
+  if (svcRail) {
+    var svcPanels = $$(".svc-panel", svcRail);
+    var canHoverPanel = window.matchMedia("(hover: hover) and (pointer: fine)");
+    var openSvcPanel = function (idx) {
+      svcPanels.forEach(function (panel, i) {
+        panel.classList.toggle("is-open", i === idx);
+      });
     };
-    svcItems.forEach(function (item, i) {
-      item.addEventListener("mouseenter", function () { setSvc(i); });
-      item.addEventListener("focus", function () { setSvc(i); });
+    svcPanels.forEach(function (panel, i) {
+      panel.addEventListener("pointermove", function (e) {
+        if (e.pointerType === "mouse" && canHoverPanel.matches && !panel.classList.contains("is-open")) {
+          openSvcPanel(i);
+        }
+      });
+      panel.addEventListener("focus", function () { openSvcPanel(i); });
     });
-    setSvc(0);
+    openSvcPanel(0);
   }
 
   /* ---------- FAQ accordion ---------- */

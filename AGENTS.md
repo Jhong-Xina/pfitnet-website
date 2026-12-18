@@ -89,8 +89,24 @@
   logos show as a borderless static 4×2 grid (2 columns ≤ 980 px). Do not
   reintroduce the old `.logo-wall` / full-colour-by-default grid, the right-hand
   intro paragraph, a pause button, or the title above the carousel on desktop.
-- No sticky positioning anywhere: header, sub-nav, services photo panel,
-  Why-Proficiency image and legal sidebar all scroll normally. The home hero
+- Our Services rail (home, `section.services-board` / `.svc-rail` / `.svc-panel`):
+  rebuilt from the ground up as five borderless photo plates in one row — each
+  an `<a>` to its service anchor (`services.html#scaffolding`, `#cranes`,
+  `#ai-equipment`, `#consultations`, `#custom-works`) with a fixed-height
+  cover photo (`clamp(280px, 28vw, 400px)`), orange number, title and a
+  collapsed summary + "View service" CTA. Under `html.js` on ≥ 981 px the
+  `.is-open` panel grows (`flex-grow: 2.25` vs 1, 420 ms `--ease-out`), its
+  photo zooms 1.03 and `.svc-panel__more` opens via `grid-template-rows:
+  0fr → 1fr`; the first panel starts open. Hovering with a fine mouse pointer
+  (`pointermove`, mouse only) or keyboard `focus` moves `.is-open`. Below
+  981 px the rail becomes a hairline-separated vertical list with square
+  thumbnails and all summaries visible; without JS or under reduced motion all
+  five panels show full copy in equal columns. End with the `.svc-rail__foot`
+  link to `services.html`. Do not bring back the old `.svc-index` list + side
+  image panel. On the home page **Featured Projects (`.projects-feature`) must
+  always sit immediately after Our Services**.
+- No sticky positioning anywhere: header, sub-nav, Why-Proficiency image and
+  legal sidebar all scroll normally. The home hero
   is exactly the screen below the fixed navbar (`height: calc(100svh -
   var(--header-h))`, overflow hidden) and is a **staggered four-photo wall
   with top-left and bottom-right captions** (client sketch concept, rounds
@@ -150,9 +166,10 @@
   glow ellipses or a looping scroll button (AI template tells the client
   rejected). On the home page the order is Hero → Clients carousel ("Trusted
   by Hong Kong's construction leaders") → Stats → Our Services (`#services-title`)
-  → Our Partners → Why Proficiency → Featured Projects → Track record → CTA;
+  → Featured Projects → Our Partners → Why Proficiency → Track record → CTA;
   Our Services is the second `.section` content section, after the hero,
-  clients carousel and stats strip.
+  clients carousel and stats strip, and Featured Projects always follows it
+  directly.
 - Design taste (Emil Kowalski — `emil-design-eng` + `choreograph`, installed at
   `~/.config/opencode/skills/`, source `github.com/emilkowalski/skills`, MIT):
   one entrance per container (the hero H1 rises once, 600 ms `--ease-out:
