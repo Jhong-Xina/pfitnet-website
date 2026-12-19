@@ -1329,14 +1329,14 @@ html[data-lang="zh-CN"] .lang-switch__code {
   --hero-caption-lh: 0.86;
   --hero-caption-h: calc(var(--hero-caption-size) * var(--hero-caption-lh) * 2);
   --hero-intro-muted: #b1b6bd;
-  --hero-glyph-step: 38ms;
-  --hero-glyph-draw: 250ms;
-  --hero-glyph-ink: 230ms;
-  --hero-glyph-ink-lead: 175ms;
+  --hero-glyph-step: 50ms;
+  --hero-glyph-draw: 330ms;
+  --hero-glyph-ink: 300ms;
+  --hero-glyph-ink-lead: 225ms;
   --hero-glyph-stroke: 1.7px;
-  --hero-pull-start: 1360ms;
+  --hero-pull-start: 1730ms;
   --hero-pull-dur: 540ms;
-  --hero-slide-start: 1440ms;
+  --hero-slide-start: 1810ms;
   --hero-slide-dur: 900ms;
   --pop-s: 1.03;
   position: relative;
@@ -1510,7 +1510,7 @@ html[data-theme="dark"] .hero {
   }
   html.hero-intro .hero__intro-word {
     display: block;
-    width: min(75vw, 72rem);
+    width: min(82.2vw, 78rem);
     max-width: 100%;
     height: auto;
     overflow: visible;

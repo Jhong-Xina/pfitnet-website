@@ -530,7 +530,7 @@
       });
     };
 
-    var renderHeroProject = function (index) {
+    var renderHeroProject = function (index, upgradeImage) {
       var project = HERO_PROJECTS[index];
       if (!project) return;
       heroProjectIndex = index;
@@ -551,7 +551,7 @@
           heroImageToken += 1;
           var imageToken = heroImageToken;
           if (currentAbs !== quickAbs) hdImg.setAttribute("src", quickSrc);
-          if (!heroDetail.hidden && quickAbs !== fullAbs) {
+          if (upgradeImage && quickAbs !== fullAbs) {
             var upgrade = new Image();
             upgrade.onload = function () {
               if (imageToken === heroImageToken && heroProjectIndex === index) hdImg.src = fullAbs;
@@ -616,7 +616,7 @@
       window.clearTimeout(heroCloseTimer);
       heroReturnFocus = target;
       document.body.classList.add("no-scroll");
-      renderHeroProject(index);
+      renderHeroProject(index, true);
       heroDetail.hidden = false;
       /* Measure and seed the starting clip rect while the panel is laid out
          (visible to layout, still without .is-open), so the first style it
@@ -661,7 +661,7 @@
 
     var switchHeroProject = function (index, direction) {
       if (!heroDetailOpen) return;
-      renderHeroProject(index);
+      renderHeroProject(index, true);
       if (hdGrid && !reduceMotion && typeof hdGrid.animate === "function") {
         if (heroSwitchAnim) { try { heroSwitchAnim.cancel(); } catch (err) {} }
         var from = direction < 0 ? -16 : 16;
@@ -706,10 +706,10 @@
         e.preventDefault(); items[0].focus();
       }
     });
-    renderHeroProject(0);
+    renderHeroProject(0, false);
     if (I18N) {
       I18N.onChange(function () {
-        if (heroDetailOpen) renderHeroProject(heroProjectIndex);
+        if (heroDetailOpen) renderHeroProject(heroProjectIndex, true);
       });
     }
   }
