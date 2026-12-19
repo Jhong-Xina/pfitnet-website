@@ -23,6 +23,12 @@
         if (savedTheme === "dark" || savedTheme === "light") theme = savedTheme;
       } catch (e) {}
       root.setAttribute("data-theme", theme);
+      /* Paint the canvas in the saved theme now, before the inline stylesheet
+         is parsed, so a saved dark mode never flashes white on reload. */
+      root.style.backgroundColor = theme === "dark" ? "#0e1013" : "#ffffff";
+      root.style.colorScheme = theme;
+      var themeMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeMeta) themeMeta.setAttribute("content", theme === "dark" ? "#0e1013" : "#ffffff");
       var lang = "en";
       try {
         var savedLang = localStorage.getItem("pf-lang");
@@ -212,6 +218,7 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-padding-top: 24px;
+  background: var(--paper);
 }
 @media (prefers-reduced-motion: no-preference) {
   html {

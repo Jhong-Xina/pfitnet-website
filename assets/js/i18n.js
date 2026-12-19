@@ -1459,6 +1459,8 @@
   var themeColorMeta = $('meta[name="theme-color"]');
   function syncThemeControls() {
     root.setAttribute("data-theme", currentTheme);
+    root.style.backgroundColor = currentTheme === "dark" ? "#0e1013" : "#ffffff";
+    root.style.colorScheme = currentTheme;
     if (themeColorMeta) themeColorMeta.setAttribute("content", currentTheme === "dark" ? "#0e1013" : "#ffffff");
     var label = tr(currentTheme === "dark" ? "Switch to light mode" : "Switch to dark mode");
     $$("[data-theme-toggle]").forEach(function (btn) {

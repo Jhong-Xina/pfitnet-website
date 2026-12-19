@@ -372,7 +372,12 @@
   Re-check both desktop and mobile header heights after layout changes.
 - Theme & localisation: inline head script sets `html[data-theme]` (stored
   `pf-theme`, defaulting to light) and `html[data-lang]` (stored
-  `pf-lang`) before first paint; `assets/js/i18n.js` (loaded before `main.js`)
+  `pf-lang`) before first paint, and paints the root inline
+  (`background`/`color-scheme` + `meta[name="theme-color"]`, matching
+  `#0e1013` dark / `#ffffff` light) so a saved dark reload never flashes
+  white; `html { background: var(--paper) }` backs it up without JS and
+  `i18n.js` syncs the inline styles + meta on toggle.
+  `assets/js/i18n.js` (loaded before `main.js`)
   holds the zh-HK / zh-CN dictionaries keyed by English source text, walks text
   nodes + `alt`/`aria-label`/`placeholder`/`title`/`data-title`/`data-caption`,
   updates `<title>`/meta description, exposes `window.PFI18N.t()` and

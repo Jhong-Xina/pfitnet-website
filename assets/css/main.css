@@ -178,6 +178,7 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-padding-top: 24px;
+  background: var(--paper);
 }
 @media (prefers-reduced-motion: no-preference) {
   html {
