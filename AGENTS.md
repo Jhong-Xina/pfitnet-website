@@ -235,47 +235,52 @@
   **Hero photo dossier (`#hero-detail`):** clicking any of the four photo
   links (`data-hero-project="0…3"`; `href` kept as the no-JS fallback to
   `services.html#scaffolding` / `#cranes`) is intercepted by `main.js` and
-  opens a fixed frosted dialog sheet (DOM lives inside `.hero`; fixed escapes
-  the hero's `overflow: hidden`) instead of navigating. It is an **inset
-  floating sheet, never full-screen**: `position: fixed; top: calc(var(--header-h)
-  + 1px + var(--hd-gap-top))` (so it always clears the fixed navbar, even when
-  the page is scrolled before opening), `left/right: var(--hd-gap-x)`,
-  `bottom: var(--hd-gap-bottom)`, `max-width: 1440px; margin-inline: auto`,
-  `border-radius: 8px`, 1px `--hd-line` border, subtle shadow,
-  `z-index: 100` (below header 120 / mobile nav 110). Gaps:
-  `--hd-gap-x: clamp(12px, 3.4vw, 52px)`, `--hd-gap-top: clamp(12px, 1.8vw, 24px)`,
-  `--hd-gap-bottom: clamp(12px, 2.2vw, 32px)`.
-  The sheet starts as the clicked photo's exact rectangle (CSS vars
-  `--hd-clip-*` measured against the visible panel box after `hidden = false`,
-  clamped to the panel, then flushed with `getComputedStyle(...).clipPath`
-  before `.is-open`) and expands via `clip-path: inset(... round 8px)` →
-  `inset(0 0 0 0 round 8px)` over 560 ms `--ease-out`; its inner
-  content fades in from +150 ms (280 ms) with a 10 px rise from +120 ms.
-  After the clip transition finishes it gets `.is-settled` (`clip-path: none`)
-  so `backdrop-filter: blur(30px) saturate(1.35)` sits on an unclipped layer.
-  Glass tint is `rgba(248,247,244,.70)` light / `rgba(12,14,17,.72)` dark,
-  with an opaque fallback if backdrop-filter is unsupported. Closing removes
-  `.is-settled` / `.is-open`, shrinks back to the source photo over 300 ms
-  and sets `hidden` 320 ms later; reduced motion disables the clip/motion and
-  shows/hides instantly. Layout inside the sheet (navbar stays usable): 0.78fr
-  photo / 1.22fr content on desktop, content column scrolls if tall; ≤ 900 px
-  stacks a banner crop above a scrollable grid; ≤ 600 px tightens controls;
-  short desktop viewports (≤ 820 px tall) compact type/spacing. Top bar:
-  `01 / 04` + category, four numbered tabs (`aria-pressed`), close; bottom:
-  orange service CTA (`services.html#…`) + Next project. Tabs/Next re-render
-  from the `HERO_PROJECTS` array in `main.js` (`name`, `cat`, `alt`,
-  `summary`, `time`, `service`, `location`, `sector`, three `details`,
-  `link`, `cta`, `pos`) with a 280 ms directional WAAPI slide; the photo
-  shows the cached hero responsive file then upgrades to the full original
-  only once the sheet is being opened (never preloaded while closed — pass
-  `upgradeImage` to `renderHeroProject`).
-  Focus moves to the dialog, Tab is trapped, Escape/close restores focus to
-  the clicked photo; `body.no-scroll` while open; open labels re-render on
-  `PFI18N.onChange`. Every static and dynamic string exists in `zh-HK` and
-  `zh-CN`; the four profiles are **representative illustrative copy with
-  placeholder programme durations** ("Representative project profile")
-  pending client confirmation — edit `HERO_PROJECTS` and both dictionaries
-  together.
+  opens a **full-screen frosted sheet** (`position: fixed; inset: 0;
+  z-index: 200`, above header 120 / mobile nav 110; DOM lives inside
+  `.hero`, fixed escapes its `overflow: hidden`) instead of navigating. It
+  covers the viewport edge-to-edge with no card frame, radius or gutters:
+  `.hero__detail-inner` centres at `max-width: 1680px` inside
+  `padding: clamp(20px, 3.2vw, 56px)`, `overflow: hidden`; `body.no-scroll`
+  locks the page while open, so the sheet carries its own always-visible top
+  bar. Glass: `rgba(248,247,244,.74)` light / `rgba(12,14,17,.76)` dark,
+  `backdrop-filter: blur(32px) saturate(1.35)`, opaque fallback without
+  support. Opening seeds the clicked photo's rect into `--hd-clip-*` via
+  `heroClipFrom` (computed against `document.documentElement.clientWidth` /
+  `window.innerHeight`, clamped to the viewport) **while the sheet is still
+  `hidden`**, then unhides, flushes `getComputedStyle(...).clipPath` and adds
+  `.is-open` so `clip-path: inset(...)` → `inset(0)` animates over 560 ms
+  `--ease-out` (seeding after unhide makes the base 300 ms rule swallow the
+  reveal); content fades in from +150 ms (280 ms) with a 10 px rise from
+  +120 ms. After the clip transition it gets `.is-settled` (`clip-path: none`)
+  so Safari blurs the unclipped sheet. Closing removes `.is-settled` /
+  `.is-open`, re-seeds `--hd-clip-*` from the source photo, shrinks back over
+  300 ms and sets `hidden` 320 ms later; reduced motion disables clip/motion
+  and shows/hides instantly.
+  Top bar: `01 / 04` + category left; right = a **project slider rail**
+  (`.hero__detail-slider` / `data-hd-slider`: four real number buttons
+  `01–04` with `aria-pressed`, an orange thumb translated by `--hd-slide` ×
+  its own width over 320 ms `--ease-out`; Arrow/Home/End keys switch projects;
+  pointer drag/swipe > 4 px captures the pointer, scrubs the thumb and snaps
+  to the nearest project) and a **high-visibility orange Close button**
+  (`.hero__detail-close`: `--accent-btn` fill, dark `--on-accent` text,
+  visible translated label "Close" + X icon, 42 px tall, subtle orange
+  shadow). Bottom: orange service CTA (`services.html#…`) + Next project.
+  Layout: 0.78fr photo / 1.22fr content desktop (content column scrolls if
+  tall); ≤ 900 px stacks a banner crop above a scrollable grid; ≤ 720 px
+  hides category/rule; ≤ 600 px narrows slider/close; ≤ 340 px hides the
+  status count so slider + Close fill the bar; ≤ 820 px-tall desktop
+  compacts spacing. Tabs/Next re-render from `HERO_PROJECTS` in `main.js`
+  (`name`, `cat`, `alt`, `summary`, `time`, `service`, `location`, `sector`,
+  three `details`, `link`, `cta`, `pos`) with a 320 ms ±32 px directional
+  WAAPI slide; the photo shows the cached hero responsive file then upgrades
+  to the full original only once opened (never preloaded while closed — pass
+  `upgradeImage` to `renderHeroProject`). Focus moves to the dialog, Tab is
+  trapped, Escape/Close restores focus to the clicked photo; open labels
+  re-render on `PFI18N.onChange`. Both `zh-HK` and `zh-CN` carry every
+  static/dynamic string including "Close" and "Project slider"; the four
+  profiles remain **representative illustrative copy with placeholder
+  programme durations** ("Representative project profile") pending client
+  confirmation — edit `HERO_PROJECTS` and both dictionaries together.
   On the home page the order is Hero → Clients carousel ("Trusted
   by Hong Kong's construction leaders") → Our Services (`#services-title`)
   → Featured Projects → Other project references (`#record-title`, the project
@@ -346,12 +351,16 @@
   fixed` and occupies `var(--header-h)` (76 px desktop, 66 px ≤ 980 px) plus
   its 1 px bottom hairline. Page content is offset by `body { padding-top:
   var(--header-h) }`, but **every fixed/absolute overlay, dialog, floating
-  sheet, drawer, sub-tab bar or sticky/fixed sub-navigation must itself
+  sheet, drawer, sub-tab bar or sticky/fixed sub-navigation must normally
   compensate for the navbar space** — use `top: calc(var(--header-h) + 1px +
   <gap>)`, never `top: 0` / `inset: 0`, and keep `z-index` below the header
   (120) and mobile nav (110) so its top bar and controls never clip into or
-  slide under the navbar at any scroll position. Project/detail views are
-  inset sheets with visible gutters, not edge-to-edge full-screen pages.
+  slide under the navbar. **Exception — the hero project dossier
+  (`#hero-detail`):** the client explicitly asked for this subtab to be
+  **full-screen**, so it alone uses `position: fixed; inset: 0; z-index: 200`
+  (covering the fixed header, with `body.no-scroll` locked) and carries its
+  own prominent orange Close button plus Escape handling; do not shrink it
+  back into an inset card. Every other overlay keeps the navbar offset.
   Re-check both desktop and mobile header heights after layout changes.
 - Theme & localisation: inline head script sets `html[data-theme]` (stored
   `pf-theme`, defaulting to light) and `html[data-lang]` (stored

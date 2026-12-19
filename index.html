@@ -1670,53 +1670,42 @@ html[data-theme="dark"] .hero {
   }
 }
 
-/* ---------- Hero photo dossier (frosted sub-tab) ----------
-   Clicking any of the four hero photos expands a frosted glass sheet out of
-   that photo's rectangle (clip-path inset driven by --hd-clip-*), then reveals
-   the photo and its structured project brief as one support fade. Tabs switch
-   between the four projects; Next cycles forward.
-   The sheet is fixed and inset from every viewport edge BELOW the fixed
-   navbar (--header-h + its 1px hairline + --hd-gap-top), never edge-to-edge
-   full-screen and never tucked under the navbar when the page is scrolled.
-   z-index stays below the header (120) and mobile nav (110).
-   Hover/transform motion is off under reduced motion and without backdrop
-   support the sheet falls back to an opaque paper tint. */
+/* ---------- Hero photo dossier (full-screen frosted slider) ----------
+   Clicking any of the four hero photos expands a full-viewport frosted sheet
+   out of that photo's rectangle (clip-path inset driven by --hd-clip-*), then
+   reveals the photo and its structured project brief as one support fade.
+   The 01–04 controls sit on a sliding rail: an orange thumb glides to the
+   active project and can also be dragged/swiped between projects; the orange
+   Close button stays prominent at the top right. The sheet covers the whole
+   viewport (above header 120 / mobile nav 110) while body scroll is locked;
+   Escape and the Close button dismiss it. Hover/transform motion is off under
+   reduced motion and without backdrop support the sheet falls back to an
+   opaque paper tint. */
 .hero__detail {
-  --hd-glass: rgba(248, 247, 244, 0.70);
+  --hd-glass: rgba(248, 247, 244, 0.74);
   --hd-line: rgba(19, 21, 24, 0.16);
   --hd-line-soft: rgba(19, 21, 24, 0.09);
-  --hd-radius: 8px;
-  --hd-gap-x: clamp(12px, 3.4vw, 52px);
-  --hd-gap-top: clamp(12px, 1.8vw, 24px);
-  --hd-gap-bottom: clamp(12px, 2.2vw, 32px);
+  --hd-track: rgba(19, 21, 24, 0.055);
   position: fixed;
-  top: calc(var(--header-h) + 1px + var(--hd-gap-top));
-  right: var(--hd-gap-x);
-  bottom: var(--hd-gap-bottom);
-  left: var(--hd-gap-x);
-  z-index: 100;
-  max-width: 1440px;
-  margin-inline: auto;
+  inset: 0;
+  z-index: 200;
   display: flex;
-  padding: clamp(24px, 2.8vw, 38px);
-  border: 1px solid var(--hd-line);
-  border-radius: var(--hd-radius);
+  padding: clamp(20px, 3.2vw, 56px);
   background: var(--hd-glass);
-  -webkit-backdrop-filter: blur(30px) saturate(1.35);
-  backdrop-filter: blur(30px) saturate(1.35);
-  box-shadow: 0 28px 64px -32px rgba(19, 21, 24, 0.32);
+  -webkit-backdrop-filter: blur(32px) saturate(1.35);
+  backdrop-filter: blur(32px) saturate(1.35);
   color: var(--ink);
   overflow: hidden;
-  clip-path: inset(var(--hd-clip-top, 0px) var(--hd-clip-right, 0px) var(--hd-clip-bottom, 0px) var(--hd-clip-left, 0px) round var(--hd-radius));
+  clip-path: inset(var(--hd-clip-top, 0px) var(--hd-clip-right, 0px) var(--hd-clip-bottom, 0px) var(--hd-clip-left, 0px));
   visibility: hidden;
   pointer-events: none;
   transition: clip-path 300ms var(--ease-out), visibility 0s linear 300ms;
 }
 html[data-theme="dark"] .hero__detail {
-  --hd-glass: rgba(12, 14, 17, 0.72);
+  --hd-glass: rgba(12, 14, 17, 0.76);
   --hd-line: rgba(255, 255, 255, 0.17);
   --hd-line-soft: rgba(255, 255, 255, 0.09);
-  box-shadow: 0 28px 64px -28px rgba(0, 0, 0, 0.62);
+  --hd-track: rgba(255, 255, 255, 0.07);
 }
 .hero__detail[hidden] {
   display: none;
@@ -1727,7 +1716,7 @@ html[data-theme="dark"] .hero__detail {
 .hero__detail.is-open {
   visibility: visible;
   pointer-events: auto;
-  clip-path: inset(0 0 0 0 round var(--hd-radius));
+  clip-path: inset(0 0 0 0);
   transition: clip-path 560ms var(--ease-out), visibility 0s linear 0s;
 }
 /* Once the reveal finishes the clip is retired so the backdrop blur sits on
@@ -1748,8 +1737,10 @@ html[data-theme="dark"] .hero__detail {
   display: flex;
   flex-direction: column;
   width: 100%;
+  max-width: 1680px;
   height: 100%;
   min-height: 0;
+  margin-inline: auto;
   opacity: 0;
   transform: translate3d(0, 10px, 0);
   transition: opacity 160ms var(--ease), transform 220ms var(--ease);
@@ -1809,43 +1800,89 @@ html[data-theme="dark"] .hero__detail {
   flex: none;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
-.hero__detail-tabs {
-  display: flex;
-  align-items: center;
-  gap: 5px;
+/* 01–04 project slider: one rail with an orange thumb that glides to the
+   active number; the rail itself is draggable / swipeable between projects. */
+.hero__detail-slider {
+  --hd-slide: 0;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: clamp(168px, 19vw, 248px);
+  height: 42px;
+  padding: 3px;
+  border: 1px solid var(--hd-line);
+  border-radius: 4px;
+  background: var(--hd-track);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.hero__detail-slider.is-dragging {
+  cursor: grabbing;
+}
+.hero__detail-slider-thumb {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc((100% - 6px) / 4);
+  border-radius: 2px;
+  background: var(--accent-btn);
+  transform: translate3d(calc(var(--hd-slide) * 100%), 0, 0);
+  transition: transform 320ms var(--ease-out);
+  pointer-events: none;
+  will-change: transform;
+}
+.hero__detail-slider.is-dragging .hero__detail-slider-thumb {
+  transition: none;
 }
 .hero__detail-tab,
 .hero__detail-close {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 34px;
-  padding: 0;
-  border: 1px solid var(--hd-line);
-  border-radius: 0;
-  background: transparent;
-  color: var(--ink);
+  border-radius: 2px;
   font-family: var(--font-sans);
-  font-variant-numeric: tabular-nums;
   transition: background-color 180ms var(--ease), color 180ms var(--ease),
     border-color 180ms var(--ease), transform 140ms var(--ease-out);
 }
 .hero__detail-tab {
-  width: 34px;
+  position: relative;
+  z-index: 1;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
   font-size: 11.5px;
   font-weight: 650;
   letter-spacing: 0.06em;
-}
-.hero__detail-close {
-  width: 40px;
-  margin-left: 4px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
 }
 .hero__detail-tab[aria-pressed="true"] {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--paper);
+  color: var(--on-accent);
+  font-weight: 800;
+}
+/* High-visibility Close: filled safety orange with dark text and label. */
+.hero__detail-close {
+  gap: 8px;
+  height: 42px;
+  padding: 0 14px 0 15px;
+  border: 1px solid var(--accent-btn);
+  background: var(--accent-btn);
+  color: var(--on-accent);
+  font-size: 13.5px;
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  box-shadow: 0 8px 20px -12px rgba(255, 126, 41, 0.65);
+}
+.hero__detail-close svg {
+  flex: none;
 }
 .hero__detail-tab:active,
 .hero__detail-close:active {
@@ -1853,12 +1890,15 @@ html[data-theme="dark"] .hero__detail {
 }
 @media (hover: hover) and (pointer: fine) {
   .hero__detail-tab[aria-pressed="false"]:hover {
-    border-color: var(--ink);
+    color: var(--accent-ink);
+  }
+  .hero__detail-slider:not(.is-dragging):hover .hero__detail-slider-thumb {
+    background: var(--accent-btn-h);
   }
   .hero__detail-close:hover {
-    background: var(--ink);
-    border-color: var(--ink);
-    color: var(--paper);
+    background: var(--accent-btn-h);
+    border-color: var(--accent-btn-h);
+    color: var(--on-accent);
   }
 }
 .hero__detail-tab:focus-visible,
@@ -1867,6 +1907,12 @@ html[data-theme="dark"] .hero__detail {
 .hero__detail-content:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 2px;
+}
+.hero__detail-tab:focus-visible {
+  outline-offset: -2px;
+}
+.hero__detail-close:focus-visible {
+  outline-offset: 3px;
 }
 .hero__detail-grid {
   display: grid;
@@ -2163,35 +2209,32 @@ html[data-theme="dark"] .hero__detail {
     font-size: clamp(1.9rem, 5.4vw, 2.65rem);
   }
 }
-@media (max-width: 600px) {
-  .hero__detail {
-    padding: 14px 16px 16px;
-  }
-  .hero__detail-bar {
-    gap: 10px;
-    margin-bottom: 12px;
-    padding-bottom: 10px;
-  }
+@media (max-width: 720px) {
   .hero__detail-cat,
   .hero__detail-rule {
     display: none;
   }
+}
+@media (max-width: 600px) {
+  .hero__detail {
+    padding: 12px 14px 14px;
+  }
+  .hero__detail-bar {
+    gap: 8px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+  }
   .hero__detail-controls {
     gap: 8px;
   }
-  .hero__detail-tabs {
-    gap: 4px;
-  }
-  .hero__detail-tab,
-  .hero__detail-close {
-    height: 36px;
-  }
-  .hero__detail-tab {
-    width: 36px;
+  .hero__detail-slider {
+    width: clamp(140px, 39vw, 176px);
   }
   .hero__detail-close {
-    width: 38px;
-    margin-left: 2px;
+    height: 42px;
+    padding: 0 12px 0 13px;
+    gap: 6px;
+    font-size: 13px;
   }
   .hero__detail-grid {
     row-gap: 13px;
@@ -2240,6 +2283,15 @@ html[data-theme="dark"] .hero__detail {
     justify-content: flex-start;
   }
 }
+@media (max-width: 340px) {
+  .hero__detail-status {
+    display: none;
+  }
+  .hero__detail-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .hero__detail,
   .hero__detail.is-open {
@@ -2255,6 +2307,9 @@ html[data-theme="dark"] .hero__detail {
   .hero__detail-frame img,
   .hero__detail.is-open .hero__detail-frame img {
     transform: none;
+    transition: none;
+  }
+  .hero__detail-slider-thumb {
     transition: none;
   }
 }
@@ -5394,14 +5449,16 @@ html[data-theme="dark"] .pull-note {
             <span class="hero__detail-cat" data-hd-cat data-i18n-skip>Metal scaffolding · Kowloon</span>
           </div>
           <div class="hero__detail-controls">
-            <div class="hero__detail-tabs" role="group" aria-label="Hero projects">
+            <div class="hero__detail-slider" data-hd-slider role="group" aria-label="Project slider">
+              <span class="hero__detail-slider-thumb" aria-hidden="true"></span>
               <button class="hero__detail-tab" type="button" data-hd-tab="0" aria-label="View project 1" aria-pressed="true">01</button>
               <button class="hero__detail-tab" type="button" data-hd-tab="1" aria-label="View project 2" aria-pressed="false">02</button>
               <button class="hero__detail-tab" type="button" data-hd-tab="2" aria-label="View project 3" aria-pressed="false">03</button>
               <button class="hero__detail-tab" type="button" data-hd-tab="3" aria-label="View project 4" aria-pressed="false">04</button>
             </div>
             <button class="hero__detail-close" type="button" data-hd-close aria-label="Close project details">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+              <span class="hero__detail-close-label">Close</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
             </button>
           </div>
         </div>
