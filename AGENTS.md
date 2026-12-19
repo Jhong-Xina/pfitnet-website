@@ -90,8 +90,10 @@
   Sunley, CRBC, The Hong Kong Jockey Club, CLP and Kent's Construction &
   Engineering — Paul Y. and New World Construction removed 19 Dec 2026) stay
   in full colour at rest; hovering a logo (fine pointers only) pauses the strip
-  and scales it 1.1× over 280 ms. In dark mode the carousel sits on a light
-  paper plate so the true brand colours remain legible against the dark page.
+  and scales it 1.1× over 280 ms. In dark mode there is no paper plate: the
+  client logos flip to monochrome white (`grayscale(1) invert(1) brightness(2.4)
+  contrast(1.45)`, opacity 0.95 — keeps internal knocks/details legible) and
+  are scaled 1.15× directly on the dark page.
   JS clones the `.logo-carousel__set` for a seamless 48 s
   marquee (2 identical sets, `translate3d(-50%, 0, 0)`), pausing only on
   viewport hover (fine pointers) and off-screen (`IntersectionObserver`).

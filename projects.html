@@ -4806,17 +4806,16 @@ html[data-theme="dark"] .hero__detail {
 }
 
 /* ---------- Dark theme: media, logos, cards ----------
-   Client logos keep their true brand colours on a light paper plate so they
-   stay legible against the near-black page; partner logos keep their hues
-   (SCAFOM-RUX's navy wordmark flips to white for legibility). Brand mark and
-   maps follow suit. */
+   Client logos flip to monochrome white and scale up on the dark page (no
+   paper plate); partner logos keep their hues (SCAFOM-RUX's navy wordmark flips
+   to white for legibility). Brand mark and maps follow suit. */
 html[data-theme="dark"] .brand__mark {
   filter: invert(1);
 }
-html[data-theme="dark"] .logo-carousel {
-  padding: 6px 12px;
-  border-radius: 6px;
-  background: rgba(248, 247, 244, 0.94);
+html[data-theme="dark"] .logo-carousel__cell img {
+  filter: grayscale(1) invert(1) brightness(2.4) contrast(1.45);
+  opacity: 0.95;
+  scale: 1.15;
 }
 /* Wolffkran's logo is a red plate with white type, so it stays as-is on dark;
    SCAFOM-RUX's dark navy wordmark flips to clean white for legibility. */
