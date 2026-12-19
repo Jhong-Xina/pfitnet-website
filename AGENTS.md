@@ -184,15 +184,24 @@
   found 1.06 too much. **Home hero load-in (hero section only, CSS-only):**
   `index.html` carries `class="hero-intro"` on `<html>` and a decorative
   `<div class="hero__intro" aria-hidden="true">` inside `.hero` (not a site
-  loader, never over the header or on other pages). The lockup reads
-  `P` + `ROFICIENCY` + `(HK)` + `L` + `IMITED`: `P`, `(HK)` and `L` are
-  `.hero__intro-hi` spans at `1.18em` in `--accent`; the rest is light grey
+  loader, never over the header or on other pages). The two-line lockup has
+  `PROFICIENCY` on top and `(HK) LIMITED` on the bottom: `P`, `(HK)` and `L`
+  are `.hero__intro-hi` spans at `1.18em` in `--accent`; the rest is light grey
   (`--hero-intro-muted: #b1b6bd`; dark mode `#858d97`) at normal size, Archivo
-  800 / 122% on one line, `clamp(1rem, 4.8vw, 4.25rem)` (68 px at 1440,
-  18.7 px at 390, fits 320). `heroIntroWord` (1500 ms, `both` fill) fades/rises
-  in to 26%, holds to 52%, then pulls back in 3D (`perspective: 900px`, to
-  `translate3d(0, -6px, -640px) rotateX(12deg)`, blur + opacity 0, visibility
-  hidden). At 1450 ms `heroInLeft` (photos 1–2 + "Metal Scaffolding") and
+  800 / 122%, `clamp(1.05rem, 5.8vw, 5.5rem)` (83.5 px at 1440, 22.6 px at 390,
+  18.6 px at 320), `line-height: 0.8`, flex column with the top line flush
+  left. The bottom `.hero__intro-line--bottom` carries `margin-left: 5.88875em`
+  (measured width of `P` + `ROFICIE`) so its `(` starts under the `n` of
+  `PROFICIENCY`: **only the final "ncy" horizontally overlaps "(HK)"** while
+  `)` and `LIMITED` sit to the right of the top line — keep that alignment if
+  type/sizes change. The words appear **from the paper colour** (white in light
+  mode, `var(--paper)` in dark): no opacity, rise, scale or blur on entry —
+  `heroIntroWord` develops `color` from `var(--paper)` to muted and
+  `heroIntroHi` from `var(--paper)` to accent over 0–22%, holds the lockup
+  fixed and fully opaque to 52%, then pulls back in 3D (`perspective: 900px`,
+  to `translate3d(0, -6px, -640px) rotateX(12deg)`, blur + opacity 0, visibility
+  hidden) at 100% (1500 ms, `both` fill). At 1450 ms `heroInLeft` (photos 1–2 +
+  "Metal Scaffolding") and
   `heroInRight` (photos 3–4 + "Tower Crane Dealer") slide in from
   `calc(∓100vw ∓ 64px)` over 1050 ms `--ease-out` with `backwards` fill only,
   so base transforms return when settled and the photo hover pop is untouched.

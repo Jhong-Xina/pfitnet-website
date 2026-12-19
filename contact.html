@@ -1524,16 +1524,18 @@ html[data-theme="dark"] .hero {
   align-self: start;
   text-align: right;
 }
-/* Home-only hero load-in. The brand lockup appears first (P, (HK) and L
-   slightly larger in orange, the remaining caps in light grey), pulls back in
-   3D until it vanishes into the distance, then the left pair of photos and
-   "Metal / Scaffolding" slide in from the left while the right pair and
-   "Tower Crane / Dealer" slide in from the right. The wordmark lives inside
-   the hero only, never over the header or the rest of the page. Without
-   html.hero-intro (other pages) or under reduced motion it stays hidden and
-   the hero is shown normally; the slide animations use backwards fill only,
-   so when they finish the base transforms — and the photo hover pop — work
-   as before. */
+/* Home-only hero load-in. The two-line brand lockup — "PROFICIENCY" on top,
+   "(HK) LIMITED" below, with the P, (HK) and L slightly larger in orange and
+   the remaining caps in light grey — develops out of the paper colour (white
+   in light mode) without sliding or lifting from transparent: its ink simply
+   appears from the background. It holds, pulls back in 3D until it vanishes
+   into the distance, then the left pair of photos and "Metal / Scaffolding"
+   slide in from the left while the right pair and "Tower Crane / Dealer" slide
+   in from the right. The wordmark lives inside the hero only, never over the
+   header or the rest of the page. Without html.hero-intro (other pages) or
+   under reduced motion it stays hidden and the hero is shown normally; the
+   slide animations use backwards fill only, so when they finish the base
+   transforms — and the photo hover pop — work as before. */
 .hero__intro {
   display: none;
 }
@@ -1551,22 +1553,37 @@ html[data-theme="dark"] .hero {
     user-select: none;
   }
   html.hero-intro .hero__intro-word {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
     margin: 0;
     max-width: 100%;
-    font-size: clamp(1rem, 4.8vw, 4.25rem);
+    font-size: clamp(1.05rem, 5.8vw, 5.5rem);
     font-weight: 800;
     font-stretch: 122%;
-    line-height: 1;
+    line-height: 0.8;
     letter-spacing: -0.035em;
     color: var(--hero-intro-muted);
     text-transform: uppercase;
-    white-space: nowrap;
     transform-origin: 50% 50%;
     animation: heroIntroWord 1500ms linear both;
+  }
+  .hero__intro-line {
+    display: block;
+    white-space: nowrap;
+  }
+  /* "Proficiency" flush left on top; "(HK) LIMITED" on the bottom, shifted so
+     the "(" starts directly under the "n" of "Proficiency": only the final
+     "ncy" sits above "(HK)" while " LIMITED" extends past the top line. The
+     5.88875em offset is the measured width of the P + "ROFICIE" prefix at
+     Archivo 800 / 122% with the P at 1.18em. */
+  .hero__intro-line--bottom {
+    margin-left: 5.88875em;
   }
   .hero__intro-hi {
     font-size: 1.18em;
     color: var(--accent);
+    animation: heroIntroHi 1500ms linear both;
   }
   html.hero-intro .hero__shot--scaf1,
   html.hero-intro .hero__shot--scaf2,
@@ -1581,13 +1598,15 @@ html[data-theme="dark"] .hero {
 }
 @keyframes heroIntroWord {
   0% {
-    opacity: 0;
+    color: var(--paper);
+    opacity: 1;
     visibility: visible;
-    filter: blur(3px);
-    transform: translate3d(0, 14px, 0) rotateX(0deg) scale(0.985);
+    filter: blur(0);
+    transform: translate3d(0, 0, 0) rotateX(0deg) scale(1);
     animation-timing-function: var(--ease-out);
   }
-  26% {
+  22% {
+    color: var(--hero-intro-muted);
     opacity: 1;
     visibility: visible;
     filter: blur(0);
@@ -1595,6 +1614,7 @@ html[data-theme="dark"] .hero {
     animation-timing-function: linear;
   }
   52% {
+    color: var(--hero-intro-muted);
     opacity: 1;
     visibility: visible;
     filter: blur(0);
@@ -1602,10 +1622,24 @@ html[data-theme="dark"] .hero {
     animation-timing-function: cubic-bezier(0.5, 0, 0.78, 0.58);
   }
   100% {
+    color: var(--hero-intro-muted);
     opacity: 0;
     visibility: hidden;
     filter: blur(2px);
     transform: translate3d(0, -6px, -640px) rotateX(12deg) scale(1);
+  }
+}
+@keyframes heroIntroHi {
+  0% {
+    color: var(--paper);
+    animation-timing-function: var(--ease-out);
+  }
+  22% {
+    color: var(--accent);
+    animation-timing-function: linear;
+  }
+  100% {
+    color: var(--accent);
   }
 }
 @keyframes heroInLeft {
