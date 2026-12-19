@@ -1380,6 +1380,7 @@ html[data-lang="zh-CN"] .lang-switch__code {
   --hero-caption-size: clamp(2rem, 5vw, 5rem);
   --hero-caption-lh: 0.86;
   --hero-caption-h: calc(var(--hero-caption-size) * var(--hero-caption-lh) * 2);
+  --hero-intro-muted: #b1b6bd;
   --pop-s: 1.03;
   position: relative;
   display: grid;
@@ -1390,6 +1391,9 @@ html[data-lang="zh-CN"] .lang-switch__code {
   min-height: 420px;
   padding: var(--hero-pad);
   overflow: hidden;
+}
+html[data-theme="dark"] .hero {
+  --hero-intro-muted: #858d97;
 }
 .hero__wall,
 .hero__h1 {
@@ -1516,19 +1520,104 @@ html[data-lang="zh-CN"] .lang-switch__code {
   align-self: start;
   text-align: right;
 }
+/* Home-only hero load-in. The brand lockup appears first (P, (HK) and L
+   slightly larger in orange, the remaining caps in light grey), pulls back in
+   3D until it vanishes into the distance, then the left pair of photos and
+   "Metal / Scaffolding" slide in from the left while the right pair and
+   "Tower Crane / Dealer" slide in from the right. The wordmark lives inside
+   the hero only, never over the header or the rest of the page. Without
+   html.hero-intro (other pages) or under reduced motion it stays hidden and
+   the hero is shown normally; the slide animations use backwards fill only,
+   so when they finish the base transforms — and the photo hover pop — work
+   as before. */
+.hero__intro {
+  display: none;
+}
 @media (prefers-reduced-motion: no-preference) {
-  .hero__h1 {
-    animation: heroRise 600ms var(--ease-out) both;
+  html.hero-intro .hero__intro {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--hero-pad);
+    pointer-events: none;
+    perspective: 900px;
+    user-select: none;
+  }
+  html.hero-intro .hero__intro-word {
+    margin: 0;
+    max-width: 100%;
+    font-size: clamp(1rem, 4.8vw, 4.25rem);
+    font-weight: 800;
+    font-stretch: 122%;
+    line-height: 1;
+    letter-spacing: -0.035em;
+    color: var(--hero-intro-muted);
+    text-transform: uppercase;
+    white-space: nowrap;
+    transform-origin: 50% 50%;
+    animation: heroIntroWord 1500ms linear both;
+  }
+  .hero__intro-hi {
+    font-size: 1.18em;
+    color: var(--accent);
+  }
+  html.hero-intro .hero__shot--scaf1,
+  html.hero-intro .hero__shot--scaf2,
+  html.hero-intro .hero__word--left {
+    animation: heroInLeft 1050ms var(--ease-out) 1450ms backwards;
+  }
+  html.hero-intro .hero__shot--crane1,
+  html.hero-intro .hero__shot--crane2,
+  html.hero-intro .hero__word--right {
+    animation: heroInRight 1050ms var(--ease-out) 1450ms backwards;
   }
 }
-@keyframes heroRise {
-  from {
+@keyframes heroIntroWord {
+  0% {
     opacity: 0;
-    transform: translateY(12px);
+    visibility: visible;
+    filter: blur(3px);
+    transform: translate3d(0, 14px, 0) rotateX(0deg) scale(0.985);
+    animation-timing-function: var(--ease-out);
+  }
+  26% {
+    opacity: 1;
+    visibility: visible;
+    filter: blur(0);
+    transform: translate3d(0, 0, 0) rotateX(0deg) scale(1);
+    animation-timing-function: linear;
+  }
+  52% {
+    opacity: 1;
+    visibility: visible;
+    filter: blur(0);
+    transform: translate3d(0, 0, 0) rotateX(0deg) scale(1);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.78, 0.58);
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+    filter: blur(2px);
+    transform: translate3d(0, -6px, -640px) rotateX(12deg) scale(1);
+  }
+}
+@keyframes heroInLeft {
+  from {
+    transform: translate3d(calc(-100vw - 64px), 0, 0);
   }
   to {
-    opacity: 1;
-    transform: none;
+    transform: translate3d(0, 0, 0);
+  }
+}
+@keyframes heroInRight {
+  from {
+    transform: translate3d(calc(100vw + 64px), 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -181,18 +181,37 @@
   behind `@media (hover: hover) and (pointer: fine)`; `:active` scale 0.995;
   `:focus-visible` pop + white outline; the reduced-motion block resets
   z-index/transform/filter/shadow). Keep the expansion subtle — the client
-  found 1.06 too much. The H1 rises once (`heroRise` 600 ms `--ease-out`). Do
-  not bring back boxed cards, numbered kickers, arrow chips, bullet dashes,
-  glow ellipses or a looping scroll button (AI template tells the client
-  rejected). On the home page the order is Hero → Clients carousel ("Trusted
+  found 1.06 too much. **Home hero load-in (hero section only, CSS-only):**
+  `index.html` carries `class="hero-intro"` on `<html>` and a decorative
+  `<div class="hero__intro" aria-hidden="true">` inside `.hero` (not a site
+  loader, never over the header or on other pages). The lockup reads
+  `P` + `ROFICIENCY` + `(HK)` + `L` + `IMITED`: `P`, `(HK)` and `L` are
+  `.hero__intro-hi` spans at `1.18em` in `--accent`; the rest is light grey
+  (`--hero-intro-muted: #b1b6bd`; dark mode `#858d97`) at normal size, Archivo
+  800 / 122% on one line, `clamp(1rem, 4.8vw, 4.25rem)` (68 px at 1440,
+  18.7 px at 390, fits 320). `heroIntroWord` (1500 ms, `both` fill) fades/rises
+  in to 26%, holds to 52%, then pulls back in 3D (`perspective: 900px`, to
+  `translate3d(0, -6px, -640px) rotateX(12deg)`, blur + opacity 0, visibility
+  hidden). At 1450 ms `heroInLeft` (photos 1–2 + "Metal Scaffolding") and
+  `heroInRight` (photos 3–4 + "Tower Crane Dealer") slide in from
+  `calc(∓100vw ∓ 64px)` over 1050 ms `--ease-out` with `backwards` fill only,
+  so base transforms return when settled and the photo hover pop is untouched.
+  `heroRise` is gone. Reduced motion hides `.hero__intro` and leaves the hero
+  static/immediate; because it is CSS-only it also works with JS disabled.
+  Keep the effect inside the hero — do not reintroduce a full-screen loader,
+  the old stamp/carve/filter or a header/other-page intro. Do not bring back
+  boxed cards, numbered kickers, arrow chips, bullet dashes, glow ellipses or
+  a looping scroll button (AI template tells the client rejected). On the home
+  page the order is Hero → Clients carousel ("Trusted
   by Hong Kong's construction leaders") → Our Services (`#services-title`)
   → Featured Projects → Our Partners → Why Proficiency → Track record → CTA;
   Our Services is the second `.section` content section, directly after the
   hero + clients carousel, and Featured Projects always follows it directly.
 - Design taste (Emil Kowalski — `emil-design-eng` + `choreograph`, installed at
   `~/.config/opencode/skills/`, source `github.com/emilkowalski/skills`, MIT):
-  one entrance per container (the hero H1 rises once, 600 ms `--ease-out:
-  cubic-bezier(0.23, 1, 0.32, 1)` — never per-child stagger); UI interactions
+  one entrance per container (the home hero's own staged load-in — wordmark
+  pull-back, then paired left/right slide-in; other containers one reveal; never
+  per-child stagger); UI interactions
   stay crisp (≤ 300 ms; press feedback `:active { transform: scale(0.97) }`
   on `.btn`; `.hero__shot:active` 0.995); motion that moves (the photo hover
   pop, 450 ms) is gated behind `@media (hover: hover) and (pointer: fine)`;
