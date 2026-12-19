@@ -80,7 +80,7 @@ for page in ALL_PAGES:
 
     if not re.match(r"<!DOCTYPE html>", src, re.I):
         fail(f"{page}: missing HTML5 doctype")
-    if not re.search(r'<html lang="en-HK">', src):
+    if not re.search(r'<html\b[^>]*\blang="en-HK"[\s>]', src, re.I):
         fail(f"{page}: <html> must declare lang=\"en-HK\"")
     if meta_content(head, "viewport", "name") != "width=device-width, initial-scale=1":
         fail(f"{page}: viewport meta missing/incorrect")
@@ -382,7 +382,7 @@ if 'src="assets/img/' in idx:
 if "og-image" not in read("index.html"):
     pass
 # hidden tab content still present; image alt quality
-if not re.search(r'<html lang="en-HK">', idx):
+if not re.search(r'<html\b[^>]*\blang="en-HK"[\s>]', idx, re.I):
     fail("index.html missing lang")
 # FAQ rich result markup deliberately absent (Google deprecated May 2026)
 for p, src in all_pages_text.items():

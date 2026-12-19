@@ -129,12 +129,12 @@
   --font-sans: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
 
   --gutter: clamp(20px, 5vw, 56px);
-  --container: 1320px;
   --header-h: 76px;
   --section-top: clamp(60px, 7vw, 108px);
   --section-bottom: clamp(76px, 9vw, 132px);
   --ease: cubic-bezier(0.22, 0.68, 0.16, 1);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 
   color-scheme: light;
 }
@@ -396,7 +396,7 @@ h3 {
 
 /* ---------- Layout primitives ---------- */
 .container {
-  width: min(100% - 2 * var(--gutter), var(--container));
+  width: calc(100% - 2 * var(--gutter));
   margin-inline: auto;
 }
 .section {
@@ -1381,6 +1381,15 @@ html[data-lang="zh-CN"] .lang-switch__code {
   --hero-caption-lh: 0.86;
   --hero-caption-h: calc(var(--hero-caption-size) * var(--hero-caption-lh) * 2);
   --hero-intro-muted: #b1b6bd;
+  --hero-glyph-step: 38ms;
+  --hero-glyph-draw: 250ms;
+  --hero-glyph-ink: 230ms;
+  --hero-glyph-ink-lead: 175ms;
+  --hero-glyph-stroke: 1.7px;
+  --hero-pull-start: 1360ms;
+  --hero-pull-dur: 540ms;
+  --hero-slide-start: 1440ms;
+  --hero-slide-dur: 900ms;
   --pop-s: 1.03;
   position: relative;
   display: grid;
@@ -1520,18 +1529,20 @@ html[data-theme="dark"] .hero {
   align-self: start;
   text-align: right;
 }
-/* Home-only hero load-in. The two-line brand lockup — "PROFICIENCY" on top,
-   "(HK) LIMITED" below, with the P, (HK) and L slightly larger in orange and
-   the remaining caps in light grey — develops out of the paper colour (white
-   in light mode) without sliding or lifting from transparent: its ink simply
-   appears from the background. It holds, pulls back in 3D until it vanishes
-   into the distance, then the left pair of photos and "Metal / Scaffolding"
-   slide in from the left while the right pair and "Tower Crane / Dealer" slide
-   in from the right. The wordmark lives inside the hero only, never over the
-   header or the rest of the page. Without html.hero-intro (other pages) or
-   under reduced motion it stays hidden and the hero is shown normally; the
-   slide animations use backwards fill only, so when they finish the base
-   transforms — and the photo hover pop — work as before. */
+/* Home-only hero load-in (CSS-only). The inline SVG wordmark built by
+   tools/build_hero_wordmark.py from the Archivo variable font traces itself on
+   letter by letter: PROFICIENCY on top, "(HK) LIMITED" below shifted so the
+   "(" starts under the "n" of PROFICIENCY (only "ncy" sits above "(HK)"), with
+   P, (HK) and L in orange and the rest light grey. Each glyph's outline draws
+   via stroke-dashoffset, then its fill inks in from the paper colour. After a
+   short hold the lockup pulls back in 3D and vanishes faster; a little after
+   that pull-back begins, the left pair of photos + "Metal / Scaffolding" slide
+   in from the left and the right pair + "Tower Crane / Dealer" from the right,
+   both slow-in / fast-middle / slow-out. The wordmark lives inside the hero
+   only, never over the header or the rest of the page. Without html.hero-intro
+   (other pages) or under reduced motion it stays hidden and the hero is shown
+   normally; the slide animations use backwards fill only, so when they finish
+   the base transforms — and the photo hover pop — work as before. */
 .hero__intro {
   display: none;
 }
@@ -1549,98 +1560,81 @@ html[data-theme="dark"] .hero {
     user-select: none;
   }
   html.hero-intro .hero__intro-word {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    margin: 0;
-    max-width: 100%;
-    font-size: clamp(1.05rem, 5.8vw, 5.5rem);
-    font-weight: 800;
-    font-stretch: 122%;
-    line-height: 0.8;
-    letter-spacing: -0.035em;
-    color: var(--hero-intro-muted);
-    text-transform: uppercase;
-    transform-origin: 50% 50%;
-    animation: heroIntroWord 1500ms linear both;
-  }
-  .hero__intro-line {
     display: block;
-    white-space: nowrap;
+    width: min(82.2vw, 78rem);
+    max-width: 100%;
+    height: auto;
+    overflow: visible;
+    transform-origin: 50% 50%;
+    animation: heroIntroPullback var(--hero-pull-dur) var(--ease-in-out) var(--hero-pull-start) both;
   }
-  /* "Proficiency" flush left on top; "(HK) LIMITED" on the bottom, shifted so
-     the "(" starts directly under the "n" of "Proficiency": only the final
-     "ncy" sits above "(HK)" while " LIMITED" extends past the top line. The
-     5.88875em offset is the measured width of the P + "ROFICIE" prefix at
-     Archivo 800 / 122% with the P at 1.18em. */
-  .hero__intro-line--bottom {
-    margin-left: 5.88875em;
+  .hero__intro-glyph {
+    --glyph-color: var(--hero-intro-muted);
+    fill: var(--glyph-color);
+    stroke: var(--glyph-color);
+    stroke-width: var(--hero-glyph-stroke);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    vector-effect: non-scaling-stroke;
+    animation:
+      heroGlyphDraw var(--hero-glyph-draw) var(--ease-in-out) calc(var(--n) * var(--hero-glyph-step)) both,
+      heroGlyphInk var(--hero-glyph-ink) var(--ease-in-out) calc(var(--n) * var(--hero-glyph-step) + var(--hero-glyph-ink-lead)) both;
   }
-  .hero__intro-hi {
-    font-size: 1.18em;
-    color: var(--accent);
-    animation: heroIntroHi 1500ms linear both;
+  .hero__intro-glyph--hi {
+    --glyph-color: var(--accent);
   }
   html.hero-intro .hero__shot--scaf1,
   html.hero-intro .hero__shot--scaf2,
   html.hero-intro .hero__word--left {
-    animation: heroInLeft 1050ms var(--ease-out) 1450ms backwards;
+    animation: heroInLeft var(--hero-slide-dur) var(--ease-in-out) var(--hero-slide-start) backwards;
   }
   html.hero-intro .hero__shot--crane1,
   html.hero-intro .hero__shot--crane2,
   html.hero-intro .hero__word--right {
-    animation: heroInRight 1050ms var(--ease-out) 1450ms backwards;
+    animation: heroInRight var(--hero-slide-dur) var(--ease-in-out) var(--hero-slide-start) backwards;
   }
 }
-@keyframes heroIntroWord {
+@keyframes heroGlyphDraw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes heroGlyphInk {
   0% {
-    color: var(--paper);
-    opacity: 1;
-    visibility: visible;
-    filter: blur(0);
-    transform: translate3d(0, 0, 0) rotateX(0deg) scale(1);
-    animation-timing-function: var(--ease-out);
+    fill: var(--paper);
+    stroke-opacity: 1;
   }
-  22% {
-    color: var(--hero-intro-muted);
-    opacity: 1;
-    visibility: visible;
-    filter: blur(0);
-    transform: translate3d(0, 0, 0) rotateX(0deg) scale(1);
-    animation-timing-function: linear;
-  }
-  52% {
-    color: var(--hero-intro-muted);
-    opacity: 1;
-    visibility: visible;
-    filter: blur(0);
-    transform: translate3d(0, 0, 0) rotateX(0deg) scale(1);
-    animation-timing-function: cubic-bezier(0.5, 0, 0.78, 0.58);
+  62% {
+    fill: var(--glyph-color);
+    stroke-opacity: 1;
   }
   100% {
-    color: var(--hero-intro-muted);
+    fill: var(--glyph-color);
+    stroke-opacity: 0;
+  }
+}
+@keyframes heroIntroPullback {
+  0% {
+    opacity: 1;
+    visibility: visible;
+    filter: blur(0);
+    transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) scale(1);
+  }
+  100% {
     opacity: 0;
     visibility: hidden;
     filter: blur(2px);
-    transform: translate3d(0, -6px, -640px) rotateX(12deg) scale(1);
-  }
-}
-@keyframes heroIntroHi {
-  0% {
-    color: var(--paper);
-    animation-timing-function: var(--ease-out);
-  }
-  22% {
-    color: var(--accent);
-    animation-timing-function: linear;
-  }
-  100% {
-    color: var(--accent);
+    transform: translate3d(0, -6px, -600px) rotateX(13deg) rotateY(-7deg) scale(0.98);
   }
 }
 @keyframes heroInLeft {
   from {
-    transform: translate3d(calc(-100vw - 64px), 0, 0);
+    transform: translate3d(-50vw, 0, 0);
   }
   to {
     transform: translate3d(0, 0, 0);
@@ -1648,7 +1642,7 @@ html[data-theme="dark"] .hero {
 }
 @keyframes heroInRight {
   from {
-    transform: translate3d(calc(100vw + 64px), 0, 0);
+    transform: translate3d(50vw, 0, 0);
   }
   to {
     transform: translate3d(0, 0, 0);
@@ -1668,6 +1662,7 @@ html[data-theme="dark"] .hero {
   .hero {
     --hero-caption-size: clamp(1.18rem, 6.2vw, 2rem);
     --hero-caption-lh: 0.9;
+    --hero-glyph-stroke: 1.15px;
   }
   .hero__word {
     font-stretch: 106%;
@@ -2417,7 +2412,7 @@ html[data-theme="dark"] .hero {
 
 /* ---------- Featured projects (home) ---------- */
 .proj {
-  --proj-bleed: max(var(--gutter), (100vw - var(--container)) / 2);
+  --proj-bleed: var(--gutter);
   --proj-slide: clamp(80px, 20vw, 300px);
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -2821,7 +2816,7 @@ html[data-theme="dark"] .hero {
 
 /* ---------- Services page: tab sidebar + content ---------- */
 .svc-layout {
-  width: min(100% - 2 * var(--gutter), var(--container));
+  width: calc(100% - 2 * var(--gutter));
   margin-inline: auto;
   display: grid;
   grid-template-columns: 208px minmax(0, 1fr);
@@ -2922,7 +2917,7 @@ html[data-theme="dark"] .hero {
 
 /* ---------- Service detail blocks ---------- */
 .service-detail {
-  width: min(100% - 2 * var(--gutter), var(--container));
+  width: calc(100% - 2 * var(--gutter));
   margin-inline: auto;
   padding-top: clamp(48px, 6vw, 88px);
   padding-bottom: clamp(56px, 7vw, 104px);
@@ -3022,7 +3017,7 @@ html[data-theme="dark"] .hero {
 
 /* ---------- Cranes block with sub-tabs (services page) ---------- */
 .cranes-block {
-  width: min(100% - 2 * var(--gutter), var(--container));
+  width: calc(100% - 2 * var(--gutter));
   margin-inline: auto;
   padding-top: clamp(44px, 5.6vw, 84px);
   padding-bottom: clamp(56px, 7vw, 104px);
@@ -4064,7 +4059,7 @@ html[data-theme="dark"] .hero {
   color: var(--muted);
 }
 .legal-lang-note {
-  width: min(100% - 2 * var(--gutter), var(--container));
+  width: calc(100% - 2 * var(--gutter));
   margin: 20px auto 0;
   padding: 12px 16px;
   background: var(--surface);
@@ -4953,7 +4948,34 @@ html[data-theme="dark"] .pull-note {
   <!-- ============ HERO ============ -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero__intro" aria-hidden="true">
-      <p class="hero__intro-word"><span class="hero__intro-line"><span class="hero__intro-hi">P</span>ROFICIENCY</span> <span class="hero__intro-line hero__intro-line--bottom"><span class="hero__intro-hi">(HK)</span> <span class="hero__intro-hi">L</span>IMITED</span></p>
+      <!-- HERO-WORDMARK:START -->
+      <svg class="hero__intro-word" viewBox="0 0 1415.76 204.29" width="1415.76" height="204.29" role="presentation" focusable="false">
+        <g transform="translate(-4.84 -0.49)">
+          <path class="hero__intro-glyph hero__intro-glyph--hi" style="--n:0" pathLength="1" d="M9.84 86.61V5.49H70.28Q78.29 5.49 84.27 8.99Q90.25 12.48 93.57 18.67Q96.89 24.86 96.89 32.96Q96.89 41.14 93.51 47.42Q90.13 53.69 84.09 57.16Q78.04 60.63 70.05 60.63H33.52V86.61ZM33.52 43H63.57Q68.85 43 71.59 40.41Q74.33 37.83 74.33 33.07Q74.33 29.85 73.09 27.65Q71.86 25.45 69.48 24.29Q67.1 23.13 63.57 23.13H33.52Z"/>
+          <path class="hero__intro-glyph" style="--n:1" pathLength="1" d="M104.07 86.61V17.86H159.22Q166.75 17.86 171.7 20.92Q176.64 23.98 179.11 29.01Q181.58 34.03 181.58 40.01Q181.58 46.55 178.49 51.88Q175.4 57.21 169.27 60.29L183.29 86.61H160.69L149.27 63.58H124.15V86.61ZM124.15 48.75H152.96Q156.63 48.75 158.83 46.51Q161.03 44.28 161.03 40.57Q161.03 38.08 160.04 36.34Q159.05 34.59 157.25 33.68Q155.46 32.78 152.96 32.78H124.15Z"/>
+          <path class="hero__intro-glyph" style="--n:2" pathLength="1" d="M232.71 87.81Q219.19 87.81 209.3 83.62Q199.41 79.42 194.06 71.47Q188.72 63.53 188.72 52.26Q188.72 40.9 194.06 32.95Q199.41 25.01 209.3 20.83Q219.19 16.66 232.71 16.66Q246.4 16.66 256.25 20.83Q266.09 25.01 271.43 32.95Q276.78 40.9 276.78 52.26Q276.78 63.53 271.43 71.47Q266.09 79.42 256.25 83.62Q246.4 87.81 232.71 87.81ZM232.75 72.85Q238 72.85 242.31 71.54Q246.61 70.22 249.72 67.71Q252.82 65.2 254.49 61.59Q256.16 57.97 256.16 53.46V50.85Q256.16 46.35 254.49 42.77Q252.82 39.18 249.72 36.7Q246.61 34.22 242.31 32.92Q238 31.62 232.75 31.62Q227.49 31.62 223.19 32.92Q218.88 34.22 215.78 36.7Q212.68 39.18 211.03 42.77Q209.38 46.35 209.38 50.85V53.46Q209.38 57.97 211.03 61.59Q212.68 65.2 215.78 67.71Q218.88 70.22 223.19 71.54Q227.49 72.85 232.75 72.85Z"/>
+          <path class="hero__intro-glyph" style="--n:3" pathLength="1" d="M286.97 86.61V17.86H352.86V32.83H307.05V46.82H347.75V61.74H307.05V86.61Z"/>
+          <path class="hero__intro-glyph" style="--n:4" pathLength="1" d="M361.47 86.61V17.86H381.55V86.61Z"/>
+          <path class="hero__intro-glyph" style="--n:5" pathLength="1" d="M433.93 87.81Q419.88 87.81 410.49 83.78Q401.1 79.76 396.41 71.84Q391.72 63.92 391.72 52.22Q391.72 35.07 402.54 25.87Q413.35 16.66 433.98 16.66Q445.5 16.66 454.27 20.16Q463.04 23.66 467.98 30.08Q472.92 36.5 472.92 45.32H453.35Q453.35 41.05 450.89 37.99Q448.43 34.92 444.02 33.27Q439.62 31.62 433.67 31.62Q426.72 31.62 421.95 34.02Q417.19 36.42 414.77 40.74Q412.34 45.05 412.34 50.8V53.54Q412.34 59.25 414.77 63.61Q417.19 67.96 421.9 70.41Q426.61 72.85 433.46 72.85Q439.85 72.85 444.42 71.28Q448.99 69.71 451.45 66.69Q453.92 63.68 453.92 59.46H472.96Q472.96 68.04 468.2 74.43Q463.44 80.82 454.69 84.32Q445.94 87.81 433.93 87.81Z"/>
+          <path class="hero__intro-glyph" style="--n:6" pathLength="1" d="M483.07 86.61V17.86H503.15V86.61Z"/>
+          <path class="hero__intro-glyph" style="--n:7" pathLength="1" d="M516.29 86.61V17.86H586.18V32.83H536.41V44.54H579.97V59.02H536.41V71.65H586.96V86.61Z"/>
+          <path class="hero__intro-glyph" style="--n:8" pathLength="1" d="M597.07 86.61V17.86H615.01L649.37 49.92Q650.27 50.7 651.65 52.12Q653.04 53.55 654.53 55.06Q656.02 56.57 657.13 57.75L657.99 57.74Q657.94 55.93 657.88 53.29Q657.82 50.65 657.82 48.63V17.86H676.77V86.61H659.07L625.29 54.96Q623.05 52.91 620.61 50.43Q618.16 47.96 616.67 46.44L615.9 46.45Q615.95 47.84 615.99 50.56Q616.03 53.28 616.03 56.35V86.61Z"/>
+          <path class="hero__intro-glyph" style="--n:9" pathLength="1" d="M729.23 87.81Q715.18 87.81 705.79 83.78Q696.4 79.76 691.71 71.84Q687.02 63.92 687.02 52.22Q687.02 35.07 697.84 25.87Q708.65 16.66 729.28 16.66Q740.8 16.66 749.57 20.16Q758.34 23.66 763.28 30.08Q768.22 36.5 768.22 45.32H748.65Q748.65 41.05 746.19 37.99Q743.73 34.92 739.32 33.27Q734.92 31.62 728.97 31.62Q722.02 31.62 717.25 34.02Q712.49 36.42 710.07 40.74Q707.64 45.05 707.64 50.8V53.54Q707.64 59.25 710.07 63.61Q712.49 67.96 717.2 70.41Q721.91 72.85 728.76 72.85Q735.15 72.85 739.72 71.28Q744.29 69.71 746.75 66.69Q749.22 63.68 749.22 59.46H768.26Q768.26 68.04 763.5 74.43Q758.74 80.82 749.99 84.32Q741.24 87.81 729.23 87.81Z"/>
+          <path class="hero__intro-glyph" style="--n:10" pathLength="1" d="M802.42 86.61V59.21L769.29 17.86H792.94L812.52 43.57H813.31L832.99 17.86H855.58L822.49 59.21V86.61Z"/>
+          <path class="hero__intro-glyph hero__intro-glyph--hi" style="--n:11" pathLength="1" d="M617.03 199.78Q606.81 188.92 601.24 175.17Q595.67 161.42 595.67 147.01Q595.67 132.5 601.24 118.73Q606.81 104.95 617.03 94.1H629.08Q624.29 101.3 620.56 110.35Q616.82 119.41 614.67 128.88Q612.52 138.35 612.52 147.01Q612.52 155.67 614.67 165.12Q616.82 174.57 620.56 183.54Q624.29 192.52 629.08 199.78Z"/>
+          <path class="hero__intro-glyph hero__intro-glyph--hi" style="--n:12" pathLength="1" d="M638.85 181.01V99.89H662.54V130.19H709.33V99.89H733.01V181.01H709.33V149.29H662.54V181.01Z"/>
+          <path class="hero__intro-glyph hero__intro-glyph--hi" style="--n:13" pathLength="1" d="M749.22 181.01V99.89H772.91V138.86L815.6 99.89H845.44L809.16 133.28L846.25 181.01H817.01L791.82 147.72L772.91 163.22V181.01Z"/>
+          <path class="hero__intro-glyph hero__intro-glyph--hi" style="--n:14" pathLength="1" d="M861.01 94.04Q871.24 104.9 876.81 118.65Q882.38 132.4 882.38 146.81Q882.38 161.32 876.81 175.09Q871.24 188.86 861.01 199.72H848.97Q853.82 192.46 857.52 183.43Q861.23 174.41 863.38 164.88Q865.53 155.36 865.53 146.81Q865.53 138.14 863.38 128.67Q861.23 119.2 857.52 110.22Q853.82 101.24 848.97 94.04Z"/>
+          <path class="hero__intro-glyph hero__intro-glyph--hi" style="--n:15" pathLength="1" d="M921.12 181.01V99.89H944.81V161.91H995.59V181.01Z"/>
+          <path class="hero__intro-glyph" style="--n:16" pathLength="1" d="M1003.21 181.01V112.26H1023.28V181.01Z"/>
+          <path class="hero__intro-glyph" style="--n:17" pathLength="1" d="M1036.41 181.01V112.26H1067.57L1078.95 142.17Q1079.67 144.01 1080.6 146.8Q1081.52 149.59 1082.47 152.53Q1083.42 155.46 1084.12 157.75H1084.83Q1085.48 155.7 1086.39 152.93Q1087.3 150.16 1088.27 147.28Q1089.24 144.41 1090.02 142.24L1101.4 112.26H1131.71V181.01H1111.7V146.27Q1111.7 143.88 1111.76 141.07Q1111.81 138.27 1111.91 135.63Q1112.01 132.99 1112.05 131.18H1111.25Q1110.68 133.07 1109.83 135.71Q1108.97 138.35 1108.11 140.97Q1107.24 143.59 1106.5 145.51L1092.62 181.01H1074.47L1060.55 145.51Q1059.59 142.93 1058.67 140.23Q1057.74 137.52 1057.02 135.13Q1056.3 132.73 1055.8 131.19H1055Q1055.1 132.75 1055.16 135.25Q1055.22 137.76 1055.27 140.61Q1055.32 143.47 1055.32 146.27V181.01Z"/>
+          <path class="hero__intro-glyph" style="--n:18" pathLength="1" d="M1144.91 181.01V112.26H1164.98V181.01Z"/>
+          <path class="hero__intro-glyph" style="--n:19" pathLength="1" d="M1201.09 181.01V128.45H1172.2V112.26H1250.06V128.45H1221.17V181.01Z"/>
+          <path class="hero__intro-glyph" style="--n:20" pathLength="1" d="M1257.32 181.01V112.26H1327.21V127.23H1277.45V138.94H1321V153.42H1277.45V166.05H1327.99V181.01Z"/>
+          <path class="hero__intro-glyph" style="--n:21" pathLength="1" d="M1338.11 181.01V112.26H1375.39Q1387.91 112.26 1396.92 116.21Q1405.93 120.15 1410.76 127.82Q1415.59 135.48 1415.59 146.66Q1415.59 157.78 1410.76 165.45Q1405.93 173.12 1396.92 177.07Q1387.91 181.01 1375.39 181.01ZM1358.18 166.05H1374.32Q1378.99 166.05 1382.77 164.81Q1386.54 163.57 1389.27 161.24Q1392.01 158.92 1393.47 155.55Q1394.93 152.18 1394.93 147.88V145.3Q1394.93 141 1393.47 137.65Q1392.01 134.31 1389.27 131.98Q1386.54 129.66 1382.77 128.44Q1378.99 127.23 1374.32 127.23H1358.18Z"/>
+        </g>
+      </svg>
+      <!-- HERO-WORDMARK:END -->
     </div>
     <div class="hero__wall">
       <a class="hero__shot hero__shot--scaf1" href="services.html#scaffolding" aria-label="Metal scaffolding — sale and rental">

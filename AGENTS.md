@@ -184,43 +184,52 @@
   found 1.06 too much. **Home hero load-in (hero section only, CSS-only):**
   `index.html` carries `class="hero-intro"` on `<html>` and a decorative
   `<div class="hero__intro" aria-hidden="true">` inside `.hero` (not a site
-  loader, never over the header or on other pages). The two-line lockup has
-  `PROFICIENCY` on top and `(HK) LIMITED` on the bottom: `P`, `(HK)` and `L`
-  are `.hero__intro-hi` spans at `1.18em` in `--accent`; the rest is light grey
-  (`--hero-intro-muted: #b1b6bd`; dark mode `#858d97`) at normal size, Archivo
-  800 / 122%, `clamp(1.05rem, 5.8vw, 5.5rem)` (83.5 px at 1440, 22.6 px at 390,
-  18.6 px at 320), `line-height: 0.8`, flex column with the top line flush
-  left. The bottom `.hero__intro-line--bottom` carries `margin-left: 5.88875em`
-  (measured width of `P` + `ROFICIE`) so its `(` starts under the `n` of
-  `PROFICIENCY`: **only the final "ncy" horizontally overlaps "(HK)"** while
-  `)` and `LIMITED` sit to the right of the top line — keep that alignment if
-  type/sizes change. The words appear **from the paper colour** (white in light
-  mode, `var(--paper)` in dark): no opacity, rise, scale or blur on entry —
-  `heroIntroWord` develops `color` from `var(--paper)` to muted and
-  `heroIntroHi` from `var(--paper)` to accent over 0–22%, holds the lockup
-  fixed and fully opaque to 52%, then pulls back in 3D (`perspective: 900px`,
-  to `translate3d(0, -6px, -640px) rotateX(12deg)`, blur + opacity 0, visibility
-  hidden) at 100% (1500 ms, `both` fill). At 1450 ms `heroInLeft` (photos 1–2 +
-  "Metal Scaffolding") and
-  `heroInRight` (photos 3–4 + "Tower Crane Dealer") slide in from
-  `calc(∓100vw ∓ 64px)` over 1050 ms `--ease-out` with `backwards` fill only,
-  so base transforms return when settled and the photo hover pop is untouched.
-  `heroRise` is gone. Reduced motion hides `.hero__intro` and leaves the hero
-  static/immediate; because it is CSS-only it also works with JS disabled.
-  Keep the effect inside the hero — do not reintroduce a full-screen loader,
-  the old stamp/carve/filter or a header/other-page intro. Do not bring back
-  boxed cards, numbered kickers, arrow chips, bullet dashes, glow ellipses or
-  a looping scroll button (AI template tells the client rejected). On the home
-  page the order is Hero → Clients carousel ("Trusted
+  loader, never over the header or on other pages). The lockup is an inline SVG
+  built from the self-hosted Archivo variable font by
+  `tools/build_hero_wordmark.py` (fontTools instancer at `wght=800, wdth=122`
+  + SVGPathPen; 22 glyph paths between the `HERO-WORDMARK:START/END` markers
+  in `index.html` — rerun the script after text/type changes, then
+  `tools/inline_css.py` if CSS changed). **PROFICIENCY** sits on top and
+  **(HK) LIMITED** below, shifted so `(` starts under the `n` of PROFICIENCY:
+  **only the final "ncy" horizontally overlaps "(HK)"**, and `LIMITED` extends
+  past the top line. `P`, `(HK)` and `L` are orange `--accent` glyphs
+  (`.hero__intro-glyph--hi`); the rest are light grey
+  (`--hero-intro-muted: #b1b6bd`; dark `#858d97`), Archivo 800 / 122%; the SVG
+  is `min(82.2vw, 78rem)` wide (viewBox `1415.76 204.29`, matching the old
+  83.5 px type at 1440 and 22.6 px at 390; stroke 1.7 px, 1.15 px ≤ 600 px).
+  **Animation — all on `--ease-in-out: cubic-bezier(0.65, 0, 0.35, 1)` (slow
+  in, fast middle, slow out):** each glyph traces its outline with
+  `heroGlyphDraw` (250 ms, `pathLength="1"`, `stroke-dashoffset: 1 → 0`,
+  staggered `--hero-glyph-step: 38ms` in reading order, top line then bottom)
+  while `heroGlyphInk` (230 ms, beginning 175 ms after that glyph starts)
+  fills it from `var(--paper)` to its grey/orange and retires the stroke; the
+  last glyph is fully inked by ~1.2 s. After a short hold,
+  `heroIntroPullback` starts at `--hero-pull-start: 1360ms` for
+  `--hero-pull-dur: 540ms` (faster than the old recede) on the
+  `perspective: 900px` parent: opacity 1→0, blur 0→2 px,
+  `translate3d(0, -6px, -600px) rotateX(13deg) rotateY(-7deg) scale(0.98)`,
+  `visibility: hidden`. At `--hero-slide-start: 1440ms` (80 ms after the
+  pull-back starts, so the halves visibly enter while it recedes) the left
+  material (photos 1–2 + "Metal Scaffolding") and right material (photos 3–4
+  + "Tower Crane Dealer") slide in from `∓50vw` over `--hero-slide-dur: 900ms`
+  with `backwards` fill only, so base transforms return when settled and the
+  photo hover pop is untouched. Reduced motion hides `.hero__intro` and leaves
+  the hero static/immediate; because it is CSS-only it also works with JS
+  disabled. Keep the effect inside the hero — do not reintroduce a full-screen
+  loader, the old stamp/carve/filter or a header/other-page intro. Do not bring
+  back boxed cards, numbered kickers, arrow chips, bullet dashes, glow
+  ellipses or a looping scroll button (AI template tells the client rejected).
+  On the home page the order is Hero → Clients carousel ("Trusted
   by Hong Kong's construction leaders") → Our Services (`#services-title`)
   → Featured Projects → Our Partners → Why Proficiency → Track record → CTA;
   Our Services is the second `.section` content section, directly after the
   hero + clients carousel, and Featured Projects always follows it directly.
 - Design taste (Emil Kowalski — `emil-design-eng` + `choreograph`, installed at
   `~/.config/opencode/skills/`, source `github.com/emilkowalski/skills`, MIT):
-  one entrance per container (the home hero's own staged load-in — wordmark
-  pull-back, then paired left/right slide-in; other containers one reveal; never
-  per-child stagger); UI interactions
+  one entrance per container (the home hero's own staged load-in — SVG glyph
+  stroke drawing, eased 3D pull-back, then overlapping paired left/right
+  slide-in; other containers one reveal; never per-child stagger); UI
+  interactions
   stay crisp (≤ 300 ms; press feedback `:active { transform: scale(0.97) }`
   on `.btn`; `.hero__shot:active` 0.995); motion that moves (the photo hover
   pop, 450 ms) is gated behind `@media (hover: hover) and (pointer: fine)`;
