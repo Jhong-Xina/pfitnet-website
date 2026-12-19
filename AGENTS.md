@@ -230,9 +230,11 @@
   ellipses or a looping scroll button (AI template tells the client rejected).
   On the home page the order is Hero → Clients carousel ("Trusted
   by Hong Kong's construction leaders") → Our Services (`#services-title`)
-  → Featured Projects → Our Partners → Why Proficiency → Track record → CTA;
+  → Featured Projects → Other project references (`#record-title`, the project
+  reference list) → Our Partners → CTA; Why Proficiency is removed.
   Our Services is the second `.section` content section, directly after the
-  hero + clients carousel, and Featured Projects always follows it directly.
+  hero + clients carousel, and Featured Projects always follows it directly,
+  with Other project references directly beneath Featured Projects.
 - Design taste (Emil Kowalski — `emil-design-eng` + `choreograph`, installed at
   `~/.config/opencode/skills/`, source `github.com/emilkowalski/skills`, MIT):
   one entrance per container (the home hero's own staged load-in — SVG glyph
@@ -263,9 +265,8 @@
   `.proj--right`): **keep the two alternating orange pop-out boxes** (Kai Tak
   Sports Park photo left/text right; City of Dreams text left/photo right) —
   the client explicitly rejected replacing them with side-by-side cards. Each
-  `.proj__box` keeps its 6px radius, **single plain `box-shadow`**
-  (`0 24px 50px -14px rgba(19, 21, 24, 0.4)` — no `::before` slab or manual
-  shadow shape), and on desktop (≥ 981 px) the left box still bleeds flush to
+  `.proj__box` keeps its 6px radius with **no box-shadow** (client request) and
+  no `::before` slab, and on desktop (≥ 981 px) the left box still bleeds flush to
   the left viewport edge with no left frame, the right box mirrors it on the
   right. The boxes **slide in from their own sides** on reveal (`.js
   .proj__box`, `--proj-slide: clamp(80px, 20vw, 300px)`, ± translateX,

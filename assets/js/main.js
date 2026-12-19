@@ -417,6 +417,257 @@
     }
   }
 
+  /* ---------- Hero project dossier (frosted in-hero sub-tab) ---------- */
+  var hero = $(".hero");
+  var heroShots = $$(".hero__shot[data-hero-project]");
+  var heroDetail = $("#hero-detail");
+  if (hero && heroShots.length && heroDetail) {
+    var HERO_PROJECTS = [
+      {
+        name: "Concrete Frame Access Scaffold",
+        cat: "Metal scaffolding · Kowloon",
+        alt: "Structural crews erecting a steel access scaffold around a reinforced-concrete building",
+        summary: "A modular steel access scaffold wrapped a reinforced-concrete frame so façade crews, carpenters and inspectors could work from one safe, stable platform.",
+        time: "8–10 weeks",
+        service: "Metal scaffolding — supply & erection",
+        location: "Kowloon, Hong Kong",
+        sector: "Commercial construction",
+        details: [
+          "SCAFOM-RUX steel scaffold with ladder access, double guardrails and toe boards on every lift.",
+          "Lifts sequenced around the concrete cycle so three work fronts kept moving without standing time.",
+          "Designed, erected and inspected by our own crews, with method statements issued before mobilisation."
+        ],
+        link: "services.html#scaffolding",
+        cta: "Explore metal scaffolding",
+        pos: "46% 50%"
+      },
+      {
+        name: "Tower Façade Maintenance Scaffold",
+        cat: "Metal scaffolding · Hong Kong Island",
+        alt: "High-rise tower wrapped in green safety-netted scaffolding under a dramatic sky",
+        summary: "Two full-height scaffold runs, wrapped in green safety netting, gave maintenance teams clean access to a residential tower façade while the building stayed occupied.",
+        time: "12–14 weeks",
+        service: "Metal scaffolding — rental & access",
+        location: "Hong Kong Island",
+        sector: "Residential tower maintenance",
+        details: [
+          "Twin independent scaffold runs with protected access decks and debris netting up the full façade.",
+          "Temporary ties and protective fans kept residents, pedestrians and the podium entrance clear.",
+          "Regular inspections and phased dismantling kept the maintenance programme on track."
+        ],
+        link: "services.html#scaffolding",
+        cta: "Explore metal scaffolding",
+        pos: "58% 50%"
+      },
+      {
+        name: "Twin Tower Crane Package",
+        cat: "Tower cranes · Kowloon",
+        alt: "Two red flat-top tower cranes rising above a high-rise concrete frame",
+        summary: "Two flat-top tower cranes climbed with a high-rise concrete frame, zoned to share every lift from substructure to roof.",
+        time: "18 months",
+        service: "Tower crane sales & rental",
+        location: "Kowloon, Hong Kong",
+        sector: "Residential high-rise",
+        details: [
+          "Two flat-top cranes chosen for their short counter-jib radius and overlap-free working zones.",
+          "Erection, climbing and final dismantling planned around the concrete frame programme.",
+          "Lift planning and operator support from mobilisation through to top-out."
+        ],
+        link: "services.html#cranes",
+        cta: "Explore crane sales & rental",
+        pos: "42% 50%"
+      },
+      {
+        name: "Luffing-Jib Crane for Tight Sites",
+        cat: "Tower cranes · Hong Kong",
+        alt: "Orange luffing-jib tower crane rising against a pale blue sky",
+        summary: "A luffing-jib tower crane gave a restricted urban site the reach and clearance to lift heavy loads above its neighbours.",
+        time: "12–14 months",
+        service: "Tower crane rental — luffing-jib",
+        location: "Hong Kong",
+        sector: "Urban high-rise construction",
+        details: [
+          "Luffing-jib geometry kept the working radius inside the hoarding and clear of adjacent towers.",
+          "Erected by our crane team and climbed with the core as each floor was completed.",
+          "Rental package covered inspection, maintenance and responsive spare-parts support."
+        ],
+        link: "services.html#cranes",
+        cta: "Explore crane sales & rental",
+        pos: "50% 45%"
+      }
+    ];
+    var hdNum = $("[data-hd-num]", heroDetail);
+    var hdCat = $("[data-hd-cat]", heroDetail);
+    var hdImg = $("[data-hd-img]", heroDetail);
+    var hdTitle = $("[data-hd-title]", heroDetail);
+    var hdSummary = $("[data-hd-summary]", heroDetail);
+    var hdTime = $("[data-hd-time]", heroDetail);
+    var hdService = $("[data-hd-service]", heroDetail);
+    var hdLocation = $("[data-hd-location]", heroDetail);
+    var hdSector = $("[data-hd-sector]", heroDetail);
+    var hdDetails = $("[data-hd-details]", heroDetail);
+    var hdLink = $("[data-hd-link]", heroDetail);
+    var hdCta = $("[data-hd-cta]", heroDetail);
+    var hdNext = $("[data-hd-next]", heroDetail);
+    var hdNextLabel = $("[data-hd-next-label]", heroDetail);
+    var hdNextName = $("[data-hd-next-name]", heroDetail);
+    var hdTabs = $$("[data-hd-tab]", heroDetail);
+    var hdGrid = $("[data-hd-grid]", heroDetail);
+    var hdContent = $("[data-hd-content]", heroDetail);
+    var heroDetailOpen = false;
+    var heroProjectIndex = 0;
+    var heroReturnFocus = null;
+    var heroCloseTimer = null;
+    var heroSwitchAnim = null;
+
+    var pad2 = function (n) { return (n < 10 ? "0" : "") + n; };
+
+    var heroFocusables = function () {
+      return $$("button:not([disabled]), a[href], [tabindex]:not([tabindex='-1'])", heroDetail).filter(function (el) {
+        return !el.hidden && el.getClientRects().length > 0;
+      });
+    };
+
+    var renderHeroProject = function (index) {
+      var project = HERO_PROJECTS[index];
+      if (!project) return;
+      heroProjectIndex = index;
+      var num = pad2(index + 1);
+      hdNum.textContent = num;
+      hdCat.textContent = tr(project.cat);
+      var sourceImg = $("img", heroShots[index]);
+      if (sourceImg) {
+        var fullSrc = sourceImg.getAttribute("src") || sourceImg.currentSrc || sourceImg.src;
+        if (hdImg.getAttribute("src") !== fullSrc) hdImg.setAttribute("src", fullSrc);
+        hdImg.removeAttribute("srcset");
+        hdImg.removeAttribute("sizes");
+        if (sourceImg.getAttribute("width")) hdImg.setAttribute("width", sourceImg.getAttribute("width"));
+        if (sourceImg.getAttribute("height")) hdImg.setAttribute("height", sourceImg.getAttribute("height"));
+      }
+      hdImg.style.setProperty("--hd-pos", project.pos);
+      hdImg.alt = tr(project.alt);
+      hdTitle.textContent = tr(project.name);
+      hdSummary.textContent = tr(project.summary);
+      hdTime.textContent = tr(project.time);
+      hdService.textContent = tr(project.service);
+      hdLocation.textContent = tr(project.location);
+      hdSector.textContent = tr(project.sector);
+      hdDetails.innerHTML = "";
+      project.details.forEach(function (line) {
+        var li = document.createElement("li");
+        li.textContent = tr(line);
+        hdDetails.appendChild(li);
+      });
+      hdLink.href = project.link;
+      hdCta.textContent = tr(project.cta);
+      var next = HERO_PROJECTS[(index + 1) % HERO_PROJECTS.length];
+      hdNextLabel.textContent = tr("Next project");
+      hdNextName.textContent = tr(next.name);
+      hdNext.setAttribute("aria-label", tr("Next project: {name}", { name: tr(next.name) }));
+      hdTabs.forEach(function (tab, i) {
+        tab.setAttribute("aria-pressed", String(i === index));
+        tab.setAttribute("aria-label", tr("View project: {name}", { name: tr(HERO_PROJECTS[i].name) }));
+      });
+      if (hdContent) hdContent.scrollTop = 0;
+      if (hdGrid) hdGrid.scrollTop = 0;
+    };
+
+    /* Start the frosted sheet as the exact rectangle of the clicked photo. */
+    var heroClipFrom = function (shot) {
+      if (!shot) return;
+      var hr = hero.getBoundingClientRect();
+      var sr = shot.getBoundingClientRect();
+      heroDetail.style.setProperty("--hd-clip-top", Math.max(0, sr.top - hr.top).toFixed(1) + "px");
+      heroDetail.style.setProperty("--hd-clip-right", Math.max(0, hr.right - sr.right).toFixed(1) + "px");
+      heroDetail.style.setProperty("--hd-clip-bottom", Math.max(0, hr.bottom - sr.bottom).toFixed(1) + "px");
+      heroDetail.style.setProperty("--hd-clip-left", Math.max(0, sr.left - hr.left).toFixed(1) + "px");
+    };
+
+    var openHeroProject = function (index, shot) {
+      var target = shot || heroShots[index];
+      if (!target) return;
+      window.clearTimeout(heroCloseTimer);
+      heroReturnFocus = target;
+      document.body.classList.add("no-scroll");
+      heroDetail.hidden = false;
+      renderHeroProject(index);
+      if (!reduceMotion) heroClipFrom(target);
+      /* Flush the starting clip rect so adding .is-open transitions from it. */
+      void getComputedStyle(heroDetail).clipPath;
+      heroDetailOpen = true;
+      heroDetail.classList.add("is-open");
+      try { heroDetail.focus({ preventScroll: true }); } catch (err) { heroDetail.focus(); }
+    };
+
+    var closeHeroProject = function (restoreFocus) {
+      if (!heroDetailOpen) return;
+      heroDetailOpen = false;
+      heroDetail.classList.remove("is-open");
+      document.body.classList.remove("no-scroll");
+      window.clearTimeout(heroCloseTimer);
+      heroCloseTimer = window.setTimeout(function () {
+        if (!heroDetailOpen) heroDetail.hidden = true;
+      }, reduceMotion ? 0 : 320);
+      if (restoreFocus && heroReturnFocus && typeof heroReturnFocus.focus === "function") {
+        try { heroReturnFocus.focus({ preventScroll: true }); } catch (err) { heroReturnFocus.focus(); }
+      }
+    };
+
+    var switchHeroProject = function (index, direction) {
+      if (!heroDetailOpen) return;
+      renderHeroProject(index);
+      if (hdGrid && !reduceMotion && typeof hdGrid.animate === "function") {
+        if (heroSwitchAnim) { try { heroSwitchAnim.cancel(); } catch (err) {} }
+        var from = direction < 0 ? -16 : 16;
+        heroSwitchAnim = hdGrid.animate(
+          [{ opacity: 0, transform: "translate3d(" + from + "px, 0, 0)" }, { opacity: 1, transform: "translate3d(0, 0, 0)" }],
+          { duration: 280, easing: "cubic-bezier(0.23, 1, 0.32, 1)" }
+        );
+      }
+    };
+
+    heroShots.forEach(function (shot) {
+      shot.addEventListener("click", function (e) {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        openHeroProject(parseInt(shot.getAttribute("data-hero-project"), 10) || 0, shot);
+      });
+    });
+    $("[data-hd-close]", heroDetail).addEventListener("click", function () { closeHeroProject(true); });
+    hdNext.addEventListener("click", function () {
+      switchHeroProject((heroProjectIndex + 1) % HERO_PROJECTS.length, 1);
+    });
+    hdTabs.forEach(function (tab, i) {
+      tab.addEventListener("click", function () {
+        if (i === heroProjectIndex) return;
+        switchHeroProject(i, i > heroProjectIndex ? 1 : -1);
+      });
+    });
+    document.addEventListener("keydown", function (e) {
+      if (!heroDetailOpen) return;
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeHeroProject(true);
+        return;
+      }
+      if (e.key !== "Tab") return;
+      var items = heroFocusables();
+      if (!items.length) { e.preventDefault(); return; }
+      var idx = items.indexOf(document.activeElement);
+      if (e.shiftKey) {
+        if (idx <= 0) { e.preventDefault(); items[items.length - 1].focus(); }
+      } else if (idx === -1 || idx === items.length - 1) {
+        e.preventDefault(); items[0].focus();
+      }
+    });
+    renderHeroProject(0);
+    if (I18N) {
+      I18N.onChange(function () {
+        if (heroDetailOpen) renderHeroProject(heroProjectIndex);
+      });
+    }
+  }
+
   /* ---------- Contact form ---------- */
   var form = $("#quote-form");
   if (form) {
