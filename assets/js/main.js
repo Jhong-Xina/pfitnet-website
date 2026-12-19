@@ -11,6 +11,117 @@
   var I18N = window.PFI18N || null;
   var tr = function (key, vars) { return I18N ? I18N.t(key, vars) : key; };
 
+  /* ---------- Remember last scroll position per page ----------
+     Saves how far down the page was scrolled in sessionStorage (one entry
+     per pathname + query, so each page in a tab keeps its own position) and
+     restores it on reload or when the visitor returns to the page in the
+     same tab. In-page anchors always win: when the URL has a #fragment the
+     saved position is ignored. Storage failures fall back to memory. */
+  function initScrollMemory() {
+    var PREFIX = "pf-scroll:";
+    var memory = {};
+    var storeKey = function () {
+      var path = window.location.pathname.replace(/\/index\.html?$/i, "/");
+      return PREFIX + path + window.location.search;
+    };
+    var readStored = function (k) {
+      try {
+        var v = window.sessionStorage.getItem(k);
+        if (v !== null) return v;
+      } catch (err) { /* storage blocked: use memory */ }
+      return Object.prototype.hasOwnProperty.call(memory, k) ? memory[k] : null;
+    };
+    var writeStored = function (k, v) {
+      memory[k] = v;
+      try { window.sessionStorage.setItem(k, v); } catch (err) { /* ignore */ }
+    };
+    var parseY = function (raw) {
+      if (raw === null || raw === undefined) return 0;
+      var n = parseInt(raw, 10);
+      return isFinite(n) && n > 0 ? n : 0;
+    };
+
+    var pendingRestore = false;
+    var saveNow = function () {
+      if (pendingRestore) return;
+      writeStored(storeKey(), String(Math.max(0, Math.round(window.scrollY || 0))));
+    };
+
+    var savedY = window.location.hash ? 0 : parseY(readStored(storeKey()));
+    /* Restore the saved offset straight away and re-apply it while late
+       images/fonts settle (including after the browser's own native reload /
+       back-forward restoration, which can drift a few pixels). Back off as
+       soon as the visitor starts scrolling themselves. */
+    if (savedY > 0) {
+      pendingRestore = true;
+      var root = document.documentElement;
+      var prevAnchor = root.style.overflowAnchor;
+      /* The load-in CSS starts [data-anim] blocks 34px down; without this,
+         Chrome's scroll anchoring nudges the restored offset by that rise. */
+      root.style.overflowAnchor = "none";
+      var finished = false;
+      var timers = [];
+      var onUser = function () { finish(); };
+      var finish = function () {
+        if (finished) return;
+        finished = true;
+        pendingRestore = false;
+        timers.forEach(function (id) { window.clearTimeout(id); });
+        root.style.overflowAnchor = prevAnchor;
+        ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (evt) {
+          window.removeEventListener(evt, onUser, true);
+        });
+      };
+      ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (evt) {
+        window.addEventListener(evt, onUser, { passive: true, capture: true });
+      });
+      var jumpTo = function (target) {
+        /* html carries scroll-behavior: smooth; restore instantly instead of
+           animating down the page on load. */
+        var prev = root.style.scrollBehavior;
+        root.style.scrollBehavior = "auto";
+        window.scrollTo(0, target);
+        root.style.scrollBehavior = prev;
+      };
+      var apply = function () {
+        if (finished) return;
+        var max = Math.max(0, root.scrollHeight - window.innerHeight);
+        jumpTo(Math.min(savedY, max));
+      };
+      apply();
+      [80, 240, 600].forEach(function (delay) {
+        timers.push(window.setTimeout(apply, delay));
+      });
+      var settle = function () {
+        if (finished) return;
+        apply();
+        finish();
+      };
+      var onLoad = function () {
+        window.removeEventListener("load", onLoad);
+        if (finished) return;
+        apply();
+        timers.push(window.setTimeout(settle, 120));
+      };
+      window.addEventListener("load", onLoad);
+      timers.push(window.setTimeout(settle, 1500));
+    }
+
+    var saveTimer = null;
+    window.addEventListener("scroll", function () {
+      if (pendingRestore || saveTimer) return;
+      saveTimer = window.setTimeout(function () {
+        saveTimer = null;
+        saveNow();
+      }, 120);
+    }, { passive: true });
+    window.addEventListener("pagehide", saveNow);
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "hidden") saveNow();
+    });
+  }
+  initScrollMemory();
+
   /* ---------- Header scrolled state ---------- */
   var header = $(".site-header");
   if (header) {
