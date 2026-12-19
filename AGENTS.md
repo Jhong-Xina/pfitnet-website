@@ -267,15 +267,21 @@
   above a scrollable grid; ≤ 720 px hides category/rule; ≤ 600 px tightens
   close; ≤ 340 px hides the status count so Close sits alone at the right;
   ≤ 820 px-tall desktop compacts spacing. Content/Next re-render from
-  `HERO_PROJECTS` in `main.js` (`name`, `cat`, `alt`, `summary`, `time`,
-  `service`, `location`, `sector`, three `details`, `link`, `cta`, `pos`)
-  with a 320 ms ±32 px directional WAAPI slide; the photo shows the cached
+  `HERO_PROJECTS` in `main.js` (`name`, `cat`, `alt`, `caption`, `summary`,
+  `time`, `client`, `service`, `location`, `sector`, three `details`, `link`,
+  `cta`, `pos`; empty `time`/`client` values hide their fact rows) with a
+  320 ms ±32 px directional WAAPI slide; the photo shows the cached
   hero responsive file then upgrades to the full original only once opened
   (never preloaded while closed — pass `upgradeImage` to
   `renderHeroProject`). Focus moves to the dialog, Tab is trapped,
   Escape/Close restores focus to the clicked photo; open labels re-render on
   `PFI18N.onChange`. Both `zh-HK` and `zh-CN` carry every static/dynamic
-  string including "Close"; the four profiles remain **representative
+  string including "Close". Profile 01 is the real **MTR 1635 NOL Ancillary
+  Works** job for **China Road and Bridge Corporation** — metal scaffolding
+  (provision of metal scaffolding, erection and dismantling labour, and
+  Certificate Form 5 inspections; location Northern Link, Hong Kong; sector
+  rail infrastructure) — captioned "Project profile" and showing the Client
+  row instead of a duration. Profiles 02–04 remain **representative
   illustrative copy with placeholder programme durations** ("Representative
   project profile") pending client confirmation — edit `HERO_PROJECTS` and
   both dictionaries together.
@@ -300,15 +306,17 @@
   transition properties (no `transition: all`). Start new components from
   these rules before inventing a card or badge.
 - Layout rule: no block should leave an obviously empty right side — three-item
-  grids span three columns (`.process-grid--3`), and text inside agency cards,
+  grids span three columns (`.process-grid--3`), and text inside agency rows,
   leader rows, FAQ answers and the About team note fills its column (no `ch`
   max-widths there).
 - Agencies: Proficiency represents **SCAFOM-RUX** and **Wolffkran** only.
   Kroll Cranes is no longer an agent — do not add Kroll agency claims or its
   logo (historical project captions for the City of Dreams are the only
-  remaining mentions). On home and About Wolffkran is the primary partner
-  (first/left, `.agency-card--primary`), and the home section is titled
-  "Our Partners".
+  remaining mentions). On home and About the partner roster is `.agency-list`
+  with two `.agency-row` rows — role tag + logo on the left, name + discipline,
+  one-sentence scope and link on the right (the whole row is clickable, no
+  numbers/cards; stacks ≤ 720 px). Wolffkran comes first as the primary
+  partner, and the home section is titled "Our Partners".
 - Palette: brighter orange theme — `--accent #ff7e29`, `--accent-soft #ff9a55`,
   `--accent-ink #c8470a`, `--accent-btn #ff8a3d` with dark `--on-accent`
   text on primary buttons (never white text on bright orange).

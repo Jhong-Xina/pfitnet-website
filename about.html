@@ -2370,96 +2370,99 @@ html[data-theme="dark"] .hero__detail {
   }
 }
 
-/* Agencies — manufacturers represented by Proficiency in Hong Kong */
-.agency-grid {
-  display: grid;
-  grid-template-columns: 1.18fr 1fr;
-  column-gap: clamp(28px, 4vw, 64px);
-  row-gap: 40px;
+/* ---------- Our Partners / agencies (home + About) ----------
+   Open editorial roster: hairline-separated rows. Each partner reads
+   brand block (role tag + logo) on the left, then name, discipline,
+   one-sentence scope and a link on the right. The whole row is a
+   click target via the link's stretched ::after; hovering the row
+   tints the name orange and nudges the link arrow. */
+.agency-list {
+  border-top: 1px solid var(--ink);
 }
-.agency-card {
+.agency-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(220px, 0.72fr) minmax(0, 1.55fr);
+  column-gap: clamp(36px, 5vw, 84px);
+  align-items: center;
+  padding-block: clamp(26px, 3vw, 40px);
+  border-bottom: 1px solid var(--line);
+}
+.agency-row__brand {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  border-top: 1px solid var(--ink);
-  padding-top: clamp(20px, 2.4vw, 28px);
+  gap: clamp(14px, 1.6vw, 20px);
+  min-width: 0;
 }
-.agency-card__head {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: clamp(22px, 2.8vw, 36px);
-}
-.agency-card__num {
-  font-size: 0.9rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-}
-.agency-card__tag {
-  font-size: 12px;
+.agency-row__tag {
+  font-size: 11.5px;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--accent-ink);
 }
-.agency-card__logo {
-  width: 100%;
-  min-height: 92px;
+.agency-row__logo {
   display: flex;
   align-items: center;
-  margin-bottom: clamp(20px, 2.4vw, 30px);
+  width: 100%;
+  min-width: 0;
 }
-.agency-card__logo img {
+.agency-row__logo img {
   width: auto;
   height: auto;
-  max-width: min(100%, 380px);
-  max-height: 54px;
+  max-width: min(100%, 320px);
+  max-height: 56px;
   object-fit: contain;
 }
-.agency-card__logo--scafom img {
-  max-height: 44px;
+.agency-row__logo--scafom img {
+  max-height: 48px;
 }
-.agency-card h3 {
-  font-size: clamp(1.5rem, 2.4vw, 2.05rem);
+.agency-row__body {
+  min-width: 0;
+}
+.agency-row__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 14px;
+  row-gap: 2px;
+}
+.agency-row__title h3 {
+  font-size: clamp(1.5rem, 2.1vw, 1.9rem);
   letter-spacing: -0.028em;
   line-height: 1.08;
+  transition: color 0.2s var(--ease);
 }
-.agency-card h3 span {
-  display: block;
-  margin-top: 8px;
-  font-size: 0.52em;
-  font-weight: 800;
-  letter-spacing: -0.005em;
+.agency-row__field {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
   color: var(--muted);
 }
-.agency-card p {
-  margin-top: 16px;
-  color: var(--body);
+.agency-row__summary {
+  margin-top: 12px;
   font-size: 16px;
-  line-height: 1.6;
+  line-height: 1.62;
+  color: var(--body);
 }
-.agency-card .link-arrow {
-  margin-top: 24px;
+.agency-row .link-arrow {
+  margin-top: 20px;
 }
-.agency-card--primary {
-  border-top: 2px solid var(--accent);
+.agency-row .link-arrow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
 }
-.agency-card--primary .agency-card__logo {
-  min-height: 106px;
+.agency-row:has(.link-arrow:hover) h3 {
+  color: var(--accent-ink);
 }
-.agency-card--primary .agency-card__logo img {
-  max-height: 76px;
-  max-width: min(100%, 470px);
+.agency-row:has(.link-arrow:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 5px;
 }
-.agency-card--primary h3 {
-  font-size: clamp(1.9rem, 3vw, 2.55rem);
-}
-.agency-card--primary p {
-  font-size: 16.5px;
+.agency-row:has(.link-arrow:focus-visible) .link-arrow:focus-visible {
+  outline: none;
 }
 
 
@@ -4683,7 +4686,7 @@ html[data-theme="dark"] .logo-carousel {
 }
 /* Wolffkran's logo is a red plate with white type, so it stays as-is on dark;
    SCAFOM-RUX's dark navy wordmark flips to clean white for legibility. */
-html[data-theme="dark"] .agency-card__logo--scafom img {
+html[data-theme="dark"] .agency-row__logo--scafom img {
   filter: brightness(0) invert(1);
   opacity: 0.9;
 }
@@ -4862,9 +4865,12 @@ html[data-theme="dark"] .pull-note {
     max-width: 94%;
     max-height: 38px;
   }
-  .agency-grid {
-    grid-template-columns: 1fr;
-    row-gap: 36px;
+  .agency-row {
+    grid-template-columns: minmax(190px, 0.7fr) minmax(0, 1.4fr);
+    column-gap: clamp(28px, 4vw, 44px);
+  }
+  .agency-row__logo img {
+    max-width: min(100%, 280px);
   }
   .proj--left .proj__box,
   .proj--right .proj__box,
@@ -5022,6 +5028,25 @@ html[data-theme="dark"] .pull-note {
     --logo-cell-h: 80px;
     --logo-cell-gap: 14px;
   }
+  .agency-row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 20px;
+    align-items: start;
+    padding-block: 28px;
+  }
+  .agency-row__brand {
+    gap: 14px;
+  }
+  .agency-row__logo img {
+    max-width: min(100%, 320px);
+  }
+  .agency-row__title h3 {
+    font-size: clamp(1.45rem, 4.5vw, 1.75rem);
+  }
+  .agency-row__summary {
+    margin-top: 10px;
+    font-size: 15.5px;
+  }
 }
 
 @media (max-width: 560px) {
@@ -5050,8 +5075,8 @@ html[data-theme="dark"] .pull-note {
     max-height: 30px;
     max-width: 96%;
   }
-  .agency-card__logo {
-    min-height: 74px;
+  .agency-row {
+    padding-block: 24px;
   }
   .form-foot .btn {
     width: 100%;
@@ -5441,34 +5466,42 @@ html[data-theme="dark"] .pull-note {
           <h2 id="partners-title">Representing the best in the industry.</h2>
         </div>
       </div>
-      <div class="agency-grid">
-        <article class="agency-card agency-card--primary">
-          <div class="agency-card__head">
-            <span class="agency-card__num" aria-hidden="true">01</span>
-            <span class="agency-card__tag">Only Hong Kong agent</span>
+      <div class="agency-list">
+        <article class="agency-row">
+          <div class="agency-row__brand">
+            <span class="agency-row__tag">Only Hong Kong agent</span>
+            <div class="agency-row__logo">
+              <img src="assets/img/logos/wolffkran.png" alt="Wolffkran" width="956" height="126" loading="lazy" decoding="async">
+            </div>
           </div>
-          <div class="agency-card__logo">
-            <img src="assets/img/logos/wolffkran.png" alt="Wolffkran" width="956" height="126" loading="lazy" decoding="async">
+          <div class="agency-row__body">
+            <div class="agency-row__title">
+              <h3>Wolffkran</h3>
+              <p class="agency-row__field">Tower cranes</p>
+            </div>
+            <p class="agency-row__summary">German-Swiss tower crane manufacturer. Flat-top, A-top and luffing jib cranes for sale and rental, matched to your site, loads and programme.</p>
+            <a class="link-arrow" href="services.html#cranes">Explore crane sales &amp; rental
+              <svg class="icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
           </div>
-          <h3>Wolffkran <span>Tower cranes · Germany / Switzerland</span></h3>
-          <p>German-Swiss tower crane manufacturer. We are the only agent in Hong Kong for Wolffkran cranes, selling and renting flat-top, A-top and luffing jib cranes for projects across the region.</p>
-          <a class="link-arrow" href="services.html#cranes">Crane sales &amp; rental
-            <svg class="icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
         </article>
-        <article class="agency-card">
-          <div class="agency-card__head">
-            <span class="agency-card__num" aria-hidden="true">02</span>
-            <span class="agency-card__tag">Sole Hong Kong agent</span>
+        <article class="agency-row">
+          <div class="agency-row__brand">
+            <span class="agency-row__tag">Sole Hong Kong agent</span>
+            <div class="agency-row__logo agency-row__logo--scafom">
+              <img src="assets/img/logos/scafom-rux.png" alt="SCAFOM-RUX" width="936" height="100" loading="lazy" decoding="async">
+            </div>
           </div>
-          <div class="agency-card__logo agency-card__logo--scafom">
-            <img src="assets/img/logos/scafom-rux.png" alt="SCAFOM-RUX" width="936" height="100" loading="lazy" decoding="async">
+          <div class="agency-row__body">
+            <div class="agency-row__title">
+              <h3>SCAFOM-RUX</h3>
+              <p class="agency-row__field">Metal scaffolding systems</p>
+            </div>
+            <p class="agency-row__summary">German metal scaffolding manufacturer. Falsework, formwork, access platforms, noise barriers and propping — supplied, rented and designed for your site.</p>
+            <a class="link-arrow" href="services.html#scaffolding">Explore metal scaffolding
+              <svg class="icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
           </div>
-          <h3>SCAFOM-RUX <span>Metal scaffolding systems · Germany</span></h3>
-          <p>German manufacturer of modular metal scaffolding systems. As sole Hong Kong agent, we supply, rent and design with the full SCAFOM-RUX range — from falsework and formwork to access platforms, noise-barrier scaffolding and item propping.</p>
-          <a class="link-arrow" href="services.html#scaffolding">Metal scaffolding services
-            <svg class="icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
         </article>
       </div>
     </div>

@@ -424,18 +424,20 @@
   if (hero && heroShots.length && heroDetail) {
     var HERO_PROJECTS = [
       {
-        name: "Concrete Frame Access Scaffold",
-        cat: "Metal scaffolding · Kowloon",
+        name: "MTR 1635 NOL Ancillary Works",
+        cat: "Metal scaffolding · Northern Link",
         alt: "Structural crews erecting a steel access scaffold around a reinforced-concrete building",
-        summary: "A modular steel access scaffold wrapped a reinforced-concrete frame so façade crews, carpenters and inspectors could work from one safe, stable platform.",
-        time: "8–10 weeks",
-        service: "Metal scaffolding — supply & erection",
-        location: "Kowloon, Hong Kong",
-        sector: "Commercial construction",
+        caption: "Project profile",
+        summary: "Provision of metal scaffolding, erection and dismantling labour, and Certificate Form 5 inspections for MTR Contract 1635 NOL Ancillary Works, delivered for China Road and Bridge Corporation.",
+        time: "",
+        client: "China Road and Bridge Corporation",
+        service: "Metal scaffolding",
+        location: "Northern Link, Hong Kong",
+        sector: "Rail infrastructure",
         details: [
-          "SCAFOM-RUX steel scaffold with ladder access, double guardrails and toe boards on every lift.",
-          "Lifts sequenced around the concrete cycle so three work fronts kept moving without standing time.",
-          "Designed, erected and inspected by our own crews, with method statements issued before mobilisation."
+          "Provision of metal scaffolding.",
+          "Provision of labour for erection and dismantling.",
+          "Provision of inspections — Certificate Form 5."
         ],
         link: "services.html#scaffolding",
         cta: "Explore metal scaffolding",
@@ -501,10 +503,12 @@
     var hdImg = $("[data-hd-img]", heroDetail);
     var hdTitle = $("[data-hd-title]", heroDetail);
     var hdSummary = $("[data-hd-summary]", heroDetail);
+    var hdClient = $("[data-hd-client]", heroDetail);
     var hdTime = $("[data-hd-time]", heroDetail);
     var hdService = $("[data-hd-service]", heroDetail);
     var hdLocation = $("[data-hd-location]", heroDetail);
     var hdSector = $("[data-hd-sector]", heroDetail);
+    var hdCap = $("[data-hd-cap]", heroDetail);
     var hdDetails = $("[data-hd-details]", heroDetail);
     var hdLink = $("[data-hd-link]", heroDetail);
     var hdCta = $("[data-hd-cta]", heroDetail);
@@ -522,6 +526,14 @@
     var heroImageToken = 0;
 
     var pad2 = function (n) { return (n < 10 ? "0" : "") + n; };
+
+    var setHeroFact = function (el, value) {
+      if (!el) return;
+      var text = value ? tr(value) : "";
+      el.textContent = text;
+      var row = el.closest ? el.closest("div") : el.parentNode;
+      if (row && row !== heroDetail) row.hidden = !text;
+    };
 
     var heroFocusables = function () {
       return $$("button:not([disabled]), a[href], [tabindex]:not([tabindex='-1'])", heroDetail).filter(function (el) {
@@ -567,10 +579,12 @@
       hdImg.alt = tr(project.alt);
       hdTitle.textContent = tr(project.name);
       hdSummary.textContent = tr(project.summary);
-      hdTime.textContent = tr(project.time);
-      hdService.textContent = tr(project.service);
-      hdLocation.textContent = tr(project.location);
-      hdSector.textContent = tr(project.sector);
+      setHeroFact(hdTime, project.time);
+      setHeroFact(hdClient, project.client);
+      setHeroFact(hdService, project.service);
+      setHeroFact(hdLocation, project.location);
+      setHeroFact(hdSector, project.sector);
+      if (hdCap) hdCap.textContent = tr(project.caption || "Representative project profile");
       hdDetails.innerHTML = "";
       project.details.forEach(function (line) {
         var li = document.createElement("li");
