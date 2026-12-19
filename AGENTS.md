@@ -88,10 +88,11 @@
   ≤ 980 px, `clamp(1.45rem, 5vw, 1.9rem)` when stacked. Ten client logos
   (Leighton, Build King, Dragages Hong Kong, Hip Hing, Sun Hung Kai Properties,
   Sunley, CRBC, The Hong Kong Jockey Club, CLP and Kent's Construction &
-  Engineering — Paul Y. and New World Construction removed 19 Dec 2026) are
-  greyscale at rest (`filter: grayscale(1); opacity: 0.62`); hovering a logo
-  (fine pointers only) pauses the strip, restores full colour and scales it
-  1.1× over 280 ms. JS clones the `.logo-carousel__set` for a seamless 48 s
+  Engineering — Paul Y. and New World Construction removed 19 Dec 2026) stay
+  in full colour at rest; hovering a logo (fine pointers only) pauses the strip
+  and scales it 1.1× over 280 ms. In dark mode the carousel sits on a light
+  paper plate so the true brand colours remain legible against the dark page.
+  JS clones the `.logo-carousel__set` for a seamless 48 s
   marquee (2 identical sets, `translate3d(-50%, 0, 0)`), pausing only on
   viewport hover (fine pointers) and off-screen (`IntersectionObserver`).
   Without JS or under `prefers-reduced-motion` the clone is not created and the
@@ -256,31 +257,28 @@
   `.is-open`, re-seeds `--hd-clip-*` from the source photo, shrinks back over
   300 ms and sets `hidden` 320 ms later; reduced motion disables clip/motion
   and shows/hides instantly.
-  Top bar: `01 / 04` + category left; right = a **project slider rail**
-  (`.hero__detail-slider` / `data-hd-slider`: four real number buttons
-  `01–04` with `aria-pressed`, an orange thumb translated by `--hd-slide` ×
-  its own width over 320 ms `--ease-out`; Arrow/Home/End keys switch projects;
-  pointer drag/swipe > 4 px captures the pointer, scrubs the thumb and snaps
-  to the nearest project) and a **high-visibility orange Close button**
-  (`.hero__detail-close`: `--accent-btn` fill, dark `--on-accent` text,
-  visible translated label "Close" + X icon, 42 px tall, subtle orange
-  shadow). Bottom: orange service CTA (`services.html#…`) + Next project.
-  Layout: 0.78fr photo / 1.22fr content desktop (content column scrolls if
-  tall); ≤ 900 px stacks a banner crop above a scrollable grid; ≤ 720 px
-  hides category/rule; ≤ 600 px narrows slider/close; ≤ 340 px hides the
-  status count so slider + Close fill the bar; ≤ 820 px-tall desktop
-  compacts spacing. Tabs/Next re-render from `HERO_PROJECTS` in `main.js`
-  (`name`, `cat`, `alt`, `summary`, `time`, `service`, `location`, `sector`,
-  three `details`, `link`, `cta`, `pos`) with a 320 ms ±32 px directional
-  WAAPI slide; the photo shows the cached hero responsive file then upgrades
-  to the full original only once opened (never preloaded while closed — pass
-  `upgradeImage` to `renderHeroProject`). Focus moves to the dialog, Tab is
-  trapped, Escape/Close restores focus to the clicked photo; open labels
-  re-render on `PFI18N.onChange`. Both `zh-HK` and `zh-CN` carry every
-  static/dynamic string including "Close" and "Project slider"; the four
-  profiles remain **representative illustrative copy with placeholder
-  programme durations** ("Representative project profile") pending client
-  confirmation — edit `HERO_PROJECTS` and both dictionaries together.
+  Top bar: `01 / 04` + category left; right = a **high-visibility orange
+  Close button** (`.hero__detail-close`: `--accent-btn` fill, dark
+  `--on-accent` text, visible translated label "Close" + X icon, 42 px tall,
+  subtle orange shadow). The 01–04 project slider rail was removed by client
+  request (do not reintroduce it). Bottom: orange service CTA
+  (`services.html#…`) + Next project. Layout: 0.78fr photo / 1.22fr content
+  desktop (content column scrolls if tall); ≤ 900 px stacks a banner crop
+  above a scrollable grid; ≤ 720 px hides category/rule; ≤ 600 px tightens
+  close; ≤ 340 px hides the status count so Close sits alone at the right;
+  ≤ 820 px-tall desktop compacts spacing. Content/Next re-render from
+  `HERO_PROJECTS` in `main.js` (`name`, `cat`, `alt`, `summary`, `time`,
+  `service`, `location`, `sector`, three `details`, `link`, `cta`, `pos`)
+  with a 320 ms ±32 px directional WAAPI slide; the photo shows the cached
+  hero responsive file then upgrades to the full original only once opened
+  (never preloaded while closed — pass `upgradeImage` to
+  `renderHeroProject`). Focus moves to the dialog, Tab is trapped,
+  Escape/Close restores focus to the clicked photo; open labels re-render on
+  `PFI18N.onChange`. Both `zh-HK` and `zh-CN` carry every static/dynamic
+  string including "Close"; the four profiles remain **representative
+  illustrative copy with placeholder programme durations** ("Representative
+  project profile") pending client confirmation — edit `HERO_PROJECTS` and
+  both dictionaries together.
   On the home page the order is Hero → Clients carousel ("Trusted
   by Hong Kong's construction leaders") → Our Services (`#services-title`)
   → Featured Projects → Other project references (`#record-title`, the project

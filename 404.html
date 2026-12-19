@@ -1668,7 +1668,6 @@ html[data-theme="dark"] .hero {
   --hd-glass: rgba(248, 247, 244, 0.74);
   --hd-line: rgba(19, 21, 24, 0.16);
   --hd-line-soft: rgba(19, 21, 24, 0.09);
-  --hd-track: rgba(19, 21, 24, 0.055);
   position: fixed;
   inset: 0;
   z-index: 200;
@@ -1688,7 +1687,6 @@ html[data-theme="dark"] .hero__detail {
   --hd-glass: rgba(12, 14, 17, 0.76);
   --hd-line: rgba(255, 255, 255, 0.17);
   --hd-line-soft: rgba(255, 255, 255, 0.09);
-  --hd-track: rgba(255, 255, 255, 0.07);
 }
 .hero__detail[hidden] {
   display: none;
@@ -1785,44 +1783,6 @@ html[data-theme="dark"] .hero__detail {
   align-items: center;
   gap: 12px;
 }
-/* 01–04 project slider: one rail with an orange thumb that glides to the
-   active number; the rail itself is draggable / swipeable between projects. */
-.hero__detail-slider {
-  --hd-slide: 0;
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  width: clamp(168px, 19vw, 248px);
-  height: 42px;
-  padding: 3px;
-  border: 1px solid var(--hd-line);
-  border-radius: 4px;
-  background: var(--hd-track);
-  cursor: grab;
-  touch-action: pan-y;
-  user-select: none;
-  -webkit-user-select: none;
-}
-.hero__detail-slider.is-dragging {
-  cursor: grabbing;
-}
-.hero__detail-slider-thumb {
-  position: absolute;
-  top: 3px;
-  bottom: 3px;
-  left: 3px;
-  width: calc((100% - 6px) / 4);
-  border-radius: 2px;
-  background: var(--accent-btn);
-  transform: translate3d(calc(var(--hd-slide) * 100%), 0, 0);
-  transition: transform 320ms var(--ease-out);
-  pointer-events: none;
-  will-change: transform;
-}
-.hero__detail-slider.is-dragging .hero__detail-slider-thumb {
-  transition: none;
-}
-.hero__detail-tab,
 .hero__detail-close {
   display: inline-flex;
   align-items: center;
@@ -1831,24 +1791,6 @@ html[data-theme="dark"] .hero__detail {
   font-family: var(--font-sans);
   transition: background-color 180ms var(--ease), color 180ms var(--ease),
     border-color 180ms var(--ease), transform 140ms var(--ease-out);
-}
-.hero__detail-tab {
-  position: relative;
-  z-index: 1;
-  height: 34px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--ink);
-  font-size: 11.5px;
-  font-weight: 650;
-  letter-spacing: 0.06em;
-  font-variant-numeric: tabular-nums;
-  cursor: pointer;
-}
-.hero__detail-tab[aria-pressed="true"] {
-  color: var(--on-accent);
-  font-weight: 800;
 }
 /* High-visibility Close: filled safety orange with dark text and label. */
 .hero__detail-close {
@@ -1867,32 +1809,21 @@ html[data-theme="dark"] .hero__detail {
 .hero__detail-close svg {
   flex: none;
 }
-.hero__detail-tab:active,
 .hero__detail-close:active {
   transform: scale(0.96);
 }
 @media (hover: hover) and (pointer: fine) {
-  .hero__detail-tab[aria-pressed="false"]:hover {
-    color: var(--accent-ink);
-  }
-  .hero__detail-slider:not(.is-dragging):hover .hero__detail-slider-thumb {
-    background: var(--accent-btn-h);
-  }
   .hero__detail-close:hover {
     background: var(--accent-btn-h);
     border-color: var(--accent-btn-h);
     color: var(--on-accent);
   }
 }
-.hero__detail-tab:focus-visible,
 .hero__detail-close:focus-visible,
 .hero__detail-next:focus-visible,
 .hero__detail-content:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 2px;
-}
-.hero__detail-tab:focus-visible {
-  outline-offset: -2px;
 }
 .hero__detail-close:focus-visible {
   outline-offset: 3px;
@@ -2210,9 +2141,6 @@ html[data-theme="dark"] .hero__detail {
   .hero__detail-controls {
     gap: 8px;
   }
-  .hero__detail-slider {
-    width: clamp(140px, 39vw, 176px);
-  }
   .hero__detail-close {
     height: 42px;
     padding: 0 12px 0 13px;
@@ -2292,9 +2220,6 @@ html[data-theme="dark"] .hero__detail {
     transform: none;
     transition: none;
   }
-  .hero__detail-slider-thumb {
-    transition: none;
-  }
 }
 .figcaption-rule {
   margin-top: 14px;
@@ -2334,8 +2259,8 @@ html[data-theme="dark"] .hero__detail {
    Static wrapped grid by default and under reduced motion / no JS (5×2 on
    wide screens, 4 per row on narrower desktops with the last pair centred,
    2 per row ≤ 980 px); once JS adds .is-active, the duplicated track scrolls
-   continuously and pauses on hover or off-screen. Logos stay greyscale until
-   hover. */
+   continuously and pauses on hover or off-screen. Logos stay in full colour;
+   hovering a logo scales it slightly. */
 .logo-carousel {
   --logo-cell-w: clamp(200px, 19vw, 260px);
   --logo-cell-h: 96px;
@@ -2367,9 +2292,7 @@ html[data-theme="dark"] .hero__detail {
   max-width: 92%;
   max-height: 54px;
   object-fit: contain;
-  filter: grayscale(1);
-  opacity: 0.62;
-  transition: transform 280ms var(--ease-out), filter 280ms var(--ease-out), opacity 280ms var(--ease-out);
+  transition: transform 280ms var(--ease-out);
 }
 .logo-carousel__cell img.logo--wide {
   max-width: 96%;
@@ -2387,8 +2310,6 @@ html[data-theme="dark"] .hero__detail {
     z-index: 2;
   }
   .logo-carousel__cell:hover img {
-    filter: grayscale(0);
-    opacity: 1;
     transform: scale(1.1);
   }
   .logo-carousel.is-active .logo-carousel__viewport:hover .logo-carousel__track {
@@ -4731,22 +4652,17 @@ html[data-theme="dark"] .hero__detail {
 }
 
 /* ---------- Dark theme: media, logos, cards ----------
-   Logos are dark artwork on transparent PNGs, so the dark theme lightens them
-   (client logos become light greyscale marks; partner logos keep their hues via
-   a 180° hue rotation after inversion). Brand mark and maps follow suit. */
+   Client logos keep their true brand colours on a light paper plate so they
+   stay legible against the near-black page; partner logos keep their hues
+   (SCAFOM-RUX's navy wordmark flips to white for legibility). Brand mark and
+   maps follow suit. */
 html[data-theme="dark"] .brand__mark {
   filter: invert(1);
 }
-html[data-theme="dark"] .logo-carousel__cell img {
-  filter: grayscale(1) invert(1);
-  opacity: 0.68;
-}
-@media (hover: hover) and (pointer: fine) {
-  html[data-theme="dark"] .logo-carousel__cell:hover img {
-    filter: grayscale(1) invert(1);
-    opacity: 1;
-    transform: scale(1.1);
-  }
+html[data-theme="dark"] .logo-carousel {
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: rgba(248, 247, 244, 0.94);
 }
 /* Wolffkran's logo is a red plate with white type, so it stays as-is on dark;
    SCAFOM-RUX's dark navy wordmark flips to clean white for legibility. */

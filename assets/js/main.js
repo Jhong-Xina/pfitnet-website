@@ -511,9 +511,6 @@
     var hdNext = $("[data-hd-next]", heroDetail);
     var hdNextLabel = $("[data-hd-next-label]", heroDetail);
     var hdNextName = $("[data-hd-next-name]", heroDetail);
-    var hdTabs = $$("[data-hd-tab]", heroDetail);
-    var hdSlider = $("[data-hd-slider]", heroDetail);
-    var hdThumb = $(".hero__detail-slider-thumb", heroDetail);
     var hdGrid = $("[data-hd-grid]", heroDetail);
     var hdContent = $("[data-hd-content]", heroDetail);
     var heroDetailOpen = false;
@@ -523,8 +520,6 @@
     var heroSettleTimer = null;
     var heroSwitchAnim = null;
     var heroImageToken = 0;
-    var heroSliderDrag = null;
-    var heroSuppressTabClick = false;
 
     var pad2 = function (n) { return (n < 10 ? "0" : "") + n; };
 
@@ -541,7 +536,6 @@
       var num = pad2(index + 1);
       hdNum.textContent = num;
       hdCat.textContent = tr(project.cat);
-      if (hdSlider) hdSlider.style.setProperty("--hd-slide", String(index));
       var sourceImg = $("img", heroShots[index]);
       if (sourceImg) {
         /* Show the hero's already-loaded responsive file at once, then swap
@@ -589,10 +583,6 @@
       hdNextLabel.textContent = tr("Next project");
       hdNextName.textContent = tr(next.name);
       hdNext.setAttribute("aria-label", tr("Next project: {name}", { name: tr(next.name) }));
-      hdTabs.forEach(function (tab, i) {
-        tab.setAttribute("aria-pressed", String(i === index));
-        tab.setAttribute("aria-label", tr("View project: {name}", { name: tr(HERO_PROJECTS[i].name) }));
-      });
       if (hdContent) hdContent.scrollTop = 0;
       if (hdGrid) hdGrid.scrollTop = 0;
     };
@@ -689,80 +679,6 @@
     hdNext.addEventListener("click", function () {
       switchHeroProject((heroProjectIndex + 1) % HERO_PROJECTS.length, 1);
     });
-    hdTabs.forEach(function (tab, i) {
-      tab.addEventListener("click", function () {
-        if (heroSuppressTabClick) { heroSuppressTabClick = false; return; }
-        if (i === heroProjectIndex) return;
-        switchHeroProject(i, i > heroProjectIndex ? 1 : -1);
-      });
-      tab.addEventListener("keydown", function (e) {
-        var next = null;
-        if (e.key === "ArrowRight" || e.key === "ArrowDown") next = Math.min(hdTabs.length - 1, heroProjectIndex + 1);
-        else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = Math.max(0, heroProjectIndex - 1);
-        else if (e.key === "Home") next = 0;
-        else if (e.key === "End") next = hdTabs.length - 1;
-        else return;
-        e.preventDefault();
-        if (next === heroProjectIndex) { hdTabs[next].focus(); return; }
-        var fromIndex = heroProjectIndex;
-        switchHeroProject(next, next > fromIndex ? 1 : -1);
-        hdTabs[next].focus();
-      });
-    });
-
-    /* Project slider: the active orange thumb glides between 01–04; the rail
-       can also be dragged or swiped and snaps to the nearest project. */
-    if (hdSlider && hdThumb && hdTabs.length > 1) {
-      var sliderDragEnd = function (e, cancelled) {
-        if (!heroSliderDrag || (e && e.pointerId !== heroSliderDrag.id)) return;
-        var drag = heroSliderDrag;
-        heroSliderDrag = null;
-        if (!drag.moved) return;
-        hdSlider.classList.remove("is-dragging");
-        drag.thumb.style.transform = "";
-        try { hdSlider.releasePointerCapture(drag.id); } catch (err) {}
-        heroSuppressTabClick = true;
-        window.setTimeout(function () { heroSuppressTabClick = false; }, 0);
-        if (cancelled) return;
-        var target = Math.round(drag.x / drag.segW);
-        target = Math.max(0, Math.min(hdTabs.length - 1, target));
-        if (target !== heroProjectIndex) {
-          switchHeroProject(target, target > heroProjectIndex ? 1 : -1);
-        }
-        if (hdTabs[target]) hdTabs[target].focus({ preventScroll: true });
-      };
-      hdSlider.addEventListener("pointerdown", function (e) {
-        if (e.pointerType === "mouse" && e.button !== 0) return;
-        var segW = hdThumb.getBoundingClientRect().width;
-        if (!segW) return;
-        heroSliderDrag = {
-          id: e.pointerId,
-          startX: e.clientX,
-          startIndex: heroProjectIndex,
-          segW: segW,
-          x: heroProjectIndex * segW,
-          thumb: hdThumb,
-          moved: false
-        };
-      });
-      hdSlider.addEventListener("pointermove", function (e) {
-        var drag = heroSliderDrag;
-        if (!drag || e.pointerId !== drag.id) return;
-        var dx = e.clientX - drag.startX;
-        if (!drag.moved && Math.abs(dx) > 4) {
-          drag.moved = true;
-          hdSlider.classList.add("is-dragging");
-          try { hdSlider.setPointerCapture(e.pointerId); } catch (err) {}
-        }
-        if (!drag.moved) return;
-        var maxX = (hdTabs.length - 1) * drag.segW;
-        drag.x = Math.max(0, Math.min(maxX, drag.startIndex * drag.segW + dx));
-        drag.thumb.style.transform = "translate3d(" + drag.x.toFixed(1) + "px, 0, 0)";
-        if (e.cancelable) e.preventDefault();
-      });
-      hdSlider.addEventListener("pointerup", function (e) { sliderDragEnd(e, false); });
-      hdSlider.addEventListener("pointercancel", function (e) { sliderDragEnd(e, true); });
-    }
     document.addEventListener("keydown", function (e) {
       if (!heroDetailOpen) return;
       if (e.key === "Escape") {
