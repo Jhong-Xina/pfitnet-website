@@ -2839,6 +2839,97 @@ html[data-theme="dark"] .hero__detail {
   margin-top: 22px;
 }
 
+/* Proof figures (About): four verifiable numbers under hairline rules. */
+.proof-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: clamp(20px, 3vw, 44px);
+  row-gap: 28px;
+  margin: 0;
+}
+.proof-stat {
+  border-top: 1px solid var(--ink);
+  padding-top: 18px;
+}
+.proof-stat dt {
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.proof-stat dd {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 14px 0 0;
+}
+.proof-stat dd strong {
+  font-size: clamp(2rem, 3.4vw, 2.9rem);
+  font-weight: 800;
+  font-stretch: 122%;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.proof-stat dd span {
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--body);
+}
+.proof-feature {
+  margin-top: clamp(44px, 5.4vw, 76px);
+}
+.proof-feature .feature__content h3 {
+  font-size: clamp(1.45rem, 2.3vw, 1.95rem);
+  line-height: 1.12;
+  letter-spacing: -0.028em;
+}
+.proof-feature .feature__content .link-arrow {
+  margin-top: 0;
+}
+.proof-feature .feature__content > p:last-child {
+  margin-top: 26px;
+}
+
+/* Company facts (About): legal name, addresses and languages to check. */
+.company-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(28px, 4.4vw, 72px);
+  margin: 0;
+}
+.company-fact {
+  padding-block: 18px 20px;
+  border-top: 1px solid var(--line-2);
+}
+.company-fact dt {
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.company-fact dd {
+  margin: 9px 0 0;
+  font-size: 16.5px;
+  line-height: 1.55;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.company-fact dd a {
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.company-fact dd a:hover {
+  text-decoration-thickness: 2px;
+}
+
 /* ---------- Featured projects (home) ---------- */
 .proj {
   --proj-bleed: var(--gutter);
@@ -3018,7 +3109,8 @@ html[data-theme="dark"] .hero__detail {
 .cta-band__quote {
   grid-column: 1 / 8;
 }
-.cta-band__quote blockquote {
+.cta-band__quote blockquote,
+.cta-band__lead {
   font-size: clamp(1.55rem, 2.9vw, 2.55rem);
   font-weight: 500;
   font-stretch: 104%;
@@ -3028,7 +3120,8 @@ html[data-theme="dark"] .hero__detail {
   max-width: 24ch;
   text-wrap: balance;
 }
-.cta-band__quote blockquote::before {
+.cta-band__quote blockquote::before,
+.cta-band__lead::before {
   content: "";
   display: block;
   width: 44px;
@@ -3036,14 +3129,17 @@ html[data-theme="dark"] .hero__detail {
   background: var(--accent);
   margin-bottom: 26px;
 }
-.cta-band__quote cite {
+.cta-band__quote cite,
+.cta-band__role {
   display: block;
   margin-top: 20px;
   font-family: var(--font-sans);
   font-style: normal;
   font-size: 14px;
+  line-height: 1.55;
   color: var(--muted);
   letter-spacing: 0;
+  max-width: 36ch;
 }
 .cta-band__action {
   grid-column: 8 / 13;
@@ -3244,6 +3340,44 @@ html[data-theme="dark"] .hero__detail {
 .page-head__meta strong {
   color: var(--ink);
   font-weight: 600;
+}
+
+/* ---------- Partnership page ----------
+   Dedicated sole-agency page for Wolffkran: partner mark inside the feature
+   copy (tag + official logo above the statement) and a 4:5 portrait frame
+   for the Parisian Macao photo. The proof band reuses .agency-band. */
+.partner-mark {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+.partner-mark__tag {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+}
+.partner-mark img {
+  width: auto;
+  height: auto;
+  max-width: min(100%, 320px);
+  max-height: 56px;
+  object-fit: contain;
+}
+.partner-feature .feature__media .frame {
+  aspect-ratio: 4 / 5;
+  max-width: 560px;
+}
+.agency-band__copy h2 {
+  margin-top: 16px;
+}
+.agency-band__copy .link-arrow {
+  margin-top: 26px;
 }
 
 /* ---------- Services page: tab sidebar + content ---------- */
@@ -4888,6 +5022,9 @@ html[data-theme="dark"] .pull-note {
   .team-photo__note {
     grid-column: 1 / 13;
   }
+  .proof-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 
   .cta-band__quote,
   .cta-band__action {
@@ -4984,6 +5121,9 @@ html[data-theme="dark"] .pull-note {
     grid-template-columns: 1fr;
     row-gap: 28px;
   }
+  .company-facts {
+    grid-template-columns: 1fr;
+  }
   .maps-grid {
     grid-template-columns: 1fr;
   }
@@ -5052,6 +5192,10 @@ html[data-theme="dark"] .pull-note {
 @media (max-width: 560px) {
   .btn-row .btn {
     flex: 1 1 auto;
+  }
+  .proof-stats {
+    grid-template-columns: 1fr;
+    row-gap: 22px;
   }
   .footer-grid {
     grid-template-columns: 1fr;
@@ -5202,7 +5346,7 @@ html[data-theme="dark"] .pull-note {
         "@id": "https://www.pfitnet.com/#organization"
       },
       "inLanguage": "en-HK",
-      "dateModified": "2026-12-18",
+      "dateModified": "2026-12-19",
       "primaryImageOfPage": {
         "@type": "ImageObject",
         "url": "https://www.pfitnet.com/assets/img/central-kowloon-bypass-gantry.jpg"
@@ -5299,6 +5443,7 @@ html[data-theme="dark"] .pull-note {
           <a class="nav-menu__foot" href="services.html#cranes-on-sale"><span>Cranes on sale</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
       </div>
+      <a class="site-nav__link" href="partnership.html" data-nav="partnership">Partnership</a>
       <a class="site-nav__link" href="projects.html" data-nav="projects">Projects</a>
       <a class="site-nav__link" href="contact.html" data-nav="contact">Contact</a>
     </nav>
@@ -5345,8 +5490,9 @@ html[data-theme="dark"] .pull-note {
               <li><a href="services.html#custom-works">Custom works</a></li>
             </ul>
           </li>
-          <li><a href="projects.html"><span class="mobile-nav__label">Projects</span><span class="mobile-nav__num" aria-hidden="true">04</span><svg class="mobile-nav__arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-          <li><a href="contact.html"><span class="mobile-nav__label">Contact</span><span class="mobile-nav__num" aria-hidden="true">05</span><svg class="mobile-nav__arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li><a href="partnership.html"><span class="mobile-nav__label">Partnership</span><span class="mobile-nav__num" aria-hidden="true">04</span><svg class="mobile-nav__arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li><a href="projects.html"><span class="mobile-nav__label">Projects</span><span class="mobile-nav__num" aria-hidden="true">05</span><svg class="mobile-nav__arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li><a href="contact.html"><span class="mobile-nav__label">Contact</span><span class="mobile-nav__num" aria-hidden="true">06</span><svg class="mobile-nav__arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
         </ul>
       </nav>
       <aside class="mobile-nav__feature" aria-hidden="true">
@@ -5387,71 +5533,91 @@ html[data-theme="dark"] .pull-note {
 
 <main id="main">
 
-  <!-- ============ PAGE HEAD ============ -->
+  <!-- ============ PAGE HEAD: WHAT WE DO, FOR WHOM, WHERE ============ -->
   <section class="page-head" aria-labelledby="page-title">
     <div class="container">
       <nav class="crumbs" aria-label="Breadcrumb">
         <a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">About us</span>
       </nav>
       <div class="page-head__grid">
-        <h1 id="page-title">Two decades of scaffolding and cranes in Hong Kong.</h1>
-        <p class="page-head__meta"><strong>Established</strong> 2004<br><strong>Based</strong> Causeway Bay, Hong Kong<br><strong>Yard</strong> Shek Kong, New Territories</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ OUR STORY ============ -->
-  <section class="section" aria-labelledby="story-title">
-    <div class="container">
-      <div class="section-head">
-        <p class="section-head__aside">Our story</p>
-        <div class="section-head__main">
-          <h2 id="story-title">Quick and safe action, since 2004.</h2>
-        </div>
-      </div>
-      <div class="feature feature--reverse">
-        <div class="feature__content body-copy">
-          <p>Proficiency (HK) Limited was first established in 2004, with most of our operations in Hong Kong. We have provided scaffolding and crane services for over 20 years — and as the market has changed, we have added the sale of AI construction products and site safety consultations.</p>
-          <p>Our team of trained professionals has worked in the industry alongside its growth. We are known for affordable scaffolding solutions and crane sales, without ever compromising on the quality of our work.</p>
-          <p>We believe in quick and safe action, and we work to give every enquiry the best outcome we can offer. Quotations and detailed scaffolding method statements are provided within 24 hours of enquiry, for both small and large-scale projects.</p>
-          <p style="margin-top: 28px;"><a class="link-arrow" href="services.html">See what we do
-            <svg class="icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a></p>
-        </div>
-        <figure class="feature__media reveal">
-          <div class="frame">
-            <img src="assets/img/central-kowloon-bypass-gantry.jpg" alt="Yellow gantry crane and blue lifting platform at work inside a tunnel on the Central Kowloon Bypass project" width="1280" height="1078" loading="lazy" decoding="async" srcset="assets/img/central-kowloon-bypass-gantry-480w.jpg 480w, assets/img/central-kowloon-bypass-gantry-800w.jpg 800w, assets/img/central-kowloon-bypass-gantry-1200w.jpg 1200w, assets/img/central-kowloon-bypass-gantry.jpg 1280w" sizes="(max-width: 980px) 92vw, 48vw">
-          </div>
-          <figcaption class="figcaption-rule">Gantry crane used in the construction of the Central Kowloon Bypass.</figcaption>
-        </figure>
+        <h1 id="page-title">Scaffolding and tower cranes for Hong Kong's builders.</h1>
+        <p class="lede page-head__lede">Proficiency (HK) Limited supplies, rents and designs metal scaffolding, sells and rents tower cranes, and provides AI construction equipment and site consultations to contractors and developers across Hong Kong. Established in 2004, we are the sole Hong Kong agent for German scaffolding manufacturer SCAFOM-RUX and the only Hong Kong agent for German-Swiss crane maker Wolffkran.</p>
+        <p class="page-head__meta"><strong>Established</strong> 2004<br><strong>Office</strong> Causeway Bay, Hong Kong<br><strong>Yard</strong> Shek Kong, New Territories</p>
       </div>
     </div>
   </section>
 
   <!-- ============ HOW WE WORK ============ -->
-  <section class="section section--surface" aria-labelledby="approach-title">
+  <section class="section" aria-labelledby="approach-title">
     <div class="container">
       <div class="section-head">
         <p class="section-head__aside">How we work</p>
         <div class="section-head__main">
-          <h2 id="approach-title">Three commitments, on every job.</h2>
+          <h2 id="approach-title">Three commitments, from enquiry to dismantle.</h2>
         </div>
       </div>
       <div class="process-grid process-grid--3">
         <div class="step">
           <div class="step__num" aria-hidden="true">01</div>
-          <h3>Quick and safe action</h3>
-          <p>Safety leads every decision, from the first method statement to the final dismantle. We move quickly — and we move safely.</p>
+          <h3>A quotation within 24 hours</h3>
+          <p>Send a drawing, a site description or a photo. We reply with a priced quotation and a detailed scaffolding method statement within 24 hours — for a single platform or a full façade.</p>
         </div>
         <div class="step">
           <div class="step__num" aria-hidden="true">02</div>
-          <h3>Quality without the premium</h3>
-          <p>Affordable scaffolding solutions and crane sales, without compromising on the quality of work we deliver on site.</p>
+          <h3>Safety planned into every job</h3>
+          <p>Every quotation includes a method statement, so safety measures are priced and planned before work starts — not added on site.</p>
         </div>
         <div class="step">
           <div class="step__num" aria-hidden="true">03</div>
-          <h3>Clear, fast answers</h3>
-          <p>Quotations and detailed scaffolding method statements within 24 hours of your enquiry — whatever the scale of the project.</p>
+          <h3>A direct line to the people in charge</h3>
+          <p>You deal directly with the people running your job — Richard for quotations, Harry for drawings and John at our Shek Kong yard.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROOF: NUMBERS, WORK, CLIENTS ============ -->
+  <section class="section" id="proof" aria-labelledby="proof-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-head__aside">Proof</p>
+        <div class="section-head__main">
+          <h2 id="proof-title">Twenty years of work you can check.</h2>
+          <p class="lede">Figures, projects and client names that a buyer can verify before getting in touch.</p>
+        </div>
+      </div>
+      <dl class="proof-stats">
+        <div class="proof-stat">
+          <dt>Exclusive agencies</dt>
+          <dd><strong>2</strong><span>SCAFOM-RUX and Wolffkran</span></dd>
+        </div>
+        <div class="proof-stat">
+          <dt>Experience</dt>
+          <dd><strong>20+ years</strong><span>in scaffolding and cranes</span></dd>
+        </div>
+        <div class="proof-stat">
+          <dt>Quotation turnaround</dt>
+          <dd><strong>24 hr</strong><span>quotation and method statement</span></dd>
+        </div>
+        <div class="proof-stat">
+          <dt>Kai Tak Sports Park</dt>
+          <dd><strong>~200 t</strong><span>of scaffolding material supplied</span></dd>
+        </div>
+      </dl>
+      <div class="feature proof-feature">
+        <figure class="feature__media">
+          <div class="frame">
+            <img src="assets/img/central-kowloon-bypass-gantry.jpg" alt="Yellow gantry crane and blue lifting platform at work inside a tunnel on the Central Kowloon Bypass project" width="1280" height="1078" loading="lazy" decoding="async" srcset="assets/img/central-kowloon-bypass-gantry-480w.jpg 480w, assets/img/central-kowloon-bypass-gantry-800w.jpg 800w, assets/img/central-kowloon-bypass-gantry-1200w.jpg 1200w, assets/img/central-kowloon-bypass-gantry.jpg 1280w" sizes="(max-width: 980px) 92vw, 48vw">
+          </div>
+          <figcaption class="figcaption-rule">Gantry crane used in the construction of the Central Kowloon Bypass.</figcaption>
+        </figure>
+        <div class="feature__content body-copy">
+          <h3>Selected projects and clients</h3>
+          <p>Our scaffolding and cranes have supported major builds across Hong Kong and Macau, including Kai Tak Sports Park, the Central Kowloon Bypass, the City of Dreams and The Parisian Macao.</p>
+          <p>Clients have included Leighton, Build King, Dragages Hong Kong, Hip Hing, Sun Hung Kai Properties, CRBC and CLP Power.</p>
+          <p><a class="link-arrow" href="projects.html">See past projects
+            <svg class="icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a></p>
         </div>
       </div>
     </div>
@@ -5463,7 +5629,7 @@ html[data-theme="dark"] .pull-note {
       <div class="section-head">
         <p class="section-head__aside">Our agencies</p>
         <div class="section-head__main">
-          <h2 id="partners-title">Representing the best in the industry.</h2>
+          <h2 id="partners-title">Sole Hong Kong agent for SCAFOM-RUX and Wolffkran.</h2>
         </div>
       </div>
       <div class="agency-list">
@@ -5507,13 +5673,14 @@ html[data-theme="dark"] .pull-note {
     </div>
   </section>
 
-  <!-- ============ LEADERSHIP ============ -->
+  <!-- ============ PEOPLE ============ -->
   <section class="section" aria-labelledby="leaders-title">
     <div class="container">
       <div class="section-head">
-        <p class="section-head__aside">Leadership</p>
+        <p class="section-head__aside">People</p>
         <div class="section-head__main">
-          <h2 id="leaders-title">Meet our main experts.</h2>
+          <h2 id="leaders-title">The people you will work with.</h2>
+          <p class="lede">A senior team with experience across construction, drafting and yard operations — and the people who answer your calls.</p>
         </div>
       </div>
       <div class="leaders">
@@ -5522,21 +5689,21 @@ html[data-theme="dark"] .pull-note {
             <h3>Richard Kwan</h3>
             <p>Chief Executive Officer</p>
           </div>
-          <p class="leader__bio">Having served in the construction industry for over 50 years, Richard leads Proficiency with expertise, vision and integrity. He is the first point of contact for quotations and new enquiries.</p>
+          <p class="leader__bio">Richard has served in the construction industry for over 50 years. He leads Proficiency and is the first point of contact for quotations and new enquiries.</p>
         </article>
         <article class="leader">
           <div class="leader__name">
             <h3>Harry Kwan</h3>
             <p>Head Draftsman</p>
           </div>
-          <p class="leader__bio">Originally trained in architecture, Harry brings a designer's perspective to our team — and the insight that keeps pushing us to new heights. He leads our drawing office and handles WhatsApp enquiries.</p>
+          <p class="leader__bio">Originally trained in architecture, Harry leads our drawing office and handles WhatsApp enquiries.</p>
         </article>
         <article class="leader">
           <div class="leader__name">
             <h3>John Ho</h3>
             <p>Yard Manager</p>
           </div>
-          <p class="leader__bio">John has seen every high and low of the company and has always stayed by our side, making sure all work is managed properly and with care from our Shek Kong yard.</p>
+          <p class="leader__bio">John manages all work from our Shek Kong yard, making sure every job is handled properly and with care.</p>
         </article>
       </div>
       <div class="team-photo">
@@ -5549,23 +5716,56 @@ html[data-theme="dark"] .pull-note {
         <div class="team-photo__note">
           <p class="section-head__aside">On site</p>
           <h3>Briefed before every lift.</h3>
-          <p>Site briefings come first: our crews, supervisors and clients align on method and safety before every lift and every erection.</p>
-          <ul class="fact-list">
-            <li>Method statement with every quotation</li>
-            <li>Quick and safe action on every job</li>
-            <li>One direct line to the people running the work</li>
-          </ul>
+          <p>Safety briefings come first on site: our crews, supervisors and clients agree the method and the safety measures before any work starts.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ CTA ============ -->
+  <!-- ============ COMPANY FACTS ============ -->
+  <section class="section" id="company-facts" aria-labelledby="facts-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-head__aside">Company facts</p>
+        <div class="section-head__main">
+          <h2 id="facts-title">Company details, in one place.</h2>
+        </div>
+      </div>
+      <dl class="company-facts">
+        <div class="company-fact">
+          <dt>Legal name</dt>
+          <dd>Proficiency (HK) Limited</dd>
+        </div>
+        <div class="company-fact">
+          <dt>Established</dt>
+          <dd>2004, Hong Kong</dd>
+        </div>
+        <div class="company-fact">
+          <dt>Office</dt>
+          <dd>Unit B, 17/F, Seabright Plaza,<br>9–23 Shell Street, Causeway Bay,<br>Hong Kong Island, Hong Kong</dd>
+        </div>
+        <div class="company-fact">
+          <dt>Yard</dt>
+          <dd>No. 3 Kam Tin Road, Shek Kong, New Territories, Hong Kong</dd>
+        </div>
+        <div class="company-fact">
+          <dt>Contact</dt>
+          <dd><a href="tel:+85226606547">+852 2660 6547</a> · <a href="mailto:rk123@pfitnet.com">rk123@pfitnet.com</a></dd>
+        </div>
+        <div class="company-fact">
+          <dt>Website languages</dt>
+          <dd>English · 繁體中文 · 简体中文</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============ NEXT STEP ============ -->
   <section class="cta-band" aria-labelledby="cta-title">
     <div class="container cta-band__grid">
       <div class="cta-band__quote">
-        <blockquote>We aim to provide the best construction support, tailor-fitted to your enquiries — whilst keeping costs in control.</blockquote>
-        <cite>Proficiency (HK) Limited</cite>
+        <p class="cta-band__lead">Talk to Richard Kwan.</p>
+        <p class="cta-band__role">Chief Executive Officer · First point of contact for quotations and new enquiries</p>
       </div>
       <div class="cta-band__action">
         <h2 id="cta-title">Have a site, a drawing or a deadline?</h2>
@@ -5617,6 +5817,7 @@ html[data-theme="dark"] .pull-note {
         <h2>Company</h2>
         <ul>
           <li><a href="about.html">About us</a></li>
+          <li><a href="partnership.html">Partnership</a></li>
           <li><a href="projects.html">Past projects</a></li>
           <li><a href="contact.html">Contact us</a></li>
         </ul>

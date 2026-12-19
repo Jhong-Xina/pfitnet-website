@@ -345,7 +345,7 @@
   auto; margin: 0`), boxes stay framed inside the container, and the 36 px
   gap applies.
 - Navigation: fixed **top navigation bar** (`header.site-header`) with Home,
-  About, Services (dropdown), Projects, Contact, a **light/dark toggle**
+  About, Services (dropdown), Partnership, Projects, Contact, a **light/dark toggle**
   (`[data-theme-toggle]`) and a **language switcher** (`[data-lang-switch]`:
   English · 繁體中文 · 简体中文) — the old "Request a quote" header CTA was
   replaced by these controls; scroll down 30 px tucks it up slowly (0.8 s,

@@ -21,7 +21,7 @@ import xml.etree.ElementTree as ET
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://www.pfitnet.com/"
 ORG_ID = BASE + "#organization"
-INDEXABLE = ["index.html", "about.html", "services.html", "projects.html", "contact.html"]
+INDEXABLE = ["index.html", "about.html", "services.html", "projects.html", "partnership.html", "contact.html"]
 NOINDEX = ["terms.html", "legal.html", "404.html"]
 ALL_PAGES = INDEXABLE + NOINDEX
 # every HTML page in the repo root must be in one of the lists above

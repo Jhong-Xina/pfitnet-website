@@ -32,6 +32,11 @@
   status = 301
 
 [[redirects]]
+  from = "/partnership"
+  to = "/partnership.html"
+  status = 301
+
+[[redirects]]
   from = "/projects"
   to = "/projects.html"
   status = 301

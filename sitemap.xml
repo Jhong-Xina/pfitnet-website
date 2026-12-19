@@ -142,7 +142,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://www.pfitnet.com/partnership.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image>
+      <image:loc>https://www.pfitnet.com/assets/img/parisian-macau-wolffkran.jpg</image:loc>
+      <image:title>Red and white Wolffkran tower crane beside a high-rise building under construction at The Parisian Macao</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.pfitnet.com/contact.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
   </url>
 </urlset>
