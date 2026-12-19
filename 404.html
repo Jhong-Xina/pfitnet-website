@@ -2831,7 +2831,9 @@ html[data-theme="dark"] .hero__detail {
   position: relative;
   margin: 0;
   padding: clamp(14px, 1.5vw, 22px);
-  background: var(--accent);
+  background: var(--surface);
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+  border: 1px solid var(--line);
   border-radius: 6px;
 }
 .proj--left .proj__box {
@@ -2844,7 +2846,7 @@ html[data-theme="dark"] .hero__detail {
 .proj__frame {
   overflow: hidden;
   aspect-ratio: 16 / 10;
-  background: rgba(255, 255, 255, 0.25);
+  background: var(--surface-2);
 }
 .proj__frame img {
   width: 100%;
@@ -2944,11 +2946,13 @@ html[data-theme="dark"] .hero__detail {
   .proj--left .proj__box {
     margin-left: calc(-1 * var(--proj-bleed));
     padding-left: 0;
+    border-left-width: 0;
     border-radius: 0 6px 6px 0;
   }
   .proj--right .proj__box {
     margin-right: calc(-1 * var(--proj-bleed));
     padding-right: 0;
+    border-right-width: 0;
     border-radius: 6px 0 0 6px;
   }
 }
