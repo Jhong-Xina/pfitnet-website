@@ -231,11 +231,21 @@
   **Hero photo dossier (`#hero-detail`):** clicking any of the four photo
   links (`data-hero-project="0…3"`; `href` kept as the no-JS fallback to
   `services.html#scaffolding` / `#cranes`) is intercepted by `main.js` and
-  opens an in-hero frosted dialog instead of navigating. The sheet starts as
-  the clicked photo's exact rectangle (CSS vars `--hd-clip-*` measured while
-  the panel is still `hidden`, then flushed with
-  `getComputedStyle(...).clipPath` before `.is-open`) and expands via
-  `clip-path: inset(...)` → `inset(0)` over 560 ms `--ease-out`; its inner
+  opens a fixed frosted dialog sheet (DOM lives inside `.hero`; fixed escapes
+  the hero's `overflow: hidden`) instead of navigating. It is an **inset
+  floating sheet, never full-screen**: `position: fixed; top: calc(var(--header-h)
+  + 1px + var(--hd-gap-top))` (so it always clears the fixed navbar, even when
+  the page is scrolled before opening), `left/right: var(--hd-gap-x)`,
+  `bottom: var(--hd-gap-bottom)`, `max-width: 1440px; margin-inline: auto`,
+  `border-radius: 8px`, 1px `--hd-line` border, subtle shadow,
+  `z-index: 100` (below header 120 / mobile nav 110). Gaps:
+  `--hd-gap-x: clamp(12px, 3.4vw, 52px)`, `--hd-gap-top: clamp(12px, 1.8vw, 24px)`,
+  `--hd-gap-bottom: clamp(12px, 2.2vw, 32px)`.
+  The sheet starts as the clicked photo's exact rectangle (CSS vars
+  `--hd-clip-*` measured against the visible panel box after `hidden = false`,
+  clamped to the panel, then flushed with `getComputedStyle(...).clipPath`
+  before `.is-open`) and expands via `clip-path: inset(... round 8px)` →
+  `inset(0 0 0 0 round 8px)` over 560 ms `--ease-out`; its inner
   content fades in from +150 ms (280 ms) with a 10 px rise from +120 ms.
   After the clip transition finishes it gets `.is-settled` (`clip-path: none`)
   so `backdrop-filter: blur(30px) saturate(1.35)` sits on an unclipped layer.
@@ -243,7 +253,7 @@
   with an opaque fallback if backdrop-filter is unsupported. Closing removes
   `.is-settled` / `.is-open`, shrinks back to the source photo over 300 ms
   and sets `hidden` 320 ms later; reduced motion disables the clip/motion and
-  shows/hides instantly. Layout inside `.hero` (navbar stays usable): 0.78fr
+  shows/hides instantly. Layout inside the sheet (navbar stays usable): 0.78fr
   photo / 1.22fr content on desktop, content column scrolls if tall; ≤ 900 px
   stacks a banner crop above a scrollable grid; ≤ 600 px tightens controls;
   short desktop viewports (≤ 820 px tall) compact type/spacing. Top bar:
@@ -252,7 +262,9 @@
   from the `HERO_PROJECTS` array in `main.js` (`name`, `cat`, `alt`,
   `summary`, `time`, `service`, `location`, `sector`, three `details`,
   `link`, `cta`, `pos`) with a 280 ms directional WAAPI slide; the photo
-  shows the cached hero responsive file then upgrades to the full original.
+  shows the cached hero responsive file then upgrades to the full original
+  only once the sheet is being opened (never preloaded while closed — pass
+  `upgradeImage` to `renderHeroProject`).
   Focus moves to the dialog, Tab is trapped, Escape/close restores focus to
   the clicked photo; `body.no-scroll` while open; open labels re-render on
   `PFI18N.onChange`. Every static and dynamic string exists in `zh-HK` and
@@ -326,6 +338,17 @@
   shows brand + hamburger menu with Services sub-links and `[data-theme-toggle]`
   / `[data-lang-option]` controls in `.mobile-controls`. Duplicated in every
   HTML file; keep desktop nav, mobile nav and `aria-current="page"` in sync.
+- **Fixed navbar offset (mandatory reminder):** the navbar is `position:
+  fixed` and occupies `var(--header-h)` (76 px desktop, 66 px ≤ 980 px) plus
+  its 1 px bottom hairline. Page content is offset by `body { padding-top:
+  var(--header-h) }`, but **every fixed/absolute overlay, dialog, floating
+  sheet, drawer, sub-tab bar or sticky/fixed sub-navigation must itself
+  compensate for the navbar space** — use `top: calc(var(--header-h) + 1px +
+  <gap>)`, never `top: 0` / `inset: 0`, and keep `z-index` below the header
+  (120) and mobile nav (110) so its top bar and controls never clip into or
+  slide under the navbar at any scroll position. Project/detail views are
+  inset sheets with visible gutters, not edge-to-edge full-screen pages.
+  Re-check both desktop and mobile header heights after layout changes.
 - Theme & localisation: inline head script sets `html[data-theme]` (stored
   `pf-theme`, defaulting to light) and `html[data-lang]` (stored
   `pf-lang`) before first paint; `assets/js/i18n.js` (loaded before `main.js`)
