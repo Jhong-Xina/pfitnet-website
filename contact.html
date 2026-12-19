@@ -1565,7 +1565,7 @@ html[data-theme="dark"] .hero {
   }
   html.hero-intro .hero__intro-word {
     display: block;
-    width: min(82.2vw, 78rem);
+    width: min(75vw, 72rem);
     max-width: 100%;
     height: auto;
     overflow: visible;
@@ -1678,25 +1678,40 @@ html[data-theme="dark"] .hero {
    Clicking any of the four hero photos expands a frosted glass sheet out of
    that photo's rectangle (clip-path inset driven by --hd-clip-*), then reveals
    the photo and its structured project brief as one support fade. Tabs switch
-   between the four projects; Next cycles forward. The panel lives inside the
-   hero below the fixed header, so the navbar and its controls stay put.
+   between the four projects; Next cycles forward.
+   The sheet is fixed and inset from every viewport edge BELOW the fixed
+   navbar (--header-h + its 1px hairline + --hd-gap-top), never edge-to-edge
+   full-screen and never tucked under the navbar when the page is scrolled.
+   z-index stays below the header (120) and mobile nav (110).
    Hover/transform motion is off under reduced motion and without backdrop
    support the sheet falls back to an opaque paper tint. */
 .hero__detail {
   --hd-glass: rgba(248, 247, 244, 0.70);
   --hd-line: rgba(19, 21, 24, 0.16);
   --hd-line-soft: rgba(19, 21, 24, 0.09);
-  position: absolute;
-  inset: 0;
-  z-index: 8;
+  --hd-radius: 8px;
+  --hd-gap-x: clamp(12px, 3.4vw, 52px);
+  --hd-gap-top: clamp(12px, 1.8vw, 24px);
+  --hd-gap-bottom: clamp(12px, 2.2vw, 32px);
+  position: fixed;
+  top: calc(var(--header-h) + 1px + var(--hd-gap-top));
+  right: var(--hd-gap-x);
+  bottom: var(--hd-gap-bottom);
+  left: var(--hd-gap-x);
+  z-index: 100;
+  max-width: 1440px;
+  margin-inline: auto;
   display: flex;
   padding: clamp(24px, 2.8vw, 38px);
+  border: 1px solid var(--hd-line);
+  border-radius: var(--hd-radius);
   background: var(--hd-glass);
   -webkit-backdrop-filter: blur(30px) saturate(1.35);
   backdrop-filter: blur(30px) saturate(1.35);
+  box-shadow: 0 28px 64px -32px rgba(19, 21, 24, 0.32);
   color: var(--ink);
   overflow: hidden;
-  clip-path: inset(var(--hd-clip-top, 0px) var(--hd-clip-right, 0px) var(--hd-clip-bottom, 0px) var(--hd-clip-left, 0px));
+  clip-path: inset(var(--hd-clip-top, 0px) var(--hd-clip-right, 0px) var(--hd-clip-bottom, 0px) var(--hd-clip-left, 0px) round var(--hd-radius));
   visibility: hidden;
   pointer-events: none;
   transition: clip-path 300ms var(--ease-out), visibility 0s linear 300ms;
@@ -1705,6 +1720,7 @@ html[data-theme="dark"] .hero__detail {
   --hd-glass: rgba(12, 14, 17, 0.72);
   --hd-line: rgba(255, 255, 255, 0.17);
   --hd-line-soft: rgba(255, 255, 255, 0.09);
+  box-shadow: 0 28px 64px -28px rgba(0, 0, 0, 0.62);
 }
 .hero__detail[hidden] {
   display: none;
@@ -1715,8 +1731,13 @@ html[data-theme="dark"] .hero__detail {
 .hero__detail.is-open {
   visibility: visible;
   pointer-events: auto;
-  clip-path: inset(0 0 0 0);
+  clip-path: inset(0 0 0 0 round var(--hd-radius));
   transition: clip-path 560ms var(--ease-out), visibility 0s linear 0s;
+}
+/* Once the reveal finishes the clip is retired so the backdrop blur sits on
+   an unclipped layer (Safari blends backdrop-filter more reliably this way). */
+.hero__detail.is-open.is-settled {
+  clip-path: none;
 }
 @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
   .hero__detail {

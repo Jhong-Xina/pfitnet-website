@@ -518,7 +518,9 @@
     var heroProjectIndex = 0;
     var heroReturnFocus = null;
     var heroCloseTimer = null;
+    var heroSettleTimer = null;
     var heroSwitchAnim = null;
+    var heroImageToken = 0;
 
     var pad2 = function (n) { return (n < 10 ? "0" : "") + n; };
 
@@ -537,8 +539,26 @@
       hdCat.textContent = tr(project.cat);
       var sourceImg = $("img", heroShots[index]);
       if (sourceImg) {
+        /* Show the hero's already-loaded responsive file at once, then swap
+           in the full-resolution original when it arrives. */
         var fullSrc = sourceImg.getAttribute("src") || sourceImg.currentSrc || sourceImg.src;
-        if (hdImg.getAttribute("src") !== fullSrc) hdImg.setAttribute("src", fullSrc);
+        var quickSrc = sourceImg.currentSrc || fullSrc;
+        var fullAbs = new URL(fullSrc, document.baseURI).href;
+        var quickAbs = new URL(quickSrc, document.baseURI).href;
+        var currentAttr = hdImg.getAttribute("src");
+        var currentAbs = currentAttr ? new URL(currentAttr, document.baseURI).href : "";
+        if (currentAbs !== fullAbs) {
+          heroImageToken += 1;
+          var imageToken = heroImageToken;
+          if (currentAbs !== quickAbs) hdImg.setAttribute("src", quickSrc);
+          if (!heroDetail.hidden && quickAbs !== fullAbs) {
+            var upgrade = new Image();
+            upgrade.onload = function () {
+              if (imageToken === heroImageToken && heroProjectIndex === index) hdImg.src = fullAbs;
+            };
+            upgrade.src = fullAbs;
+          }
+        }
         hdImg.removeAttribute("srcset");
         hdImg.removeAttribute("sizes");
         if (sourceImg.getAttribute("width")) hdImg.setAttribute("width", sourceImg.getAttribute("width"));
@@ -572,15 +592,22 @@
       if (hdGrid) hdGrid.scrollTop = 0;
     };
 
-    /* Start the frosted sheet as the exact rectangle of the clicked photo. */
+    /* Start the frosted sheet as the exact rectangle of the clicked photo,
+       measured against the fixed, inset panel box (it sits below the navbar
+       and never spans the full viewport). */
     var heroClipFrom = function (shot) {
       if (!shot) return;
-      var hr = hero.getBoundingClientRect();
+      var hr = heroDetail.getBoundingClientRect();
       var sr = shot.getBoundingClientRect();
-      heroDetail.style.setProperty("--hd-clip-top", Math.max(0, sr.top - hr.top).toFixed(1) + "px");
-      heroDetail.style.setProperty("--hd-clip-right", Math.max(0, hr.right - sr.right).toFixed(1) + "px");
-      heroDetail.style.setProperty("--hd-clip-bottom", Math.max(0, hr.bottom - sr.bottom).toFixed(1) + "px");
-      heroDetail.style.setProperty("--hd-clip-left", Math.max(0, sr.left - hr.left).toFixed(1) + "px");
+      var clamp = function (v, min, max) { return Math.min(max, Math.max(min, v)); };
+      var top = clamp(sr.top - hr.top, 0, hr.height);
+      var left = clamp(sr.left - hr.left, 0, hr.width);
+      var right = clamp(sr.right - hr.left, 0, hr.width);
+      var bottom = clamp(sr.bottom - hr.top, 0, hr.height);
+      heroDetail.style.setProperty("--hd-clip-top", top.toFixed(1) + "px");
+      heroDetail.style.setProperty("--hd-clip-right", (hr.width - right).toFixed(1) + "px");
+      heroDetail.style.setProperty("--hd-clip-bottom", (hr.height - bottom).toFixed(1) + "px");
+      heroDetail.style.setProperty("--hd-clip-left", left.toFixed(1) + "px");
     };
 
     var openHeroProject = function (index, shot) {
@@ -589,19 +616,38 @@
       window.clearTimeout(heroCloseTimer);
       heroReturnFocus = target;
       document.body.classList.add("no-scroll");
-      heroDetail.hidden = false;
       renderHeroProject(index);
+      heroDetail.hidden = false;
+      /* Measure and seed the starting clip rect while the panel is laid out
+         (visible to layout, still without .is-open), so the first style it
+         transitions from is the photo's exact rectangle. */
       if (!reduceMotion) heroClipFrom(target);
-      /* Flush the starting clip rect so adding .is-open transitions from it. */
+      /* Flush that starting rect before .is-open targets inset(0). */
       void getComputedStyle(heroDetail).clipPath;
       heroDetailOpen = true;
       heroDetail.classList.add("is-open");
+      window.clearTimeout(heroSettleTimer);
+      heroSettleTimer = window.setTimeout(function () {
+        if (heroDetailOpen) heroDetail.classList.add("is-settled");
+      }, 620);
       try { heroDetail.focus({ preventScroll: true }); } catch (err) { heroDetail.focus(); }
     };
+
+    heroDetail.addEventListener("transitionend", function (e) {
+      if (e.target === heroDetail && e.propertyName === "clip-path" && heroDetailOpen) {
+        heroDetail.classList.add("is-settled");
+      }
+    });
 
     var closeHeroProject = function (restoreFocus) {
       if (!heroDetailOpen) return;
       heroDetailOpen = false;
+      window.clearTimeout(heroSettleTimer);
+      if (heroDetail.classList.contains("is-settled")) {
+        heroDetail.classList.remove("is-settled");
+        void getComputedStyle(heroDetail).clipPath;
+      }
+      if (!reduceMotion && heroReturnFocus) heroClipFrom(heroReturnFocus);
       heroDetail.classList.remove("is-open");
       document.body.classList.remove("no-scroll");
       window.clearTimeout(heroCloseTimer);

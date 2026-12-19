@@ -14,7 +14,7 @@ A ground-up rebuild of **www.pfitnet.com** for Proficiency (HK) Limited — meta
 
 ```
 .
-├── index.html              Home — full-bleed hero: four tall portrait stock photographs (1000×1500, Pexels) inset in a white frame (56 px sides and bottom band at 1440; 28 px on phones), with a larger uniform gap between every photo (`clamp(8px, 1.4vw, 22px)`) (photos 1–2 scaffolding → services.html#scaffolding | photos 3–4 cranes → services.html#cranes), overlaid only with "Metal" / "Scaffolding" (left half) and "Crane" / "Dealer" (right half) stacked on two lines each in large white type with heavy drop shadows; hovering a photo pops it up gently (scale 1.03, brightness, deep shadow, z-index 4); no CTA, copy, meta, marks or scroll cue in the hero; stats (centred, justified captions), Our Services, client logo wall, Our Partners (Wolffkran primary, left), Why Proficiency (vertical photo), Featured Projects (2 orange pop-out boxes flush to the outer screen edge with a plain box-shadow, sliding in from their own side), track record, CTA
+├── index.html              Home — hero: four tall portrait photographs inset in a white frame with a staged CSS load-in (SVG wordmark draw-on → accelerating 3D pull-back → paired slide-in) and "Metal / Scaffolding" + "Tower Crane / Dealer"; clicking a photo opens the in-hero frosted project dossier (`#hero-detail`: full photo, project name, project time, service type, location, sector, three details, service CTA, numbered tabs + Next, light/dark frosted glass, zh-HK/zh-CN); gentle hover pop; then Clients carousel → Our Services expanding photo rail → Featured Projects (two orange pop-out boxes) → Other project references → Our Partners → CTA
 ├── about.html              About us — story, 3-column commitments, agencies, leadership + "On site" team block
 ├── services.html           5 services with a vertical tab sidebar (01 Scaffolding … 07 FAQ, sticky on desktop, horizontal scroll row on mobile) + scroll-spy; Cranes block has sub-tabs: Crane sales & rental | Cranes on sale (2 Liebherr listings + comparison table); process; FAQ
 ├── projects.html           Filterable 15-photo project gallery with lightbox
@@ -27,7 +27,7 @@ A ground-up rebuild of **www.pfitnet.com** for Proficiency (HK) Limited — meta
 ├── assets/
 │   ├── css/main.css        Design system source (inlined into every page by tools/inline_css.py)
 │   ├── js/i18n.js          Theme (light/dark) runtime + zh-HK / zh-CN dictionaries, DOM translation, page titles/meta, language dropdown and mobile controls
-│   ├── js/main.js          Sidebar scroll behaviour, mobile nav, flyout, counters, service switcher, gallery filter + lightbox, crane sub-tabs, FAQ, scroll-spy, form, section load-in
+│   ├── js/main.js          Hero photo dossier (frosted project dialog, tabs, keyboard trap, i18n re-render), sidebar scroll behaviour, mobile nav, flyout, counters, service switcher, gallery filter + lightbox, crane sub-tabs, FAQ, scroll-spy, form, section load-in
 │   ├── fonts/              Self-hosted Archivo variable font (woff2, 88 KB) — the only typeface
 │   ├── img/                Optimised photographs, logo-mark, favicons, og-image + logos/
 │   └── docs/               Terms & Conditions PDF, Liebherr 200 EC-H catalogue PDF

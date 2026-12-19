@@ -195,11 +195,11 @@
   past the top line. `P`, `(HK)` and `L` are orange `--accent` glyphs
   (`.hero__intro-glyph--hi`); the rest are light grey
   (`--hero-intro-muted: #b1b6bd`; dark `#858d97`), Archivo 800 / 122%; the SVG
-  is `min(82.2vw, 78rem)` wide (viewBox `1415.76 212.29`, matching the old
-  83.5 px type at 1440 and 22.6 px at 390; stroke 1.7 px, 1.15 px ≤ 600 px).
+  is `min(75vw, 72rem)` wide (viewBox `1415.76 212.29`; 1080 px at 1440,
+  292.5 px at 390; stroke 1.7 px, 1.15 px ≤ 600 px).
   `ROW_GAP_EXTRA = 8.0` in the generator adds 8 viewBox units of air between
-  the rows (ink gap between top line and `(HK)` ≈ 14.2 units → 11.9 px at
-  1440, 3.2 px at 390) so the two rows sit slightly further apart while the
+  the rows (ink gap between top line and `(HK)` ≈ 14.2 units → 10.8 px at
+  1440, 2.9 px at 390) so the two rows sit slightly further apart while the
   `ncy`/`(HK)` horizontal alignment is unchanged.
   **Animation:** glyph drawing, ink fill and the slide-ins use
   `--ease-in-out: cubic-bezier(0.65, 0, 0.35, 1)` (slow in, fast middle, slow
@@ -228,6 +228,38 @@
   loader, the old stamp/carve/filter or a header/other-page intro. Do not bring
   back boxed cards, numbered kickers, arrow chips, bullet dashes, glow
   ellipses or a looping scroll button (AI template tells the client rejected).
+  **Hero photo dossier (`#hero-detail`):** clicking any of the four photo
+  links (`data-hero-project="0…3"`; `href` kept as the no-JS fallback to
+  `services.html#scaffolding` / `#cranes`) is intercepted by `main.js` and
+  opens an in-hero frosted dialog instead of navigating. The sheet starts as
+  the clicked photo's exact rectangle (CSS vars `--hd-clip-*` measured while
+  the panel is still `hidden`, then flushed with
+  `getComputedStyle(...).clipPath` before `.is-open`) and expands via
+  `clip-path: inset(...)` → `inset(0)` over 560 ms `--ease-out`; its inner
+  content fades in from +150 ms (280 ms) with a 10 px rise from +120 ms.
+  After the clip transition finishes it gets `.is-settled` (`clip-path: none`)
+  so `backdrop-filter: blur(30px) saturate(1.35)` sits on an unclipped layer.
+  Glass tint is `rgba(248,247,244,.70)` light / `rgba(12,14,17,.72)` dark,
+  with an opaque fallback if backdrop-filter is unsupported. Closing removes
+  `.is-settled` / `.is-open`, shrinks back to the source photo over 300 ms
+  and sets `hidden` 320 ms later; reduced motion disables the clip/motion and
+  shows/hides instantly. Layout inside `.hero` (navbar stays usable): 0.78fr
+  photo / 1.22fr content on desktop, content column scrolls if tall; ≤ 900 px
+  stacks a banner crop above a scrollable grid; ≤ 600 px tightens controls;
+  short desktop viewports (≤ 820 px tall) compact type/spacing. Top bar:
+  `01 / 04` + category, four numbered tabs (`aria-pressed`), close; bottom:
+  orange service CTA (`services.html#…`) + Next project. Tabs/Next re-render
+  from the `HERO_PROJECTS` array in `main.js` (`name`, `cat`, `alt`,
+  `summary`, `time`, `service`, `location`, `sector`, three `details`,
+  `link`, `cta`, `pos`) with a 280 ms directional WAAPI slide; the photo
+  shows the cached hero responsive file then upgrades to the full original.
+  Focus moves to the dialog, Tab is trapped, Escape/close restores focus to
+  the clicked photo; `body.no-scroll` while open; open labels re-render on
+  `PFI18N.onChange`. Every static and dynamic string exists in `zh-HK` and
+  `zh-CN`; the four profiles are **representative illustrative copy with
+  placeholder programme durations** ("Representative project profile")
+  pending client confirmation — edit `HERO_PROJECTS` and both dictionaries
+  together.
   On the home page the order is Hero → Clients carousel ("Trusted
   by Hong Kong's construction leaders") → Our Services (`#services-title`)
   → Featured Projects → Other project references (`#record-title`, the project
