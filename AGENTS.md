@@ -195,26 +195,35 @@
   past the top line. `P`, `(HK)` and `L` are orange `--accent` glyphs
   (`.hero__intro-glyph--hi`); the rest are light grey
   (`--hero-intro-muted: #b1b6bd`; dark `#858d97`), Archivo 800 / 122%; the SVG
-  is `min(82.2vw, 78rem)` wide (viewBox `1415.76 204.29`, matching the old
+  is `min(82.2vw, 78rem)` wide (viewBox `1415.76 212.29`, matching the old
   83.5 px type at 1440 and 22.6 px at 390; stroke 1.7 px, 1.15 px ≤ 600 px).
-  **Animation — all on `--ease-in-out: cubic-bezier(0.65, 0, 0.35, 1)` (slow
-  in, fast middle, slow out):** each glyph traces its outline with
-  `heroGlyphDraw` (250 ms, `pathLength="1"`, `stroke-dashoffset: 1 → 0`,
-  staggered `--hero-glyph-step: 38ms` in reading order, top line then bottom)
-  while `heroGlyphInk` (230 ms, beginning 175 ms after that glyph starts)
-  fills it from `var(--paper)` to its grey/orange and retires the stroke; the
-  last glyph is fully inked by ~1.2 s. After a short hold,
-  `heroIntroPullback` starts at `--hero-pull-start: 1360ms` for
-  `--hero-pull-dur: 540ms` (faster than the old recede) on the
-  `perspective: 900px` parent: opacity 1→0, blur 0→2 px,
-  `translate3d(0, -6px, -600px) rotateX(13deg) rotateY(-7deg) scale(0.98)`,
-  `visibility: hidden`. At `--hero-slide-start: 1440ms` (80 ms after the
-  pull-back starts, so the halves visibly enter while it recedes) the left
-  material (photos 1–2 + "Metal Scaffolding") and right material (photos 3–4
-  + "Tower Crane Dealer") slide in from `∓50vw` over `--hero-slide-dur: 900ms`
-  with `backwards` fill only, so base transforms return when settled and the
-  photo hover pop is untouched. Reduced motion hides `.hero__intro` and leaves
-  the hero static/immediate; because it is CSS-only it also works with JS
+  `ROW_GAP_EXTRA = 8.0` in the generator adds 8 viewBox units of air between
+  the rows (ink gap between top line and `(HK)` ≈ 14.2 units → 11.9 px at
+  1440, 3.2 px at 390) so the two rows sit slightly further apart while the
+  `ncy`/`(HK)` horizontal alignment is unchanged.
+  **Animation:** glyph drawing, ink fill and the slide-ins use
+  `--ease-in-out: cubic-bezier(0.65, 0, 0.35, 1)` (slow in, fast middle, slow
+  out); the pull-back uses `--ease-in: cubic-bezier(0.55, 0, 0.9, 0.55)` —
+  slow start then **accelerating exit, no slow-out** (client direction).
+  Each glyph traces its outline with `heroGlyphDraw` (250 ms,
+  `pathLength="1"`, `stroke-dashoffset: 1 → 0`, staggered
+  `--hero-glyph-step: 38ms` in reading order, top line then bottom) while
+  `heroGlyphInk` (230 ms, beginning 175 ms after that glyph starts) fills it
+  from `var(--paper)` to its grey/orange and retires the stroke; the last
+  glyph is fully inked by ~1.2 s. After a short hold, `heroIntroPullback`
+  starts at `--hero-pull-start: 1360ms` for `--hero-pull-dur: 540ms` (faster
+  than the old recede) on the `perspective: 900px` parent: opacity 1→0, blur
+  0→2 px, `translate3d(0, -6px, -600px) rotateX(13deg) rotateY(-7deg)
+  scale(0.98)`, `visibility: hidden`. With the accelerating curve the lockup
+  is still ~83% opaque at the pull-back midpoint and whips out in the last
+  ~30% (opacity ~47% at 1800 ms, gone at 1900 ms). At
+  `--hero-slide-start: 1440ms` (80 ms after the pull-back starts, so the
+  halves visibly enter while it is still mostly present) the left material
+  (photos 1–2 + "Metal Scaffolding") and right material (photos 3–4 + "Tower
+  Crane Dealer") slide in from `∓50vw` over `--hero-slide-dur: 900ms` with
+  `backwards` fill only, so base transforms return when settled and the photo
+  hover pop is untouched. Reduced motion hides `.hero__intro` and leaves the
+  hero static/immediate; because it is CSS-only it also works with JS
   disabled. Keep the effect inside the hero — do not reintroduce a full-screen
   loader, the old stamp/carve/filter or a header/other-page intro. Do not bring
   back boxed cards, numbered kickers, arrow chips, bullet dashes, glow

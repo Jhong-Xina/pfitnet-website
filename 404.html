@@ -118,6 +118,7 @@
   --ease: cubic-bezier(0.22, 0.68, 0.16, 1);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-in: cubic-bezier(0.55, 0, 0.9, 0.55);
 
   color-scheme: light;
 }
@@ -1518,10 +1519,11 @@ html[data-theme="dark"] .hero {
    "(" starts under the "n" of PROFICIENCY (only "ncy" sits above "(HK)"), with
    P, (HK) and L in orange and the rest light grey. Each glyph's outline draws
    via stroke-dashoffset, then its fill inks in from the paper colour. After a
-   short hold the lockup pulls back in 3D and vanishes faster; a little after
-   that pull-back begins, the left pair of photos + "Metal / Scaffolding" slide
-   in from the left and the right pair + "Tower Crane / Dealer" from the right,
-   both slow-in / fast-middle / slow-out. The wordmark lives inside the hero
+   short hold the lockup pulls back in 3D and vanishes faster, accelerating
+   away (slow-in, fast exit — no slow-out); a little after that pull-back
+   begins, the left pair of photos + "Metal / Scaffolding" slide in from the
+   left and the right pair + "Tower Crane / Dealer" from the right, both
+   slow-in / fast-middle / slow-out. The wordmark lives inside the hero
    only, never over the header or the rest of the page. Without html.hero-intro
    (other pages) or under reduced motion it stays hidden and the hero is shown
    normally; the slide animations use backwards fill only, so when they finish
@@ -1549,7 +1551,7 @@ html[data-theme="dark"] .hero {
     height: auto;
     overflow: visible;
     transform-origin: 50% 50%;
-    animation: heroIntroPullback var(--hero-pull-dur) var(--ease-in-out) var(--hero-pull-start) both;
+    animation: heroIntroPullback var(--hero-pull-dur) var(--ease-in) var(--hero-pull-start) both;
   }
   .hero__intro-glyph {
     --glyph-color: var(--hero-intro-muted);

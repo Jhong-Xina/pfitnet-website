@@ -36,6 +36,10 @@ TRACKING = -3.5
 # C -> Y advance reduction, in the same 100px-base units).
 KERN = {("C", "Y"): -2.384}
 MARGIN = 5.0
+# Extra vertical air between the two rows on top of the old 0.8 line-height
+# box (client tweak: "the 1st row and second row should be slightly more
+# apart"); in the 100px-base units this adds ~6.7px at 1440 and ~1.8px at 390.
+ROW_GAP_EXTRA = 8.0
 
 TOP = [("P", True)] + [(ch, False) for ch in "ROFICIENCY"]
 BOTTOM = [(ch, ch in "(HK)L") for ch in "(HK) LIMITED"]
@@ -85,10 +89,10 @@ def build():
     bottom, bottom_end, _ = layout_line(BOTTOM, hmtx, cmap)
     shift = n_origin  # "(" starts directly under the "n" of PROFICIENCY
 
-    # Match the previous CSS lockup: 0.8 unitless line-height, the 1.18em
-    # accent spans set each line box to 94.4 units and its baseline 86.612
-    # units below the box top (half-leading + Archivo ascent at 118).
-    line_box = 0.8 * 100 * 1.18
+    # 0.8 unitless line-height set each line box to 94.4 units, its baseline
+    # 86.612 units below the box top (half-leading + Archivo ascent at 118);
+    # ROW_GAP_EXTRA opens the gap between PROFICIENCY and (HK) LIMITED a little.
+    line_box = 0.8 * 100 * 1.18 + ROW_GAP_EXTRA
     half_leading = (line_box - (ascent - descent) * 118) / 2
     baseline_top = half_leading + ascent * 118
     baseline_bottom = baseline_top + line_box
