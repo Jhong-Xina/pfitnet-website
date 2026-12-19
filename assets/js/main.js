@@ -191,7 +191,7 @@
   /* ---------- Client logo carousel (home) ----------
      Duplicates the logo set for a seamless loop and starts the marquee.
      Hover (fine pointers) and off-screen state pause it; reduced motion or
-     no JS leaves the static grid of all eight logos. */
+     no JS leaves the static grid of all ten logos. */
   $$("[data-logo-carousel]").forEach(function (carousel) {
     if (reduceMotion) return;
     var track = $(".logo-carousel__track", carousel);

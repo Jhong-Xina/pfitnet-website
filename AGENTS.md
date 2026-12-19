@@ -85,14 +85,18 @@
   `padding-bottom: clamp(26px, 3vw, 44px)`; ~198 px tall at 1440) and borderless.
   The title stacks above the carousel at ≤ 720 px. H2 size
   `clamp(1.35rem, 2.2vw, 2.05rem)` desktop, `clamp(1.2rem, 2.2vw, 1.65rem)`
-  ≤ 980 px, `clamp(1.45rem, 5vw, 1.9rem)` when stacked. Eight client logos are
+  ≤ 980 px, `clamp(1.45rem, 5vw, 1.9rem)` when stacked. Ten client logos
+  (Leighton, Build King, Dragages Hong Kong, Hip Hing, Sun Hung Kai Properties,
+  Sunley, CRBC, The Hong Kong Jockey Club, CLP and Kent's Construction &
+  Engineering — Paul Y. and New World Construction removed 19 Dec 2026) are
   greyscale at rest (`filter: grayscale(1); opacity: 0.62`); hovering a logo
   (fine pointers only) pauses the strip, restores full colour and scales it
-  1.1× over 280 ms. JS clones the `.logo-carousel__set` for a seamless 44 s
+  1.1× over 280 ms. JS clones the `.logo-carousel__set` for a seamless 48 s
   marquee (2 identical sets, `translate3d(-50%, 0, 0)`), pausing only on
   viewport hover (fine pointers) and off-screen (`IntersectionObserver`).
   Without JS or under `prefers-reduced-motion` the clone is not created and the
-  logos show as a borderless static 4×2 grid (2 columns ≤ 980 px). Do not
+  logos show as a borderless wrapped static grid — 5×2 on wide desktops, 4 per
+  row (last pair centred) at 981–1180 px, 2 columns ≤ 980 px. Do not
   reintroduce the old `.logo-wall` / full-colour-by-default grid, the right-hand
   intro paragraph, a pause button, or the title above the carousel on desktop.
 - Our Services rail (home, `section.services-board` / `.svc-rail` / `.svc-panel`):

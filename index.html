@@ -2293,34 +2293,40 @@ html[data-theme="dark"] .hero__detail {
 }
 
 /* Client logo carousel.
-   Static 4×2 grid by default and under reduced motion / no JS; once JS adds
-   .is-active, the duplicated track scrolls continuously and pauses on hover
-   or off-screen. Logos stay greyscale until hover. */
+   Static wrapped grid by default and under reduced motion / no JS (5×2 on
+   wide screens, 4 per row on narrower desktops with the last pair centred,
+   2 per row ≤ 980 px); once JS adds .is-active, the duplicated track scrolls
+   continuously and pauses on hover or off-screen. Logos stay greyscale until
+   hover. */
 .logo-carousel {
   --logo-cell-w: clamp(200px, 19vw, 260px);
   --logo-cell-h: 96px;
   --logo-cell-gap: clamp(14px, 1.8vw, 22px);
-  --logo-marquee-duration: 44s;
+  --logo-grid-cols: 5;
+  --logo-grid-gap: clamp(10px, 1.4vw, 20px);
+  --logo-marquee-duration: 48s;
   position: relative;
   min-width: 0;
 }
 .logo-carousel__set {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(18px, 2.2vw, 28px) clamp(16px, 2.4vw, 32px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(18px, 2.2vw, 28px) var(--logo-grid-gap);
 }
 .logo-carousel__cell {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
+  flex: 0 0 calc((100% - (var(--logo-grid-cols) - 1) * var(--logo-grid-gap)) / var(--logo-grid-cols));
   min-height: 96px;
-  padding: 8px 10px;
+  padding: 8px 6px;
 }
 .logo-carousel__cell img {
   width: auto;
   height: auto;
-  max-width: 82%;
+  max-width: 92%;
   max-height: 54px;
   object-fit: contain;
   filter: grayscale(1);
@@ -2366,6 +2372,8 @@ html[data-theme="dark"] .hero__detail {
 .logo-carousel.is-active .logo-carousel__set {
   display: flex;
   flex: none;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
   gap: 0;
 }
 .logo-carousel.is-active .logo-carousel__cell {
@@ -4764,6 +4772,9 @@ html[data-theme="dark"] .pull-note {
   .site-nav {
     gap: 22px;
   }
+  .logo-carousel {
+    --logo-grid-cols: 4;
+  }
   .site-header__actions .btn {
     display: none;
   }
@@ -4862,10 +4873,8 @@ html[data-theme="dark"] .pull-note {
     --logo-cell-w: clamp(160px, 21vw, 200px);
     --logo-cell-h: 86px;
     --logo-cell-gap: clamp(12px, 2vw, 18px);
-  }
-  .logo-carousel__set {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
+    --logo-grid-cols: 2;
+    --logo-grid-gap: 20px;
   }
   .logo-carousel__cell {
     min-height: 86px;
@@ -5457,16 +5466,22 @@ html[data-theme="dark"] .pull-note {
                 <img src="assets/img/logos/hip-hing.png" alt="Hip Hing" width="525" height="200" loading="lazy" decoding="async">
               </figure>
               <figure class="logo-carousel__cell">
-                <img src="assets/img/logos/new-world-construction.png" alt="New World Construction Company Limited" width="985" height="180" loading="lazy" decoding="async">
-              </figure>
-              <figure class="logo-carousel__cell">
                 <img src="assets/img/logos/sun-hung-kai-properties.png" alt="Sun Hung Kai Properties" width="758" height="150" loading="lazy" decoding="async">
               </figure>
               <figure class="logo-carousel__cell">
-                <img src="assets/img/logos/paul-y.png" alt="Paul Y. Engineering" width="370" height="102" loading="lazy" decoding="async">
+                <img class="logo--wide" src="assets/img/logos/sunley.png" alt="Sunley Engineering &amp; Construction Co., Ltd." width="599" height="70" loading="lazy" decoding="async">
               </figure>
               <figure class="logo-carousel__cell">
-                <img class="logo--wide" src="assets/img/logos/sunley.png" alt="Sunley Engineering &amp; Construction Co., Ltd." width="599" height="70" loading="lazy" decoding="async">
+                <img src="assets/img/logos/crbc.png" alt="China Road and Bridge Corporation" width="432" height="197" loading="lazy" decoding="async">
+              </figure>
+              <figure class="logo-carousel__cell">
+                <img src="assets/img/logos/hkjc.png" alt="The Hong Kong Jockey Club" width="533" height="192" loading="lazy" decoding="async">
+              </figure>
+              <figure class="logo-carousel__cell">
+                <img src="assets/img/logos/clp.png" alt="CLP Group" width="792" height="190" loading="lazy" decoding="async">
+              </figure>
+              <figure class="logo-carousel__cell">
+                <img class="logo--wide" src="assets/img/logos/kents.png" alt="Kent's Construction &amp; Engineering Company" width="215" height="43" loading="lazy" decoding="async">
               </figure>
             </div>
           </div>

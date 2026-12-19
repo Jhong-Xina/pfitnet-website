@@ -127,9 +127,11 @@ def build_logos():
 
     Sources (curated 2026-12):
       official websites — Leighton Asia, Build King, Dragages Hong Kong, Hip Hing,
-                          SCAFOM-RUX (recoloured navy for white backgrounds), Wolffkran
-      Wikipedia SVG     — Sun Hung Kai Properties
-      captured from pfitnet.com — New World Construction, Paul Y. Engineering, Sunley
+                          The Hong Kong Jockey Club, CLP Group, Kent's Construction
+                          & Engineering, SCAFOM-RUX (recoloured navy for white
+                          backgrounds), Wolffkran
+      Wikipedia         — Sun Hung Kai Properties, China Road & Bridge Corporation
+      captured from pfitnet.com — Sunley
     Every file is trimmed to its alpha bounding box and capped to a consistent height.
     """
     lsrc = os.path.join(ROOT, "tools", "logo-sources")
@@ -138,9 +140,11 @@ def build_logos():
         "build-king.png": "build-king.png",
         "dragages.png": "dragages.png",
         "hip-hing.png": "hip-hing.png",
+        "crbc.png": "crbc.png",
         "sun-hung-kai-properties.png": "sun-hung-kai-properties.png",
-        "new-world-construction.png": "new-world-construction.png",
-        "paul-y.png": "paul-y.png",
+        "hkjc.png": "hkjc.png",
+        "clp.png": "clp.png",
+        "kents.png": "kents.png",
         "sunley.png": "sunley.png",
         "scafom-rux.png": "scafom-rux.png",
         "wolffkran.png": "wolffkran.png",
