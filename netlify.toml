@@ -1,7 +1,10 @@
 # Netlify configuration — Proficiency (HK) Limited website
-# Pure static site: there is no build step; the repository root is published as-is.
+# Static site published from the repository root. The only build step is
+# regenerating the Projects gallery markup from the photo folders in
+# assets/img/projects/ (stdlib Python, <1 s).
 
 [build]
+  command = "python3 tools/build_projects.py"
   publish = "."
   # Save Netlify build minutes: skip a deploy when only docs/tooling changed.
   # (Netlify skips the build when this exits 0; any site change exits non-zero.)

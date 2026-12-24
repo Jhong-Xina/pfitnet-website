@@ -438,54 +438,20 @@
     computeSpy();
   }
 
-  /* ---------- Projects: filter + lightbox ---------- */
+  /* ---------- Projects gallery: lightbox ---------- */
   var gallery = $("[data-gallery]");
   if (gallery) {
     var gItems = $$(".g-item", gallery);
-    var filterBtns = $$(".filter-btn");
-    var status = $("[data-gallery-status]");
-    var galleryFilter = "all";
-    var applyFilter = function (filter) {
-      galleryFilter = filter;
-      var shown = 0;
-      gItems.forEach(function (item) {
-        var tags = (item.getAttribute("data-tags") || "").split(/\s+/);
-        var show = filter === "all" || tags.indexOf(filter) !== -1;
-        item.hidden = !show;
-        if (show) shown += 1;
-      });
-      filterBtns.forEach(function (b) {
-        b.setAttribute("aria-pressed", String(b.getAttribute("data-filter") === filter));
-      });
-      if (status) {
-        var label = filter === "all" ? tr("All projects") : tr(filter.charAt(0).toUpperCase() + filter.slice(1));
-        status.textContent = tr("Showing {shown} of {total} projects — {label}", {
-          shown: shown,
-          total: gItems.length,
-          label: label
-        });
-      }
-    };
-    filterBtns.forEach(function (btn) {
-      btn.addEventListener("click", function () { applyFilter(btn.getAttribute("data-filter")); });
-    });
-    applyFilter("all");
-    if (I18N) I18N.onChange(function () { applyFilter(galleryFilter); });
-
-    /* Lightbox */
     var dialog = $("#lightbox");
-    if (dialog && typeof dialog.showModal === "function") {
+    if (dialog && typeof dialog.showModal === "function" && gItems.length) {
       var lbImg = $("[data-lb-img]", dialog);
-      var lbTitle = $("[data-lb-title]", dialog);
-      var lbCap = $("[data-lb-caption]", dialog);
       var lbCount = $("[data-lb-count]", dialog);
       var lbPrev = $("[data-lb-prev]", dialog);
       var lbNext = $("[data-lb-next]", dialog);
-      var visible = [];
       var current = 0;
 
       var renderLb = function () {
-        var item = visible[current];
+        var item = gItems[current];
         if (!item) return;
         var btn = $(".g-item__btn", item);
         var img = $("img", btn);
@@ -493,38 +459,33 @@
         if (img.getAttribute("width")) lbImg.setAttribute("width", img.getAttribute("width"));
         if (img.getAttribute("height")) lbImg.setAttribute("height", img.getAttribute("height"));
         lbImg.alt = img.alt || "";
-        lbTitle.textContent = btn.getAttribute("data-title") || img.alt || "";
-        lbCap.textContent = btn.getAttribute("data-caption") || "";
-        lbCount.textContent = (current + 1) + " / " + visible.length;
+        lbCount.textContent = (current + 1) + " / " + gItems.length;
         lbPrev.disabled = current === 0;
-        lbNext.disabled = current === visible.length - 1;
+        lbNext.disabled = current === gItems.length - 1;
       };
-      var openLb = function (item) {
-        visible = gItems.filter(function (el) { return !el.hidden; });
-        current = visible.indexOf(item);
-        if (current < 0) return;
+      var openLb = function (index) {
+        current = index;
         renderLb();
         dialog.showModal();
         document.body.classList.add("no-scroll");
       };
-      gItems.forEach(function (item) {
+      gItems.forEach(function (item, index) {
         var btn = $(".g-item__btn", item);
-        if (btn) btn.addEventListener("click", function () { openLb(item); });
+        if (btn) btn.addEventListener("click", function () { openLb(index); });
       });
       lbPrev.addEventListener("click", function () { if (current > 0) { current -= 1; renderLb(); } });
-      lbNext.addEventListener("click", function () { if (current < visible.length - 1) { current += 1; renderLb(); } });
+      lbNext.addEventListener("click", function () { if (current < gItems.length - 1) { current += 1; renderLb(); } });
       $("[data-lb-close]", dialog).addEventListener("click", function () { dialog.close(); });
       dialog.addEventListener("click", function (e) {
         if (e.target === dialog) dialog.close();
       });
       dialog.addEventListener("keydown", function (e) {
         if (e.key === "ArrowLeft" && current > 0) { current -= 1; renderLb(); }
-        if (e.key === "ArrowRight" && current < visible.length - 1) { current += 1; renderLb(); }
+        if (e.key === "ArrowRight" && current < gItems.length - 1) { current += 1; renderLb(); }
       });
       dialog.addEventListener("close", function () {
         document.body.classList.remove("no-scroll");
       });
-      if (I18N) I18N.onChange(function () { if (dialog.open) renderLb(); });
     }
   }
 

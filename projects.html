@@ -3957,61 +3957,41 @@ html[data-theme="dark"] .hero__detail {
   color: var(--muted);
 }
 
-/* ---------- Projects gallery ---------- */
-.filter-bar {
+/* ---------- Projects gallery ----------
+   One folder per project under assets/img/projects/. projects.html is
+   generated from those folders by tools/build_projects.py: each project is a
+   flat row with the project name in the narrow left column and its photos
+   flowing in four masonry columns (CSS columns keep natural aspect ratios).
+   No dividers between projects — whitespace separates the groups. */
+.project-gallery {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  padding-top: 28px;
-  border-top: 1px solid var(--line);
+  flex-direction: column;
+  gap: clamp(44px, 5vw, 84px);
 }
-.filter-bar__label {
-  font-size: 14px;
-  color: var(--muted);
-  margin-right: 8px;
+.project-group {
+  display: grid;
+  grid-template-columns: minmax(140px, 200px) minmax(0, 1fr);
+  column-gap: clamp(18px, 2.2vw, 36px);
+  row-gap: 14px;
+  align-items: start;
+  scroll-margin-top: calc(var(--header-h) + 24px);
 }
-.filter-btn {
-  padding: 9px 16px;
-  background: var(--paper);
-  border: 1px solid var(--line-2);
-  border-radius: 2px;
-  font-size: 14px;
-  font-weight: 500;
+.project-group__title {
+  font-size: clamp(1.02rem, 1.3vw, 1.22rem);
+  font-weight: 800;
+  font-stretch: 114%;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
   color: var(--ink);
-  transition: background-color 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease);
+  overflow-wrap: anywhere;
 }
-.filter-btn .count {
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-  margin-left: 4px;
-}
-.filter-btn:hover {
-  border-color: var(--ink);
-}
-.filter-btn[aria-pressed="true"] {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--on-ink);
-}
-.filter-btn[aria-pressed="true"] .count {
-  color: var(--on-ink);
-  opacity: 0.65;
-}
-.gallery-status {
-  margin-top: 22px;
-  font-size: 14px;
-  color: var(--muted);
-}
-.gallery {
-  columns: 3;
-  column-gap: clamp(20px, 2.6vw, 36px);
-  margin-top: 12px;
+.project-group__photos {
+  columns: 4;
+  column-gap: clamp(12px, 1.4vw, 22px);
 }
 .g-item {
   break-inside: avoid;
-  margin-bottom: clamp(26px, 3.2vw, 42px);
-  scroll-margin-top: 96px;
+  margin: 0 0 clamp(12px, 1.4vw, 22px);
 }
 .g-item__btn {
   display: block;
@@ -4026,57 +4006,15 @@ html[data-theme="dark"] .hero__detail {
 .g-item__btn img {
   width: 100%;
   height: auto;
-  transition: transform 0.65s var(--ease), opacity 0.3s var(--ease);
+  transition: transform 0.65s var(--ease);
 }
-.g-item__badge {
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 8px 12px;
-  background: rgba(19, 21, 24, 0.86);
-  color: #fff;
-  font-size: 12.5px;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  border-radius: 2px;
-  opacity: 0;
-  transform: translateY(6px);
-  transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
-  pointer-events: none;
+@media (hover: hover) and (pointer: fine) {
+  .g-item__btn:hover img {
+    transform: scale(1.03);
+  }
 }
-.g-item__btn:hover img,
 .g-item__btn:focus-visible img {
   transform: scale(1.03);
-}
-.g-item__btn:hover .g-item__badge,
-.g-item__btn:focus-visible .g-item__badge {
-  opacity: 1;
-  transform: none;
-}
-.g-item__cap {
-  margin-top: 14px;
-}
-.g-item__cap h3 {
-  font-size: 17px;
-  font-weight: 800;
-  letter-spacing: -0.012em;
-  line-height: 1.35;
-}
-.g-item__cap p {
-  margin-top: 5px;
-  font-size: 14.5px;
-  line-height: 1.5;
-  color: var(--muted);
-}
-.g-item__meta {
-  margin-top: 9px;
-  font-size: 12.5px;
-  font-weight: 500;
-  color: var(--accent-ink);
-  letter-spacing: 0.015em;
 }
 
 /* Lightbox */
@@ -4116,23 +4054,10 @@ html[data-theme="dark"] .hero__detail {
 .lightbox__cap {
   width: 100%;
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: flex-start;
   gap: 20px;
-  margin-top: 16px;
-}
-.lightbox__cap h2 {
-  font-size: 1.05rem;
-  font-weight: 800;
-  color: #fff;
-  letter-spacing: -0.01em;
-  line-height: 1.35;
-}
-.lightbox__cap p {
-  margin-top: 4px;
-  font-size: 14px;
-  color: #b9bdc3;
-  line-height: 1.5;
+  margin-top: 14px;
 }
 .lightbox__count {
   flex: none;
@@ -4892,14 +4817,21 @@ html[data-theme="dark"] .pull-note {
   .site-header__actions .btn {
     display: none;
   }
-  .gallery {
-    columns: 2;
+  .project-group {
+    grid-template-columns: minmax(120px, 160px) minmax(0, 1fr);
   }
 }
 
 @media (max-width: 980px) {
   :root {
     --header-h: 66px;
+  }
+  .project-group {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 14px;
+  }
+  .project-group__title {
+    font-size: clamp(1.15rem, 2.6vw, 1.35rem);
   }
   .site-nav {
     display: none;
@@ -5120,8 +5052,11 @@ html[data-theme="dark"] .pull-note {
   body {
     font-size: 16px;
   }
-  .gallery {
-    columns: 1;
+  .project-gallery {
+    gap: clamp(36px, 8vw, 52px);
+  }
+  .project-group__photos {
+    columns: 2;
   }
   .process-grid {
     grid-template-columns: 1fr;
@@ -5374,10 +5309,10 @@ html[data-theme="dark"] .pull-note {
             "position": 1,
             "item": {
               "@type": "ImageObject",
-              "@id": "https://www.pfitnet.com/projects.html#img-kai-tak-truss-jacking-tower",
-              "contentUrl": "https://www.pfitnet.com/assets/img/kai-tak-truss-jacking-tower.jpg",
-              "name": "Truss Jacking Tower access scaffold — Kai Tak Sports Park",
-              "description": "Provision of our scaffolding for the Truss Jacking Tower at Kai Tak Sports Park.",
+              "@id": "https://www.pfitnet.com/projects.html#img-kai-tak-sports-park-1",
+              "contentUrl": "https://www.pfitnet.com/assets/img/projects/kai-tak-sports-park/01-truss-jacking-tower.jpg",
+              "name": "Kai Tak Sports Park — photograph 1",
+              "description": "Kai Tak Sports Park — photograph 1 from the Proficiency (HK) Limited project gallery.",
               "width": 768,
               "height": 450,
               "creator": {
@@ -5392,12 +5327,12 @@ html[data-theme="dark"] .pull-note {
             "position": 2,
             "item": {
               "@type": "ImageObject",
-              "@id": "https://www.pfitnet.com/projects.html#img-parisian-macau-wolffkran",
-              "contentUrl": "https://www.pfitnet.com/assets/img/parisian-macau-wolffkran.jpg",
-              "name": "The Parisian Macao — Wolffkran tower crane",
-              "description": "Construction of The Parisian Macao using Wolffkran cranes provided by Proficiency.",
-              "width": 718,
-              "height": 924,
+              "@id": "https://www.pfitnet.com/projects.html#img-kai-tak-sports-park-2",
+              "contentUrl": "https://www.pfitnet.com/assets/img/projects/kai-tak-sports-park/02-hanging-platform.jpg",
+              "name": "Kai Tak Sports Park — photograph 2",
+              "description": "Kai Tak Sports Park — photograph 2 from the Proficiency (HK) Limited project gallery.",
+              "width": 864,
+              "height": 690,
               "creator": {
                 "@id": "https://www.pfitnet.com/#organization"
               },
@@ -5410,12 +5345,12 @@ html[data-theme="dark"] .pull-note {
             "position": 3,
             "item": {
               "@type": "ImageObject",
-              "@id": "https://www.pfitnet.com/projects.html#img-kai-tak-hanging-platform",
-              "contentUrl": "https://www.pfitnet.com/assets/img/kai-tak-hanging-platform.jpg",
-              "name": "Hanging platform under the walkway — Kai Tak Sports Park",
-              "description": "Custom hanging platform for maintenance under the walkway at Kai Tak Sports Park.",
-              "width": 864,
-              "height": 690,
+              "@id": "https://www.pfitnet.com/projects.html#img-kai-tak-sports-park-3",
+              "contentUrl": "https://www.pfitnet.com/assets/img/projects/kai-tak-sports-park/03-aerial.jpg",
+              "name": "Kai Tak Sports Park — photograph 3",
+              "description": "Kai Tak Sports Park — photograph 3 from the Proficiency (HK) Limited project gallery.",
+              "width": 2000,
+              "height": 1333,
               "creator": {
                 "@id": "https://www.pfitnet.com/#organization"
               },
@@ -5428,12 +5363,12 @@ html[data-theme="dark"] .pull-note {
             "position": 4,
             "item": {
               "@type": "ImageObject",
-              "@id": "https://www.pfitnet.com/projects.html#img-city-of-dreams-kroll",
-              "contentUrl": "https://www.pfitnet.com/assets/img/city-of-dreams-kroll.jpg",
-              "name": "City of Dreams, Macau — Kroll cranes",
-              "description": "The construction of the City of Dreams in Macau using Kroll cranes provided by Proficiency.",
-              "width": 1280,
-              "height": 707,
+              "@id": "https://www.pfitnet.com/projects.html#img-kai-tak-sports-park-4",
+              "contentUrl": "https://www.pfitnet.com/assets/img/projects/kai-tak-sports-park/04-portal-gantry.jpg",
+              "name": "Kai Tak Sports Park — photograph 4",
+              "description": "Kai Tak Sports Park — photograph 4 from the Proficiency (HK) Limited project gallery.",
+              "width": 1218,
+              "height": 702,
               "creator": {
                 "@id": "https://www.pfitnet.com/#organization"
               },
@@ -5446,12 +5381,12 @@ html[data-theme="dark"] .pull-note {
             "position": 5,
             "item": {
               "@type": "ImageObject",
-              "@id": "https://www.pfitnet.com/projects.html#img-kai-tak-aerial",
-              "contentUrl": "https://www.pfitnet.com/assets/img/kai-tak-aerial.jpg",
-              "name": "Kai Tak Sports Park under construction",
-              "description": "Close to 200 tonnes of Proficiency scaffolding material was supplied for the construction and maintenance of Kai Tak Sports Park.",
-              "width": 2000,
-              "height": 1333,
+              "@id": "https://www.pfitnet.com/projects.html#img-kai-tak-sports-park-5",
+              "contentUrl": "https://www.pfitnet.com/assets/img/projects/kai-tak-sports-park/05-truss-c-scaffold.jpg",
+              "name": "Kai Tak Sports Park — photograph 5",
+              "description": "Kai Tak Sports Park — photograph 5 from the Proficiency (HK) Limited project gallery.",
+              "width": 950,
+              "height": 578,
               "creator": {
                 "@id": "https://www.pfitnet.com/#organization"
               },
@@ -5464,12 +5399,12 @@ html[data-theme="dark"] .pull-note {
             "position": 6,
             "item": {
               "@type": "ImageObject",
-              "@id": "https://www.pfitnet.com/projects.html#img-city-of-dreams-tall",
-              "contentUrl": "https://www.pfitnet.com/assets/img/city-of-dreams-tall.jpg",
-              "name": "City of Dreams — Kroll tower cranes",
-              "description": "Kroll tower cranes on the City of Dreams construction site, Cotai, Macau.",
-              "width": 1200,
-              "height": 1330,
+              "@id": "https://www.pfitnet.com/projects.html#img-city-of-dreams-1",
+              "contentUrl": "https://www.pfitnet.com/assets/img/projects/city-of-dreams/01-kroll-cranes.jpg",
+              "name": "City of Dreams — photograph 1",
+              "description": "City of Dreams — photograph 1 from the Proficiency (HK) Limited project gallery.",
+              "width": 1280,
+              "height": 707,
               "creator": {
                 "@id": "https://www.pfitnet.com/#organization"
               },
@@ -5482,12 +5417,12 @@ html[data-theme="dark"] .pull-note {
             "position": 7,
             "item": {
               "@type": "ImageObject",
-              "@id": "https://www.pfitnet.com/projects.html#img-gantry-subcontractor",
-              "contentUrl": "https://www.pfitnet.com/assets/img/gantry-subcontractor.jpg",
-              "name": "Gantry crane provided to a sub-contractor",
-              "description": "Provision of a gantry crane to a sub-contractor on a Hong Kong construction site.",
-              "width": 1280,
-              "height": 707,
+              "@id": "https://www.pfitnet.com/projects.html#img-city-of-dreams-2",
+              "contentUrl": "https://www.pfitnet.com/assets/img/projects/city-of-dreams/02-tower-cranes.jpg",
+              "name": "City of Dreams — photograph 2",
+              "description": "City of Dreams — photograph 2 from the Proficiency (HK) Limited project gallery.",
+              "width": 1200,
+              "height": 1330,
               "creator": {
                 "@id": "https://www.pfitnet.com/#organization"
               },
@@ -5500,12 +5435,12 @@ html[data-theme="dark"] .pull-note {
             "position": 8,
             "item": {
               "@type": "ImageObject",
-              "@id": "https://www.pfitnet.com/projects.html#img-tsing-yi-data-centre",
-              "contentUrl": "https://www.pfitnet.com/assets/img/tsing-yi-data-centre.jpg",
-              "name": "Tsing Yi Data Centre wall maintenance",
-              "description": "Scaffolding for wall maintenance works at a data centre building in Tsing Yi.",
-              "width": 1265,
-              "height": 1200,
+              "@id": "https://www.pfitnet.com/projects.html#img-the-parisian-macao-1",
+              "contentUrl": "https://www.pfitnet.com/assets/img/projects/the-parisian-macao/wolffkran-tower-crane.jpg",
+              "name": "The Parisian Macao — photograph 1",
+              "description": "The Parisian Macao — photograph 1 from the Proficiency (HK) Limited project gallery.",
+              "width": 718,
+              "height": 924,
               "creator": {
                 "@id": "https://www.pfitnet.com/#organization"
               },
@@ -5518,12 +5453,12 @@ html[data-theme="dark"] .pull-note {
             "position": 9,
             "item": {
               "@type": "ImageObject",
-              "@id": "https://www.pfitnet.com/projects.html#img-kai-tak-portal-gantry",
-              "contentUrl": "https://www.pfitnet.com/assets/img/kai-tak-portal-gantry.jpg",
-              "name": "Portal Gantry access platform — Kai Tak Sports Park",
-              "description": "Provision of our scaffolding for the Portal Gantry at Kai Tak Sports Park.",
-              "width": 1218,
-              "height": 702,
+              "@id": "https://www.pfitnet.com/projects.html#img-central-kowloon-bypass-1",
+              "contentUrl": "https://www.pfitnet.com/assets/img/projects/central-kowloon-bypass/gantry-crane.jpg",
+              "name": "Central Kowloon Bypass — photograph 1",
+              "description": "Central Kowloon Bypass — photograph 1 from the Proficiency (HK) Limited project gallery.",
+              "width": 1280,
+              "height": 1078,
               "creator": {
                 "@id": "https://www.pfitnet.com/#organization"
               },
@@ -5536,12 +5471,12 @@ html[data-theme="dark"] .pull-note {
             "position": 10,
             "item": {
               "@type": "ImageObject",
-              "@id": "https://www.pfitnet.com/projects.html#img-reproping",
-              "contentUrl": "https://www.pfitnet.com/assets/img/reproping.jpg",
-              "name": "Reproping works",
-              "description": "Temporary propping and reproping works using heavy-duty shoring scaffolding.",
-              "width": 791,
-              "height": 750,
+              "@id": "https://www.pfitnet.com/projects.html#img-mtr-tung-chung-east-noise-barriers-1",
+              "contentUrl": "https://www.pfitnet.com/assets/img/projects/mtr-tung-chung-east-noise-barriers/noise-barriers.jpg",
+              "name": "MTR Tung Chung East noise barriers — photograph 1",
+              "description": "MTR Tung Chung East noise barriers — photograph 1 from the Proficiency (HK) Limited project gallery.",
+              "width": 826,
+              "height": 784,
               "creator": {
                 "@id": "https://www.pfitnet.com/#organization"
               },
@@ -5554,12 +5489,12 @@ html[data-theme="dark"] .pull-note {
             "position": 11,
             "item": {
               "@type": "ImageObject",
-              "@id": "https://www.pfitnet.com/projects.html#img-central-kowloon-bypass-gantry",
-              "contentUrl": "https://www.pfitnet.com/assets/img/central-kowloon-bypass-gantry.jpg",
-              "name": "Central Kowloon Bypass — gantry crane",
-              "description": "Gantry crane used in the construction of the Central Kowloon Bypass.",
+              "@id": "https://www.pfitnet.com/projects.html#img-tmclk-north-venture-shaft-1",
+              "contentUrl": "https://www.pfitnet.com/assets/img/projects/tmclk-north-venture-shaft/walkway-access-scaffold.jpg",
+              "name": "TMCLK North Venture Shaft — photograph 1",
+              "description": "TMCLK North Venture Shaft — photograph 1 from the Proficiency (HK) Limited project gallery.",
               "width": 1280,
-              "height": 1078,
+              "height": 885,
               "creator": {
                 "@id": "https://www.pfitnet.com/#organization"
               },
@@ -5572,12 +5507,12 @@ html[data-theme="dark"] .pull-note {
             "position": 12,
             "item": {
               "@type": "ImageObject",
-              "@id": "https://www.pfitnet.com/projects.html#img-kai-tak-truss-c-scaffold",
-              "contentUrl": "https://www.pfitnet.com/assets/img/kai-tak-truss-c-scaffold.jpg",
-              "name": "Access scaffolding for Truss C — Kai Tak Sports Park",
-              "description": "Access scaffolding provided for the assembly of Truss C at Kai Tak Sports Park.",
-              "width": 950,
-              "height": 578,
+              "@id": "https://www.pfitnet.com/projects.html#img-tsing-yi-data-centre-1",
+              "contentUrl": "https://www.pfitnet.com/assets/img/projects/tsing-yi-data-centre/wall-maintenance.jpg",
+              "name": "Tsing Yi Data Centre — photograph 1",
+              "description": "Tsing Yi Data Centre — photograph 1 from the Proficiency (HK) Limited project gallery.",
+              "width": 1265,
+              "height": 1200,
               "creator": {
                 "@id": "https://www.pfitnet.com/#organization"
               },
@@ -5590,12 +5525,12 @@ html[data-theme="dark"] .pull-note {
             "position": 13,
             "item": {
               "@type": "ImageObject",
-              "@id": "https://www.pfitnet.com/projects.html#img-mtr-tung-chung-noise-barrier",
-              "contentUrl": "https://www.pfitnet.com/assets/img/mtr-tung-chung-noise-barrier.jpg",
-              "name": "MTR Tung Chung East noise barriers",
-              "description": "Walkway access and noise-barrier scaffolding for MTR Tung Chung East.",
-              "width": 826,
-              "height": 784,
+              "@id": "https://www.pfitnet.com/projects.html#img-gantry-crane-for-a-sub-contractor-1",
+              "contentUrl": "https://www.pfitnet.com/assets/img/projects/gantry-crane-for-a-sub-contractor/gantry-crane.jpg",
+              "name": "Gantry crane for a sub-contractor — photograph 1",
+              "description": "Gantry crane for a sub-contractor — photograph 1 from the Proficiency (HK) Limited project gallery.",
+              "width": 1280,
+              "height": 707,
               "creator": {
                 "@id": "https://www.pfitnet.com/#organization"
               },
@@ -5608,12 +5543,12 @@ html[data-theme="dark"] .pull-note {
             "position": 14,
             "item": {
               "@type": "ImageObject",
-              "@id": "https://www.pfitnet.com/projects.html#img-suspended-staircase",
-              "contentUrl": "https://www.pfitnet.com/assets/img/suspended-staircase.jpg",
-              "name": "Suspended staircase access",
-              "description": "Suspended staircase access scaffold installed against a building facade.",
-              "width": 872,
-              "height": 827,
+              "@id": "https://www.pfitnet.com/projects.html#img-reproping-works-1",
+              "contentUrl": "https://www.pfitnet.com/assets/img/projects/reproping-works/reproping.jpg",
+              "name": "Reproping works — photograph 1",
+              "description": "Reproping works — photograph 1 from the Proficiency (HK) Limited project gallery.",
+              "width": 791,
+              "height": 750,
               "creator": {
                 "@id": "https://www.pfitnet.com/#organization"
               },
@@ -5626,12 +5561,12 @@ html[data-theme="dark"] .pull-note {
             "position": 15,
             "item": {
               "@type": "ImageObject",
-              "@id": "https://www.pfitnet.com/projects.html#img-tmclk-north-venture-shaft",
-              "contentUrl": "https://www.pfitnet.com/assets/img/tmclk-north-venture-shaft.jpg",
-              "name": "TMCLK — North Venture Shaft walkway access scaffold",
-              "description": "TMCLK — North Venture Shaft — walkway access scaffold.",
-              "width": 1280,
-              "height": 885,
+              "@id": "https://www.pfitnet.com/projects.html#img-suspended-staircase-1",
+              "contentUrl": "https://www.pfitnet.com/assets/img/projects/suspended-staircase/suspended-staircase.jpg",
+              "name": "Suspended staircase — photograph 1",
+              "description": "Suspended staircase — photograph 1 from the Proficiency (HK) Limited project gallery.",
+              "width": 872,
+              "height": 827,
               "creator": {
                 "@id": "https://www.pfitnet.com/#organization"
               },
@@ -5795,7 +5730,7 @@ html[data-theme="dark"] .pull-note {
       </nav>
       <div class="page-head__grid">
         <h1 id="page-title">Scaffolding and crane project gallery in Hong Kong</h1>
-        <p class="page-head__meta"><strong>15</strong> featured photographs<br><strong>Hong Kong · Macau · Europe</strong> Project locations<br><strong>Scaffolding · Cranes</strong> Work shown</p>
+        <p class="page-head__meta"><strong data-gallery-photo-count>15</strong> featured photographs<br><strong>Hong Kong · Macau · Europe</strong> Project locations<br><strong>Scaffolding · Cranes</strong> Work shown</p>
       </div>
     </div>
   </section>
@@ -5803,272 +5738,135 @@ html[data-theme="dark"] .pull-note {
   <!-- ============ GALLERY ============ -->
   <section class="section section--tight" aria-labelledby="gallery-title">
     <div class="container">
-      <h2 id="gallery-title" class="small" style="font-weight:500;">Filter projects</h2>
-      <div class="filter-bar" role="group" aria-label="Filter projects by type">
-        <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All <span class="count">15</span></button>
-        <button class="filter-btn" type="button" data-filter="scaffolding" aria-pressed="false">Scaffolding <span class="count">10</span></button>
-        <button class="filter-btn" type="button" data-filter="cranes" aria-pressed="false">Cranes <span class="count">5</span></button>
-        <button class="filter-btn" type="button" data-filter="overseas" aria-pressed="false">Overseas <span class="count">3</span></button>
-      </div>
-      <p class="gallery-status" data-gallery-status data-i18n-skip aria-live="polite">Showing 15 of 15 projects — All projects</p>
-
-      <div class="gallery" data-gallery>
-
-        <!-- 1 -->
-        <article class="g-item" data-tags="scaffolding" id="truss-jacking-tower-scaffold">
-          <button class="g-item__btn" type="button"
-            data-full="assets/img/kai-tak-truss-jacking-tower.jpg"
-            data-title="Truss Jacking Tower access scaffold — Kai Tak Sports Park"
-            data-caption="Provision of our scaffolding for the Truss Jacking Tower at Kai Tak Sports Park."
-            aria-label="View larger: Truss Jacking Tower access scaffold, Kai Tak Sports Park">
-            <img src="assets/img/kai-tak-truss-jacking-tower.jpg" alt="Steel scaffolding tower built around a temporary jacking structure for roof trusses" width="768" height="450" loading="lazy" decoding="async" srcset="assets/img/kai-tak-truss-jacking-tower-480w.jpg 480w, assets/img/kai-tak-truss-jacking-tower.jpg 768w" sizes="(max-width: 720px) 92vw, (max-width: 1180px) 46vw, 30vw">
-            <span class="g-item__badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>View larger</span>
-          </button>
-          <div class="g-item__cap">
-            <h3>Truss Jacking Tower access scaffold</h3>
-            <p>Provision of our scaffolding for the Truss Jacking Tower at Kai Tak Sports Park.</p>
-            <p class="g-item__meta">Kai Tak Sports Park · Scaffolding</p>
+      <h2 id="gallery-title" class="sr-only">Projects</h2>
+      <div class="project-gallery" data-gallery>
+        <!-- PROJECTS:START -->
+        <article class="project-group" id="kai-tak-sports-park" aria-labelledby="project-kai-tak-sports-park-title">
+          <h3 class="project-group__title" id="project-kai-tak-sports-park-title">Kai Tak Sports Park</h3>
+          <div class="project-group__photos">
+            <figure class="g-item">
+              <button class="g-item__btn" type="button" data-full="assets/img/projects/kai-tak-sports-park/01-truss-jacking-tower.jpg" aria-label="View larger: Kai Tak Sports Park — photograph 1">
+                <img src="assets/img/projects/kai-tak-sports-park/01-truss-jacking-tower.jpg" alt="Kai Tak Sports Park — photograph 1" width="768" height="450" loading="lazy" decoding="async">
+              </button>
+            </figure>
+            <figure class="g-item">
+              <button class="g-item__btn" type="button" data-full="assets/img/projects/kai-tak-sports-park/02-hanging-platform.jpg" aria-label="View larger: Kai Tak Sports Park — photograph 2">
+                <img src="assets/img/projects/kai-tak-sports-park/02-hanging-platform.jpg" alt="Kai Tak Sports Park — photograph 2" width="864" height="690" loading="lazy" decoding="async">
+              </button>
+            </figure>
+            <figure class="g-item">
+              <button class="g-item__btn" type="button" data-full="assets/img/projects/kai-tak-sports-park/03-aerial.jpg" aria-label="View larger: Kai Tak Sports Park — photograph 3">
+                <img src="assets/img/projects/kai-tak-sports-park/03-aerial.jpg" alt="Kai Tak Sports Park — photograph 3" width="2000" height="1333" loading="lazy" decoding="async">
+              </button>
+            </figure>
+            <figure class="g-item">
+              <button class="g-item__btn" type="button" data-full="assets/img/projects/kai-tak-sports-park/04-portal-gantry.jpg" aria-label="View larger: Kai Tak Sports Park — photograph 4">
+                <img src="assets/img/projects/kai-tak-sports-park/04-portal-gantry.jpg" alt="Kai Tak Sports Park — photograph 4" width="1218" height="702" loading="lazy" decoding="async">
+              </button>
+            </figure>
+            <figure class="g-item">
+              <button class="g-item__btn" type="button" data-full="assets/img/projects/kai-tak-sports-park/05-truss-c-scaffold.jpg" aria-label="View larger: Kai Tak Sports Park — photograph 5">
+                <img src="assets/img/projects/kai-tak-sports-park/05-truss-c-scaffold.jpg" alt="Kai Tak Sports Park — photograph 5" width="950" height="578" loading="lazy" decoding="async">
+              </button>
+            </figure>
           </div>
         </article>
-
-        <!-- 2 -->
-        <article class="g-item" data-tags="cranes overseas" id="the-parisian-macao-wolffkran">
-          <button class="g-item__btn" type="button"
-            data-full="assets/img/parisian-macau-wolffkran.jpg"
-            data-title="The Parisian Macao — Wolffkran tower crane"
-            data-caption="Construction of The Parisian Macao using Wolffkran cranes provided by Proficiency."
-            aria-label="View larger: The Parisian Macao, Wolffkran tower crane">
-            <img src="assets/img/parisian-macau-wolffkran.jpg" alt="Red and white Wolffkran tower crane beside a high-rise building under construction" width="718" height="924" loading="lazy" decoding="async" srcset="assets/img/parisian-macau-wolffkran-480w.jpg 480w, assets/img/parisian-macau-wolffkran.jpg 718w" sizes="(max-width: 720px) 92vw, (max-width: 1180px) 46vw, 30vw">
-            <span class="g-item__badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>View larger</span>
-          </button>
-          <div class="g-item__cap">
-            <h3>The Parisian Macao</h3>
-            <p>Construction of The Parisian Macao using Wolffkran cranes provided by Proficiency.</p>
-            <p class="g-item__meta">Cotai, Macau · Cranes</p>
+        <article class="project-group" id="city-of-dreams" aria-labelledby="project-city-of-dreams-title">
+          <h3 class="project-group__title" id="project-city-of-dreams-title">City of Dreams</h3>
+          <div class="project-group__photos">
+            <figure class="g-item">
+              <button class="g-item__btn" type="button" data-full="assets/img/projects/city-of-dreams/01-kroll-cranes.jpg" aria-label="View larger: City of Dreams — photograph 1">
+                <img src="assets/img/projects/city-of-dreams/01-kroll-cranes.jpg" alt="City of Dreams — photograph 1" width="1280" height="707" loading="lazy" decoding="async">
+              </button>
+            </figure>
+            <figure class="g-item">
+              <button class="g-item__btn" type="button" data-full="assets/img/projects/city-of-dreams/02-tower-cranes.jpg" aria-label="View larger: City of Dreams — photograph 2">
+                <img src="assets/img/projects/city-of-dreams/02-tower-cranes.jpg" alt="City of Dreams — photograph 2" width="1200" height="1330" loading="lazy" decoding="async">
+              </button>
+            </figure>
           </div>
         </article>
-
-        <!-- 3 -->
-        <article class="g-item" data-tags="scaffolding" id="hanging-platform-kai-tak">
-          <button class="g-item__btn" type="button"
-            data-full="assets/img/kai-tak-hanging-platform.jpg"
-            data-title="Hanging platform under the walkway — Kai Tak Sports Park"
-            data-caption="Custom hanging platform for maintenance under the walkway at Kai Tak Sports Park."
-            aria-label="View larger: Hanging platform under the walkway, Kai Tak Sports Park">
-            <img src="assets/img/kai-tak-hanging-platform.jpg" alt="Scaffolding and hanging platform installed beneath a steel walkway structure" width="864" height="690" loading="lazy" decoding="async" srcset="assets/img/kai-tak-hanging-platform-480w.jpg 480w, assets/img/kai-tak-hanging-platform-800w.jpg 800w, assets/img/kai-tak-hanging-platform.jpg 864w" sizes="(max-width: 720px) 92vw, (max-width: 1180px) 46vw, 30vw">
-            <span class="g-item__badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>View larger</span>
-          </button>
-          <div class="g-item__cap">
-            <h3>Hanging platform under the walkway</h3>
-            <p>Custom hanging platform for maintenance under the walkway at Kai Tak Sports Park.</p>
-            <p class="g-item__meta">Kai Tak Sports Park · Scaffolding</p>
+        <article class="project-group" id="the-parisian-macao" aria-labelledby="project-the-parisian-macao-title">
+          <h3 class="project-group__title" id="project-the-parisian-macao-title">The Parisian Macao</h3>
+          <div class="project-group__photos">
+            <figure class="g-item">
+              <button class="g-item__btn" type="button" data-full="assets/img/projects/the-parisian-macao/wolffkran-tower-crane.jpg" aria-label="View larger: The Parisian Macao — photograph 1">
+                <img src="assets/img/projects/the-parisian-macao/wolffkran-tower-crane.jpg" alt="The Parisian Macao — photograph 1" width="718" height="924" loading="lazy" decoding="async">
+              </button>
+            </figure>
           </div>
         </article>
-
-        <!-- 4 -->
-        <article class="g-item" data-tags="cranes overseas" id="city-of-dreams-kroll-cranes">
-          <button class="g-item__btn" type="button"
-            data-full="assets/img/city-of-dreams-kroll.jpg"
-            data-title="City of Dreams, Macau — Kroll cranes"
-            data-caption="The construction of the City of Dreams in Macau using Kroll cranes provided by Proficiency."
-            aria-label="View larger: City of Dreams, Macau, Kroll cranes">
-            <img src="assets/img/city-of-dreams-kroll.jpg" alt="Red Kroll tower cranes on the City of Dreams construction site in Macau" width="1280" height="707" loading="lazy" decoding="async" srcset="assets/img/city-of-dreams-kroll-480w.jpg 480w, assets/img/city-of-dreams-kroll-800w.jpg 800w, assets/img/city-of-dreams-kroll-1200w.jpg 1200w, assets/img/city-of-dreams-kroll.jpg 1280w" sizes="(max-width: 720px) 92vw, (max-width: 1180px) 46vw, 30vw">
-            <span class="g-item__badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>View larger</span>
-          </button>
-          <div class="g-item__cap">
-            <h3>City of Dreams, Macau</h3>
-            <p>The construction of the City of Dreams in Macau using Kroll cranes provided by Proficiency.</p>
-            <p class="g-item__meta">Cotai, Macau · Cranes</p>
+        <article class="project-group" id="central-kowloon-bypass" aria-labelledby="project-central-kowloon-bypass-title">
+          <h3 class="project-group__title" id="project-central-kowloon-bypass-title">Central Kowloon Bypass</h3>
+          <div class="project-group__photos">
+            <figure class="g-item">
+              <button class="g-item__btn" type="button" data-full="assets/img/projects/central-kowloon-bypass/gantry-crane.jpg" aria-label="View larger: Central Kowloon Bypass — photograph 1">
+                <img src="assets/img/projects/central-kowloon-bypass/gantry-crane.jpg" alt="Central Kowloon Bypass — photograph 1" width="1280" height="1078" loading="lazy" decoding="async">
+              </button>
+            </figure>
           </div>
         </article>
-
-        <!-- 5 -->
-        <article class="g-item" data-tags="scaffolding" id="kai-tak-sports-park-under-construction">
-          <button class="g-item__btn" type="button"
-            data-full="assets/img/kai-tak-aerial.jpg"
-            data-title="Kai Tak Sports Park under construction"
-            data-caption="Close to 200 tonnes of Proficiency scaffolding material was supplied for the construction and maintenance of Kai Tak Sports Park."
-            aria-label="View larger: Kai Tak Sports Park under construction, aerial view">
-            <img src="assets/img/kai-tak-aerial.jpg" alt="Aerial view of the Kai Tak Sports Park stadium bowl under construction with tower cranes and Kowloon behind" width="2000" height="1333" loading="lazy" decoding="async" srcset="assets/img/kai-tak-aerial-480w.jpg 480w, assets/img/kai-tak-aerial-800w.jpg 800w, assets/img/kai-tak-aerial-1200w.jpg 1200w, assets/img/kai-tak-aerial.jpg 2000w" sizes="(max-width: 720px) 92vw, (max-width: 1180px) 46vw, 30vw">
-            <span class="g-item__badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>View larger</span>
-          </button>
-          <div class="g-item__cap">
-            <h3>Kai Tak Sports Park under construction</h3>
-            <p>Close to 200 tonnes of Proficiency scaffolding material was supplied for the construction and maintenance of the venue.</p>
-            <p class="g-item__meta">Kai Tak, Kowloon · Scaffolding</p>
+        <article class="project-group" id="mtr-tung-chung-east-noise-barriers" aria-labelledby="project-mtr-tung-chung-east-noise-barriers-title">
+          <h3 class="project-group__title" id="project-mtr-tung-chung-east-noise-barriers-title">MTR Tung Chung East noise barriers</h3>
+          <div class="project-group__photos">
+            <figure class="g-item">
+              <button class="g-item__btn" type="button" data-full="assets/img/projects/mtr-tung-chung-east-noise-barriers/noise-barriers.jpg" aria-label="View larger: MTR Tung Chung East noise barriers — photograph 1">
+                <img src="assets/img/projects/mtr-tung-chung-east-noise-barriers/noise-barriers.jpg" alt="MTR Tung Chung East noise barriers — photograph 1" width="826" height="784" loading="lazy" decoding="async">
+              </button>
+            </figure>
           </div>
         </article>
-
-        <!-- 6 -->
-        <article class="g-item" data-tags="cranes overseas" id="city-of-dreams-tower-cranes">
-          <button class="g-item__btn" type="button"
-            data-full="assets/img/city-of-dreams-tall.jpg"
-            data-title="City of Dreams — Kroll tower cranes"
-            data-caption="Kroll tower cranes on the City of Dreams construction site, Cotai, Macau."
-            aria-label="View larger: City of Dreams, Kroll tower cranes">
-            <img src="assets/img/city-of-dreams-tall.jpg" alt="Tall red Kroll tower cranes against a blue sky beside the City of Dreams tower" width="1200" height="1330" loading="lazy" decoding="async" srcset="assets/img/city-of-dreams-tall-480w.jpg 480w, assets/img/city-of-dreams-tall-800w.jpg 800w, assets/img/city-of-dreams-tall.jpg 1200w" sizes="(max-width: 720px) 92vw, (max-width: 1180px) 46vw, 30vw">
-            <span class="g-item__badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>View larger</span>
-          </button>
-          <div class="g-item__cap">
-            <h3>City of Dreams — tower cranes</h3>
-            <p>Kroll tower cranes on the City of Dreams construction site in Cotai, Macau.</p>
-            <p class="g-item__meta">Cotai, Macau · Cranes</p>
+        <article class="project-group" id="tmclk-north-venture-shaft" aria-labelledby="project-tmclk-north-venture-shaft-title">
+          <h3 class="project-group__title" id="project-tmclk-north-venture-shaft-title">TMCLK North Venture Shaft</h3>
+          <div class="project-group__photos">
+            <figure class="g-item">
+              <button class="g-item__btn" type="button" data-full="assets/img/projects/tmclk-north-venture-shaft/walkway-access-scaffold.jpg" aria-label="View larger: TMCLK North Venture Shaft — photograph 1">
+                <img src="assets/img/projects/tmclk-north-venture-shaft/walkway-access-scaffold.jpg" alt="TMCLK North Venture Shaft — photograph 1" width="1280" height="885" loading="lazy" decoding="async">
+              </button>
+            </figure>
           </div>
         </article>
-
-        <!-- 7 -->
-        <article class="g-item" data-tags="cranes" id="gantry-crane-subcontractor">
-          <button class="g-item__btn" type="button"
-            data-full="assets/img/gantry-subcontractor.jpg"
-            data-title="Gantry crane provided to a sub-contractor"
-            data-caption="Provision of a gantry crane to a sub-contractor on a Hong Kong construction site."
-            aria-label="View larger: Gantry crane provided to a sub-contractor">
-            <img src="assets/img/gantry-subcontractor.jpg" alt="Aerial view of a large yellow gantry crane spanning a construction site with workers below" width="1280" height="707" loading="lazy" decoding="async" srcset="assets/img/gantry-subcontractor-480w.jpg 480w, assets/img/gantry-subcontractor-800w.jpg 800w, assets/img/gantry-subcontractor-1200w.jpg 1200w, assets/img/gantry-subcontractor.jpg 1280w" sizes="(max-width: 720px) 92vw, (max-width: 1180px) 46vw, 30vw">
-            <span class="g-item__badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>View larger</span>
-          </button>
-          <div class="g-item__cap">
-            <h3>Gantry crane for a sub-contractor</h3>
-            <p>Provision of a gantry crane to a sub-contractor on a Hong Kong construction site.</p>
-            <p class="g-item__meta">Hong Kong · Cranes</p>
+        <article class="project-group" id="tsing-yi-data-centre" aria-labelledby="project-tsing-yi-data-centre-title">
+          <h3 class="project-group__title" id="project-tsing-yi-data-centre-title">Tsing Yi Data Centre</h3>
+          <div class="project-group__photos">
+            <figure class="g-item">
+              <button class="g-item__btn" type="button" data-full="assets/img/projects/tsing-yi-data-centre/wall-maintenance.jpg" aria-label="View larger: Tsing Yi Data Centre — photograph 1">
+                <img src="assets/img/projects/tsing-yi-data-centre/wall-maintenance.jpg" alt="Tsing Yi Data Centre — photograph 1" width="1265" height="1200" loading="lazy" decoding="async">
+              </button>
+            </figure>
           </div>
         </article>
-
-        <!-- 8 -->
-        <article class="g-item" data-tags="scaffolding" id="tsing-yi-data-centre-wall-maintenance">
-          <button class="g-item__btn" type="button"
-            data-full="assets/img/tsing-yi-data-centre.jpg"
-            data-title="Tsing Yi Data Centre wall maintenance"
-            data-caption="Scaffolding for wall maintenance works at a data centre building in Tsing Yi."
-            aria-label="View larger: Tsing Yi Data Centre wall maintenance">
-            <img src="assets/img/tsing-yi-data-centre.jpg" alt="Multi-level metal scaffolding with green safety netting covering the facade of a building" width="1265" height="1200" loading="lazy" decoding="async" srcset="assets/img/tsing-yi-data-centre-480w.jpg 480w, assets/img/tsing-yi-data-centre-800w.jpg 800w, assets/img/tsing-yi-data-centre-1200w.jpg 1200w, assets/img/tsing-yi-data-centre.jpg 1265w" sizes="(max-width: 720px) 92vw, (max-width: 1180px) 46vw, 30vw">
-            <span class="g-item__badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>View larger</span>
-          </button>
-          <div class="g-item__cap">
-            <h3>Tsing Yi Data Centre wall maintenance</h3>
-            <p>Scaffolding for wall maintenance works at a data centre building in Tsing Yi.</p>
-            <p class="g-item__meta">Tsing Yi · Scaffolding</p>
+        <article class="project-group" id="gantry-crane-for-a-sub-contractor" aria-labelledby="project-gantry-crane-for-a-sub-contractor-title">
+          <h3 class="project-group__title" id="project-gantry-crane-for-a-sub-contractor-title">Gantry crane for a sub-contractor</h3>
+          <div class="project-group__photos">
+            <figure class="g-item">
+              <button class="g-item__btn" type="button" data-full="assets/img/projects/gantry-crane-for-a-sub-contractor/gantry-crane.jpg" aria-label="View larger: Gantry crane for a sub-contractor — photograph 1">
+                <img src="assets/img/projects/gantry-crane-for-a-sub-contractor/gantry-crane.jpg" alt="Gantry crane for a sub-contractor — photograph 1" width="1280" height="707" loading="lazy" decoding="async">
+              </button>
+            </figure>
           </div>
         </article>
-
-        <!-- 9 -->
-        <article class="g-item" data-tags="scaffolding" id="portal-gantry-access-platform">
-          <button class="g-item__btn" type="button"
-            data-full="assets/img/kai-tak-portal-gantry.jpg"
-            data-title="Portal Gantry access platform — Kai Tak Sports Park"
-            data-caption="Provision of our scaffolding for the Portal Gantry at Kai Tak Sports Park."
-            aria-label="View larger: Portal Gantry access platform, Kai Tak Sports Park">
-            <img src="assets/img/kai-tak-portal-gantry.jpg" alt="Long yellow-edged access platform suspended beneath roof trusses at Kai Tak Sports Park" width="1218" height="702" loading="lazy" decoding="async" srcset="assets/img/kai-tak-portal-gantry-480w.jpg 480w, assets/img/kai-tak-portal-gantry-800w.jpg 800w, assets/img/kai-tak-portal-gantry-1200w.jpg 1200w, assets/img/kai-tak-portal-gantry.jpg 1218w" sizes="(max-width: 720px) 92vw, (max-width: 1180px) 46vw, 30vw">
-            <span class="g-item__badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>View larger</span>
-          </button>
-          <div class="g-item__cap">
-            <h3>Portal Gantry access platform</h3>
-            <p>Provision of our scaffolding for the Portal Gantry at Kai Tak Sports Park.</p>
-            <p class="g-item__meta">Kai Tak Sports Park · Scaffolding</p>
+        <article class="project-group" id="reproping-works" aria-labelledby="project-reproping-works-title">
+          <h3 class="project-group__title" id="project-reproping-works-title">Reproping works</h3>
+          <div class="project-group__photos">
+            <figure class="g-item">
+              <button class="g-item__btn" type="button" data-full="assets/img/projects/reproping-works/reproping.jpg" aria-label="View larger: Reproping works — photograph 1">
+                <img src="assets/img/projects/reproping-works/reproping.jpg" alt="Reproping works — photograph 1" width="791" height="750" loading="lazy" decoding="async">
+              </button>
+            </figure>
           </div>
         </article>
-
-        <!-- 10 -->
-        <article class="g-item" data-tags="scaffolding" id="reproping-works">
-          <button class="g-item__btn" type="button"
-            data-full="assets/img/reproping.jpg"
-            data-title="Reproping works"
-            data-caption="Temporary propping and reproping works using heavy-duty shoring scaffolding."
-            aria-label="View larger: Reproping works">
-            <img src="assets/img/reproping.jpg" alt="Worker in yellow hard hat beside heavy-duty red and grey shoring props and formwork" width="791" height="750" loading="lazy" decoding="async" srcset="assets/img/reproping-480w.jpg 480w, assets/img/reproping.jpg 791w" sizes="(max-width: 720px) 92vw, (max-width: 1180px) 46vw, 30vw">
-            <span class="g-item__badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>View larger</span>
-          </button>
-          <div class="g-item__cap">
-            <h3>Reproping</h3>
-            <p>Temporary propping and reproping works using heavy-duty shoring scaffolding.</p>
-            <p class="g-item__meta">Hong Kong · Scaffolding</p>
+        <article class="project-group" id="suspended-staircase" aria-labelledby="project-suspended-staircase-title">
+          <h3 class="project-group__title" id="project-suspended-staircase-title">Suspended staircase</h3>
+          <div class="project-group__photos">
+            <figure class="g-item">
+              <button class="g-item__btn" type="button" data-full="assets/img/projects/suspended-staircase/suspended-staircase.jpg" aria-label="View larger: Suspended staircase — photograph 1">
+                <img src="assets/img/projects/suspended-staircase/suspended-staircase.jpg" alt="Suspended staircase — photograph 1" width="872" height="827" loading="lazy" decoding="async">
+              </button>
+            </figure>
           </div>
         </article>
-
-        <!-- 11 -->
-        <article class="g-item" data-tags="cranes" id="central-kowloon-bypass-gantry-crane">
-          <button class="g-item__btn" type="button"
-            data-full="assets/img/central-kowloon-bypass-gantry.jpg"
-            data-title="Central Kowloon Bypass — gantry crane"
-            data-caption="Gantry crane used in the construction of the Central Kowloon Bypass."
-            aria-label="View larger: Gantry crane used in the construction of the Central Kowloon Bypass">
-            <img src="assets/img/central-kowloon-bypass-gantry.jpg" alt="Yellow gantry crane with a blue mechanical arm working inside a tunnel on the Central Kowloon Bypass" width="1280" height="1078" loading="lazy" decoding="async" srcset="assets/img/central-kowloon-bypass-gantry-480w.jpg 480w, assets/img/central-kowloon-bypass-gantry-800w.jpg 800w, assets/img/central-kowloon-bypass-gantry-1200w.jpg 1200w, assets/img/central-kowloon-bypass-gantry.jpg 1280w" sizes="(max-width: 720px) 92vw, (max-width: 1180px) 46vw, 30vw">
-            <span class="g-item__badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>View larger</span>
-          </button>
-          <div class="g-item__cap">
-            <h3>Central Kowloon Bypass</h3>
-            <p>Gantry crane used in the construction of the Central Kowloon Bypass.</p>
-            <p class="g-item__meta">Kowloon · Cranes</p>
-          </div>
-        </article>
-
-        <!-- 12 -->
-        <article class="g-item" data-tags="scaffolding" id="truss-c-access-scaffold">
-          <button class="g-item__btn" type="button"
-            data-full="assets/img/kai-tak-truss-c-scaffold.jpg"
-            data-title="Access scaffolding for Truss C — Kai Tak Sports Park"
-            data-caption="Access scaffolding provided for the assembly of Truss C at Kai Tak Sports Park."
-            aria-label="View larger: Access scaffolding for Truss C assembly, Kai Tak Sports Park">
-            <img src="assets/img/kai-tak-truss-c-scaffold.jpg" alt="Dense steel access scaffolding built around large white tubular trusses during assembly" width="950" height="578" loading="lazy" decoding="async" srcset="assets/img/kai-tak-truss-c-scaffold-480w.jpg 480w, assets/img/kai-tak-truss-c-scaffold-800w.jpg 800w, assets/img/kai-tak-truss-c-scaffold.jpg 950w" sizes="(max-width: 720px) 92vw, (max-width: 1180px) 46vw, 30vw">
-            <span class="g-item__badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>View larger</span>
-          </button>
-          <div class="g-item__cap">
-            <h3>Access scaffold for Truss C assembly</h3>
-            <p>Access scaffolding provided for the assembly of Truss C at Kai Tak Sports Park.</p>
-            <p class="g-item__meta">Kai Tak Sports Park · Scaffolding</p>
-          </div>
-        </article>
-
-        <!-- 13 -->
-        <article class="g-item" data-tags="scaffolding" id="mtr-tung-chung-east-noise-barriers">
-          <button class="g-item__btn" type="button"
-            data-full="assets/img/mtr-tung-chung-noise-barrier.jpg"
-            data-title="MTR Tung Chung East noise barriers"
-            data-caption="Walkway access and noise-barrier scaffolding for MTR Tung Chung East."
-            aria-label="View larger: MTR Tung Chung East noise barriers">
-            <img src="assets/img/mtr-tung-chung-noise-barrier.jpg" alt="Long steel walkway access scaffold with stairs and a blue sheet along a site hoarding in Tung Chung" width="826" height="784" loading="lazy" decoding="async" srcset="assets/img/mtr-tung-chung-noise-barrier-480w.jpg 480w, assets/img/mtr-tung-chung-noise-barrier-800w.jpg 800w, assets/img/mtr-tung-chung-noise-barrier.jpg 826w" sizes="(max-width: 720px) 92vw, (max-width: 1180px) 46vw, 30vw">
-            <span class="g-item__badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>View larger</span>
-          </button>
-          <div class="g-item__cap">
-            <h3>MTR Tung Chung East noise barriers</h3>
-            <p>Walkway access and noise-barrier scaffolding for MTR Tung Chung East.</p>
-            <p class="g-item__meta">Tung Chung · Scaffolding</p>
-          </div>
-        </article>
-
-        <!-- 14 -->
-        <article class="g-item" data-tags="scaffolding" id="suspended-staircase-access">
-          <button class="g-item__btn" type="button"
-            data-full="assets/img/suspended-staircase.jpg"
-            data-title="Suspended staircase access"
-            data-caption="Suspended staircase access scaffold installed against a building facade."
-            aria-label="View larger: Suspended staircase access">
-            <img src="assets/img/suspended-staircase.jpg" alt="Suspended access platform and staircase scaffold fixed to the side of a building" width="872" height="827" loading="lazy" decoding="async" srcset="assets/img/suspended-staircase-480w.jpg 480w, assets/img/suspended-staircase-800w.jpg 800w, assets/img/suspended-staircase.jpg 872w" sizes="(max-width: 720px) 92vw, (max-width: 1180px) 46vw, 30vw">
-            <span class="g-item__badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>View larger</span>
-          </button>
-          <div class="g-item__cap">
-            <h3>Suspended staircase</h3>
-            <p>Suspended staircase access scaffold installed against a building facade.</p>
-            <p class="g-item__meta">Hong Kong · Scaffolding</p>
-          </div>
-        </article>
-
-        <!-- 15 -->
-        <article class="g-item" data-tags="scaffolding" id="tmclk-north-venture-shaft">
-          <button class="g-item__btn" type="button"
-            data-full="assets/img/tmclk-north-venture-shaft.jpg"
-            data-title="TMCLK — North Venture Shaft walkway access scaffold"
-            data-caption="TMCLK — North Venture Shaft — walkway access scaffold."
-            aria-label="View larger: TMCLK North Venture Shaft walkway access scaffold">
-            <img src="assets/img/tmclk-north-venture-shaft.jpg" alt="Aerial view of a large reinforced-concrete foundation and shaft construction site" width="1280" height="885" loading="lazy" decoding="async" srcset="assets/img/tmclk-north-venture-shaft-480w.jpg 480w, assets/img/tmclk-north-venture-shaft-800w.jpg 800w, assets/img/tmclk-north-venture-shaft-1200w.jpg 1200w, assets/img/tmclk-north-venture-shaft.jpg 1280w" sizes="(max-width: 720px) 92vw, (max-width: 1180px) 46vw, 30vw">
-            <span class="g-item__badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>View larger</span>
-          </button>
-          <div class="g-item__cap">
-            <h3>TMCLK — North Venture Shaft</h3>
-            <p>Walkway access scaffold for the North Venture Shaft works.</p>
-            <p class="g-item__meta">Hong Kong · Scaffolding</p>
-          </div>
-        </article>
-
+        <!-- PROJECTS:END -->
       </div>
     </div>
   </section>
@@ -6113,10 +5911,6 @@ html[data-theme="dark"] .pull-note {
     <figure style="margin:0; width:100%;">
       <div class="lightbox__media"><img data-lb-img data-i18n-skip alt="" width="1200" height="800" decoding="async"></div>
       <figcaption class="lightbox__cap">
-        <div>
-          <h2 data-lb-title data-i18n-skip></h2>
-          <p data-lb-caption data-i18n-skip></p>
-        </div>
         <span class="lightbox__count" data-lb-count data-i18n-skip></span>
       </figcaption>
     </figure>

@@ -16,6 +16,7 @@ import json
 import os
 import re
 import sys
+import urllib.parse
 import xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -262,8 +263,18 @@ for page in INDEXABLE:
                 fail("services.html: no price should be invented")
     if page == "projects.html":
         col = [n for n in graph if n.get("@type") == "CollectionPage"]
-        if not col or col[0].get("mainEntity", {}).get("numberOfItems") != 15:
-            fail("projects.html: CollectionPage ItemList should contain 15 projects")
+        if not col:
+            fail("projects.html: CollectionPage node missing")
+        else:
+            main_entity = col[0].get("mainEntity", {})
+            items = main_entity.get("itemListElement", [])
+            gallery_count = len(re.findall(r'<figure class="g-item"', src))
+            if main_entity.get("@type") != "ItemList" or not items:
+                fail("projects.html: CollectionPage mainEntity should be an ItemList of gallery photos")
+            elif main_entity.get("numberOfItems") != len(items):
+                fail("projects.html: CollectionPage numberOfItems should match itemListElement length")
+            elif len(items) != gallery_count:
+                fail(f"projects.html: CollectionPage has {len(items)} images but gallery has {gallery_count} photos")
     if page == "contact.html":
         if not [n for n in graph if n.get("@type") == "ContactPage"]:
             fail("contact.html: ContactPage node missing")
@@ -303,18 +314,19 @@ for page, src in all_pages_text.items():
             fail(f"{page}: <img> without width/height: {tag[:90]}")
         src_m = re.search(r'\bsrc="([^"]+)"', tag)
         if src_m and src_m.group(1).startswith("assets/"):
-            if not os.path.exists(os.path.join(ROOT, src_m.group(1))):
+            src_path = urllib.parse.unquote(src_m.group(1))
+            if not os.path.exists(os.path.join(ROOT, src_path)):
                 fail(f"{page}: image file missing: {src_m.group(1)}")
         ss_m = re.search(r'\bsrcset="([^"]+)"', tag)
         if ss_m:
             for part in ss_m.group(1).split(","):
-                u = part.strip().split()[0]
+                u = urllib.parse.unquote(part.strip().split()[0])
                 if not os.path.exists(os.path.join(ROOT, u)):
                     fail(f"{page}: srcset file missing: {u}")
         ds_m = re.search(r'\bdata-srcset="([^"]+)"', tag)
         if ds_m:
             for part in ds_m.group(1).split(","):
-                u = part.strip().split()[0]
+                u = urllib.parse.unquote(part.strip().split()[0])
                 if not os.path.exists(os.path.join(ROOT, u)):
                     fail(f"{page}: data-srcset file missing: {u}")
         # hero images must not be lazy

@@ -1,0 +1,12 @@
+# Project order in the gallery (folder names under assets/img/projects/).
+# Any unlisted folder is appended at the end, alphabetically.
+kai-tak-sports-park
+city-of-dreams
+the-parisian-macao
+central-kowloon-bypass
+mtr-tung-chung-east-noise-barriers
+tmclk-north-venture-shaft
+tsing-yi-data-centre
+gantry-crane-for-a-sub-contractor
+reproping-works
+suspended-staircase

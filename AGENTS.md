@@ -45,8 +45,10 @@
 
 - Static site for Proficiency (HK) Limited: hand-written HTML, one CSS file
   (`assets/css/main.css`), two vanilla-JS files (`assets/js/i18n.js` for
-  theme + localisation and `assets/js/main.js` for interactions). No build
-  step, no package manager, no framework.
+  theme + localisation and `assets/js/main.js` for interactions). No package
+  manager or framework; the only build step is the stdlib-Python generator
+  `tools/build_projects.py` that rebuilds the Projects gallery markup from
+  `assets/img/projects/` (run automatically by Netlify on deploy).
 - Deploy target: Netlify via `netlify.toml` (publish directory `.`, legacy
   301 redirects, security headers + CSP, asset caching). The contact form uses
   Netlify Forms (`name="quote"`, `data-netlify="true"`) with an automatic
@@ -381,12 +383,31 @@
   holds the zh-HK / zh-CN dictionaries keyed by English source text, walks text
   nodes + `alt`/`aria-label`/`placeholder`/`title`/`data-title`/`data-caption`,
   updates `<title>`/meta description, exposes `window.PFI18N.t()` and
-  `.onChange()`. JS-owned dynamic regions use `data-i18n-skip` (gallery status,
-  lightbox title/caption/count, form status title/text); JS-rewritten control
+  `.onChange()`. JS-owned dynamic regions use `data-i18n-skip` (lightbox
+  count/caption, form status title/text); JS-rewritten control
   labels use `data-i18n-dynamic`. Main pages + shared chrome are fully
   translated; `legal.html` and `terms.html` keep `<main data-i18n-skip>` body
   copy in English and show `[data-lang-note]` when Chinese is active. To add
   copy, add the English string and its zh-HK/zh-CN entries to `i18n.js`.
+- Projects gallery (`projects.html`, `.project-gallery` / `.project-group`):
+  **photo-only** — no captions, metadata, filters, filtering UI or divider lines.
+  Photos live in `assets/img/projects/<project-folder>/` (one folder per
+  project; `.jpg/.jpeg/.png/.webp/.gif`, natural filename order, optional
+  `title.txt` for the display name, optional `order.txt` for project order).
+  Run `python3 tools/build_projects.py` after adding/moving photos or folders
+  (Netlify runs it automatically via `netlify.toml` `[build].command`); it
+  rewrites only the markup between `<!-- PROJECTS:START -->` /
+  `<!-- PROJECTS:END -->` in `projects.html`, the JSON-LD CollectionPage
+  ItemList and the `[data-gallery-photo-count]` meta number. Each project is an
+  `<article class="project-group" id="<folder>">` (use these anchors for
+  deep links): the project name is the only visible text, sitting in the left
+  column, with the project's photos flowing in **4 masonry columns** (CSS
+  `columns: 4`) to its right. No borders/rules between groups — only vertical
+  whitespace. ≤ 1180 px narrows the label column; ≤ 980 px puts the name above
+  the photos; ≤ 720 px switches photos to 2 columns. Lightbox is image-only
+  (photo, prev/next arrows, count, close; no title/caption text). Keep
+  `docs/CONTENT-INVENTORY.md`, `README.md` and `assets/img/projects/README.md`
+  in sync if the folder workflow changes.
 - Services page tabs: on `services.html` the section tabs
   (Scaffolding … FAQ) are a vertical sticky card sidebar (`.svc-tabs`) beside
   `.svc-content`; Cranes live inside it as sub-tabs under `#cranes`
@@ -394,7 +415,10 @@
   `netlify.toml` redirects the retired URLs to `services.html` anchors.
 - CSS workflow: `assets/css/main.css` is inlined into every page's `<head>`
   (`<style data-inline-css="assets/css/main.css">`) to prevent FOUC. After
-  editing main.css always run `python3 tools/inline_css.py`.
+  editing main.css always run `python3 tools/inline_css.py`. After adding,
+  removing or reordering project photos/folders run
+  `python3 tools/build_projects.py` first (then `inline_css.py` if CSS also
+  changed); run `python3 tools/seo_audit.py` before delivery.
 - Terms (`terms.html`) is rendered as full HTML (preamble + 26 sections) with
   the PDF as a download/open link — never embed the PDF in an iframe.
 - Research and content decisions: `docs/RESEARCH.md`,

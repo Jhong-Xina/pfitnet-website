@@ -71,7 +71,7 @@ Key primary sources (full URLs in §7):
 | 26 | Provide a visible, consistent breadcrumb trail on inner pages | S14 | ✅ Every inner page has `<nav class="crumbs" aria-label="Breadcrumb">` (Home / Page), matching its BreadcrumbList JSON-LD. |
 | 27 | Use descriptive internal anchor text (not "click here") | S4, S22 | ✅ Links read "Explore metal scaffolding", "See scaffolding projects", "Download catalogue (PDF, 1.1 MB)", "Request a quotation", etc. |
 | 28 | Add contextual internal links from services/content to related pages and next steps | S4 | ✅ Services sections link to relevant projects, contact prefill URLs (`?service=...`), cranes-on-sale and catalogue; home services list links each service anchor. |
-| 29 | Deep-link from home "Track record" items to the matching project gallery items | S4, S22 | ✅ Home track-record links now go to `projects.html#kai-tak-sports-park-under-construction`, `#central-kowloon-bypass-gantry-crane`, `#city-of-dreams-tower-cranes`, `#the-parisian-macao-wolffkran`, `#mtr-tung-chung-east-noise-barriers` (gallery articles have stable IDs + scroll margin). |
+| 29 | Deep-link from home "Track record" items to the matching project gallery items | S4, S22 | ✅ Home track-record links go to `projects.html#kai-tak-sports-park`, `#central-kowloon-bypass`, `#city-of-dreams`, `#the-parisian-macao`, `#mtr-tung-chung-east-noise-barriers` (project groups keep stable IDs + scroll margin; Partnership links to `#the-parisian-macao`). |
 | 30 | Footer should repeat key service/company/contact/legal links for crawl paths and users | S4 | ✅ Four-column footer: brand + social, Services anchors, Company pages, address/phones/email; legal + terms links in bottom bar. |
 | 31 | Avoid orphan pages | S4, S15 | ✅ Every HTML page is linked from nav, footer or in-page CTAs; verified by audit. |
 | 32 | Qualify outbound links safely; open new tabs with `rel="noopener"` | S4 | ✅ All `target="_blank"` links (WhatsApp, LinkedIn, Facebook, Google Maps, PDFs) include `rel="noopener"`; no insecure `http://` links. |
@@ -146,7 +146,7 @@ Key primary sources (full URLs in §7):
 | 86 | Mark up `Service` entities with provider and area served | S32 | ✅ Five `Service` nodes (scaffolding, tower crane sales/rental, AI equipment, site consultations, custom works) with `provider → #organization`, `areaServed: Hong Kong`, URLs to anchors. |
 | 87 | Mark up real products with specs, without inventing prices | S21 | ✅ Two `Product` nodes for the Liebherr 200 EC-H 10 Litronic 2013/2012 units with brand, manufacturer, model, image, `additionalProperty` specs, `UsedCondition`, `InStock` offer, URL; price intentionally not invented ("enquire pricing"). ◐ Rich-result eligibility may remain limited without a price; correctness beats fabrication. |
 | 88 | Mark up named people / expertise | S13 | ✅ Three `Person` nodes on About (Richard Kwan – CEO, Harry Kwan – Head Draftsman, John Ho – Yard Manager) with jobTitle, description, worksFor `#organization`, URL. |
-| 89 | Mark up image gallery as an ItemList/ImageObject collection | S9, S32 | ✅ Projects `CollectionPage.mainEntity` = `ItemList` (15 items, numberOfItems 15) of `ImageObject`s with contentUrl, name, description, width/height, creator, creditText, copyrightNotice. |
+| 89 | Mark up image gallery as an ItemList/ImageObject collection | S9, S32 | ✅ Projects `CollectionPage.mainEntity` = `ItemList` (one `ImageObject` per gallery photo, count synced to the photo folders by `tools/build_projects.py`) with contentUrl, name, description, width/height, creator, creditText, copyrightNotice. |
 | 90 | Mark up secondary real locations (warehouse/yard) as a Place | S12 | ✅ `Place` node `#shek-kong-yard` with address, 6-decimal geo and containment; primary LocalBusiness address stays at the office. |
 | 91 | Never add fake/self-serving review or aggregateRating markup; follow structured-data policies | S21, S12 | ✅ No `Review`/`AggregateRating`, no ratings shown or marked up; FAQPage omitted after May 2026 deprecation; audit enforces absence. |
 
@@ -165,7 +165,7 @@ Key primary sources (full URLs in §7):
 | 100 | Prioritise the LCP image and avoid lazy-loading it | S10, S11 | ✅ Hero images have `fetchpriority="high"` where appropriate; services first image is eager + high priority; responsive sizes dramatically cut hero bytes. |
 | 101 | Decode images asynchronously to reduce main-thread blocking | S10 | ✅ `decoding="async"` on every `<img>` (audited). |
 | 102 | Compress photos and use progressive JPEG; keep PNGs for logos/icons | S9 | ✅ Photos are optimised progressive JPEGs (quality 78–84); responsive variants add 480/800/1200 widths; logos/icons stay PNG/transparent where needed. |
-| 103 | Place images near relevant text/captions; expose images in sitemap and schema | S9 | ✅ Project captions/specs sit next to photos; image sitemap entries (31) + gallery ImageObjects; `og:image`/`primaryImageOfPage` set. |
+| 103 | Place images near relevant text/captions; expose images in sitemap and schema | S9 | ✅ Project photos carry descriptive alt/aria text and gallery ImageObjects in schema; image sitemap entries + gallery ImageObjects; `og:image`/`primaryImageOfPage` set. |
 
 ### G. Core Web Vitals & performance (104–120)
 
